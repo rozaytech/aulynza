@@ -1,0 +1,126 @@
+# ============================================================
+# EduNexa — Monorepo .gitignore
+# Última revisão: Fase 0
+# ============================================================
+
+# ---------- OS ----------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ---------- IDE / Editors ----------
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.idea/
+*.iml
+*.ipr
+*.iws
+*.swp
+*.swo
+*~
+
+# ---------- Flutter / Dart ----------
+.dart_tool/
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+*.hive
+*.lock
+
+# Flutter — pastas efémeras por plataforma
+**/android/.gradle/
+**/android/captures/
+**/android/local.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Pods/
+**/ios/.symlinks/
+**/macos/Flutter/ephemeral/
+**/linux/flutter/ephemeral/
+**/windows/flutter/ephemeral/
+
+# Cobertura
+**/coverage/
+**/*.lcov
+
+# ---------- Node.js ----------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.pnpm-store/
+dist/
+.next/
+.nuxt/
+.output/
+.nyc_output/
+server/edunexa_api/build/
+
+# ---------- Environment / Secrets ----------
+.env
+.env.*
+!.env.example
+!.env.test
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+!scripts/dev-certs/
+
+# ---------- Base de dados local (dev) ----------
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+data/local/
+*.edunexa.db
+
+# ---------- Logs ----------
+*.log
+logs/
+*.log.*
+
+# ---------- Build artifacts nativos ----------
+*.exe
+*.dll
+*.so
+*.dylib
+*.o
+*.obj
+installer/Output/
+installer/Release/
+
+# ---------- Temporários ----------
+*.tmp
+*.bak
+.temp/
+tmp/
+
+# ---------- Saídas geradas (documentos/recibos/pautas) ----------
+output/
+exports/
+reports/output/
+sync-hub/runtime/
