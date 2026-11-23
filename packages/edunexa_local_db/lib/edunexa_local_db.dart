@@ -1,5 +1,5 @@
-/// A Calculator.
-class Calculator {
-  /// Returns [value] plus 1.
-  int addOne(int value) => value + 1;
-}
+library edunexa_local_db;
+
+export 'src/database.dart';
+export 'src/tables/app_meta_table.dart';
+export 'src/tables/schools_table.dart';
