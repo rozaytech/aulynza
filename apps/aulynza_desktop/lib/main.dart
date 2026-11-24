@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
+import 'src/providers/settings_provider.dart';
+import 'src/features/setup/presentation/setup_page.dart';
+import 'src/features/dashboard/presentation/dashboard_page.dart';
+import 'src/features/settings/presentation/settings_page.dart';
+import 'src/features/setup/setup_provider.dart';
 
 void main() {
   runApp(const ProviderScope(child: AulynzaDesktopApp()));
@@ -12,49 +18,61 @@ final _router = GoRouter(
   routes: [
     GoRoute(
       path: '/',
-      builder: (context, state) => const DesktopHomePage(),
+      builder: (context, state) => const _RootRouter(),
+    ),
+    GoRoute(
+      path: '/settings',
+      builder: (context, state) => const SettingsPage(),
     ),
   ],
 );
 
-class AulynzaDesktopApp extends StatelessWidget {
-  const AulynzaDesktopApp({super.key});
+class _RootRouter extends ConsumerWidget {
+  const _RootRouter();
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Aulynza Desk',
-      theme: AppTheme.light,
-      routerConfig: _router,
-      debugShowCheckedModeBanner: false,
+  Widget build(BuildContext context, WidgetRef ref) {
+    final hasSchoolAsync = ref.watch(hasSchoolProvider);
+
+    return hasSchoolAsync.when(
+      loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
+      error: (err, stack) => Scaffold(body: Center(child: Text('Erro: $err'))),
+      data: (hasSchool) {
+        if (hasSchool) {
+          return const DashboardPage();
+        } else {
+          return const SetupPage();
+        }
+      },
     );
   }
 }
 
-class DesktopHomePage extends StatelessWidget {
-  const DesktopHomePage({super.key});
+class AulynzaDesktopApp extends ConsumerWidget {
+  const AulynzaDesktopApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Aulynza Desk'),
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.school_outlined, size: 72, color: AppColors.primary),
-            const SizedBox(height: 24),
-            Text(
-              'Bem-vindo ao Aulynza',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-            const SizedBox(height: 8),
-            const Text('Fundação do Módulo Desktop Inicializada'),
-          ],
-        ),
-      ),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final themeMode = ref.watch(themeModeProvider);
+    final locale = ref.watch(localeProvider);
+
+    return MaterialApp.router(
+      title: 'Aulynza Desk',
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: themeMode,
+      locale: locale,
+      supportedLocales: const [
+        Locale('pt', 'MZ'),
+        Locale('en', 'US'),
+      ],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      routerConfig: _router,
+      debugShowCheckedModeBanner: false,
     );
   }
 }
