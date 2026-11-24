@@ -7,7 +7,6 @@ import '../../../providers/database_provider.dart';
 import '../../setup/data/school_repository.dart';
 import '../data/student_repository.dart';
 import 'add_student_dialog.dart';
-import 'students_filter_provider.dart';
 
 class StudentsPage extends ConsumerStatefulWidget {
   const StudentsPage({super.key});
@@ -18,10 +17,16 @@ class StudentsPage extends ConsumerStatefulWidget {
 
 class _StudentsPageState extends ConsumerState<StudentsPage> {
   final _searchController = TextEditingController();
+  final _searchFocusNode = FocusNode();
+  
+  String _searchQuery = '';
+  String? _selectedYear;
+  String? _selectedClass;
 
   @override
   void dispose() {
     _searchController.dispose();
+    _searchFocusNode.dispose();
     super.dispose();
   }
 
@@ -32,11 +37,6 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
     final studentRepo = StudentRepository(db);
     final schoolRepo = SchoolRepository(db);
     final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    // Observar os filtros
-    final search = ref.watch(searchStudentProvider).toLowerCase();
-    final filterYear = ref.watch(filterYearProvider);
-    final filterClass = ref.watch(filterClassProvider);
 
     return Padding(
       padding: const EdgeInsets.all(32.0),
@@ -88,21 +88,18 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                 }
                 final allStudents = snapshot.data ?? [];
                 
-                // Extrair anos e classes únicos para os dropdowns
                 final uniqueYears = allStudents.map((s) => s.academicYear).toSet().toList()..sort();
                 final uniqueClasses = allStudents.map((s) => s.className).whereType<String>().toSet().toList()..sort();
 
-                // Aplicar os filtros
                 final filteredStudents = allStudents.where((s) {
-                  final matchesSearch = s.name.toLowerCase().contains(search) || (s.guardianName?.toLowerCase().contains(search) ?? false);
-                  final matchesYear = filterYear == null || s.academicYear == filterYear;
-                  final matchesClass = filterClass == null || s.className == filterClass;
+                  final matchesSearch = s.name.toLowerCase().contains(_searchQuery) || (s.guardianName?.toLowerCase().contains(_searchQuery) ?? false);
+                  final matchesYear = _selectedYear == null || s.academicYear == _selectedYear;
+                  final matchesClass = _selectedClass == null || s.className == _selectedClass;
                   return matchesSearch && matchesYear && matchesClass;
                 }).toList();
 
                 return Column(
                   children: [
-                    // Barra de Pesquisa e Filtros
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
@@ -116,6 +113,7 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                             flex: 2,
                             child: TextField(
                               controller: _searchController,
+                              focusNode: _searchFocusNode,
                               decoration: InputDecoration(
                                 hintText: l10n.searchHint,
                                 prefixIcon: const Icon(Icons.search, color: AppColors.secondary),
@@ -125,13 +123,17 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                                   borderSide: BorderSide(color: isDark ? Colors.white12 : Colors.black12),
                                 ),
                               ),
-                              onChanged: (val) => ref.read(searchStudentProvider.notifier).state = val,
+                              onChanged: (val) {
+                                setState(() {
+                                  _searchQuery = val.toLowerCase();
+                                });
+                              },
                             ),
                           ),
                           const SizedBox(width: 16),
                           Expanded(
                             child: DropdownButtonFormField<String>(
-                              value: filterYear,
+                              value: _selectedYear,
                               decoration: InputDecoration(
                                 hintText: l10n.filterYear,
                                 isDense: true,
@@ -144,13 +146,17 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                                 DropdownMenuItem(value: null, child: Text(l10n.all)),
                                 ...uniqueYears.map((y) => DropdownMenuItem(value: y, child: Text(y))),
                               ],
-                              onChanged: (val) => ref.read(filterYearProvider.notifier).state = val,
+                              onChanged: (val) {
+                                setState(() {
+                                  _selectedYear = val;
+                                });
+                              },
                             ),
                           ),
                           const SizedBox(width: 16),
                           Expanded(
                             child: DropdownButtonFormField<String>(
-                              value: filterClass,
+                              value: _selectedClass,
                               decoration: InputDecoration(
                                 hintText: l10n.filterClass,
                                 isDense: true,
@@ -163,13 +169,16 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                                 DropdownMenuItem(value: null, child: Text(l10n.all)),
                                 ...uniqueClasses.map((c) => DropdownMenuItem(value: c, child: Text(c))),
                               ],
-                              onChanged: (val) => ref.read(filterClassProvider.notifier).state = val,
+                              onChanged: (val) {
+                                setState(() {
+                                  _selectedClass = val;
+                                });
+                              },
                             ),
                           ),
                         ],
                       ),
                     ),
-                    // Tabela
                     Expanded(
                       child: Container(
                         decoration: BoxDecoration(

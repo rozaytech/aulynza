@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import '../../../providers/database_provider.dart';
-import '../../../providers/settings_provider.dart'; // Import necessário para ouvir o idioma
+import '../../../providers/settings_provider.dart';
 import '../../setup/data/school_repository.dart';
 
 class DashboardPage extends ConsumerWidget {
@@ -15,8 +15,7 @@ class DashboardPage extends ConsumerWidget {
     final repo = SchoolRepository(db);
     final l10n = AppLocalizations.of(context)!;
 
-    // ESTA LINHA É O SEGREDO: Ouve a mudança de idioma para forçar a tradução dos cartões
-    ref.watch(localeProvider); 
+    ref.watch(localeProvider);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(32),
@@ -47,30 +46,40 @@ class DashboardPage extends ConsumerWidget {
             },
           ),
           const SizedBox(height: 40),
-          Row(
+          // WRAP em vez de ROW para evitar overflow
+          Wrap(
+            spacing: 24,
+            runSpacing: 24,
             children: [
-              _KpiCard(
-                title: l10n.dashboardTotalStudents,
-                value: "0",
-                icon: Icons.people_alt_outlined,
-                color: AppColors.primary,
-                trend: l10n.trendUp,
+              SizedBox(
+                width: 320, // Largura fixa para os cartões
+                child: _KpiCard(
+                  title: l10n.dashboardTotalStudents,
+                  value: "0",
+                  icon: Icons.people_alt_outlined,
+                  color: AppColors.primary,
+                  trend: l10n.trendUp,
+                ),
               ),
-              const SizedBox(width: 24),
-              _KpiCard(
-                title: l10n.dashboardTotalRevenue,
-                value: "0,00 MT",
-                icon: Icons.account_balance_wallet_outlined,
-                color: AppColors.accent,
-                trend: l10n.trendUp,
+              SizedBox(
+                width: 320,
+                child: _KpiCard(
+                  title: l10n.dashboardTotalRevenue,
+                  value: "0,00 MT",
+                  icon: Icons.account_balance_wallet_outlined,
+                  color: AppColors.accent,
+                  trend: l10n.trendUp,
+                ),
               ),
-              const SizedBox(width: 24),
-              _KpiCard(
-                title: l10n.dashboardPendingFees,
-                value: "0,00 MT",
-                icon: Icons.receipt_long_outlined,
-                color: AppColors.error,
-                trend: l10n.trendUp,
+              SizedBox(
+                width: 320,
+                child: _KpiCard(
+                  title: l10n.dashboardPendingFees,
+                  value: "0,00 MT",
+                  icon: Icons.receipt_long_outlined,
+                  color: AppColors.error,
+                  trend: l10n.trendUp,
+                ),
               ),
             ],
           ),
@@ -99,68 +108,69 @@ class _KpiCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     
-    return Expanded(
-      child: Container(
-        padding: const EdgeInsets.all(24),
-        decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF1E293B) : AppColors.surface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: isDark ? Colors.white12 : Colors.black12,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.02),
-              blurRadius: 8,
-              offset: const Offset(0, 4),
-            ),
-          ],
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF1E293B) : AppColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: isDark ? Colors.white12 : Colors.black12,
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 8,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Text(
                   title,
                   style: TextStyle(
                     color: isDark ? Colors.white70 : AppColors.secondary,
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
                   ),
+                  overflow: TextOverflow.ellipsis,
                 ),
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Icon(icon, color: color, size: 22),
+              ),
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(8),
                 ),
-              ],
-            ),
-            const SizedBox(height: 20),
-            Text(
-              value,
-              style: TextStyle(
-                color: isDark ? Colors.white : AppColors.text,
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                letterSpacing: -0.5,
+                child: Icon(icon, color: color, size: 22),
               ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Text(
+            value,
+            style: TextStyle(
+              color: isDark ? Colors.white : AppColors.text,
+              fontSize: 28,
+              fontWeight: FontWeight.bold,
+              letterSpacing: -0.5,
             ),
-            const SizedBox(height: 12),
-            Text(
-              trend,
-              style: TextStyle(
-                color: color,
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-              ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            trend,
+            style: TextStyle(
+              color: color,
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
