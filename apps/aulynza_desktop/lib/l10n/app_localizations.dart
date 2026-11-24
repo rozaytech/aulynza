@@ -566,6 +566,18 @@ abstract class AppLocalizations {
   /// **'M-Pesa'**
   String get methodMpesa;
 
+  /// No description provided for @methodEmola.
+  ///
+  /// In pt, this message translates to:
+  /// **'e-Mola'**
+  String get methodEmola;
+
+  /// No description provided for @methodMkesh.
+  ///
+  /// In pt, this message translates to:
+  /// **'mKesh'**
+  String get methodMkesh;
+
   /// No description provided for @methodTransfer.
   ///
   /// In pt, this message translates to:
@@ -595,6 +607,54 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'MT'**
   String get currencySymbol;
+
+  /// No description provided for @financeTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gestão Financeira'**
+  String get financeTitle;
+
+  /// No description provided for @colReceipt.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recibo'**
+  String get colReceipt;
+
+  /// No description provided for @colStudent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aluno'**
+  String get colStudent;
+
+  /// No description provided for @colDate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data'**
+  String get colDate;
+
+  /// No description provided for @colMethod.
+  ///
+  /// In pt, this message translates to:
+  /// **'Método'**
+  String get colMethod;
+
+  /// No description provided for @colAmount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Valor'**
+  String get colAmount;
+
+  /// No description provided for @totalCollected.
+  ///
+  /// In pt, this message translates to:
+  /// **'Total Recebido (Geral)'**
+  String get totalCollected;
+
+  /// No description provided for @noPaymentsFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum pagamento registado no sistema.'**
+  String get noPaymentsFound;
 }
 
 class _AppLocalizationsDelegate

@@ -78,9 +78,19 @@
   "paymentMethod": "Payment Method",
   "methodCash": "Cash",
   "methodMpesa": "M-Pesa",
+  "methodEmola": "e-Mola",
+  "methodMkesh": "mKesh",
   "methodTransfer": "Bank Transfer",
   "paymentReference": "Reference / Transaction ID",
   "receiptGenerated": "Receipt generated: {number}",
   "paymentSuccess": "Payment recorded successfully!",
-  "currencySymbol": "MT"
+  "currencySymbol": "MT",
+  "financeTitle": "Financial Management",
+  "colReceipt": "Receipt",
+  "colStudent": "Student",
+  "colDate": "Date",
+  "colMethod": "Method",
+  "colAmount": "Amount",
+  "totalCollected": "Total Collected (All Time)",
+  "noPaymentsFound": "No payments recorded in the system."
 }

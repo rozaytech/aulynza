@@ -8,7 +8,8 @@ import 'src/providers/settings_provider.dart';
 import 'src/features/setup/presentation/setup_page.dart';
 import 'src/features/setup/setup_provider.dart';
 import 'src/features/dashboard/presentation/dashboard_page.dart';
-import 'src/features/students/presentation/students_page.dart'; // IMPORT NOVO
+import 'src/features/students/presentation/students_page.dart';
+import 'src/features/finance/presentation/finance_page.dart'; // IMPORT NOVO
 import 'src/features/settings/presentation/settings_page.dart';
 import 'src/features/placeholder/placeholder_page.dart';
 import 'src/shared/layouts/main_layout.dart';
@@ -68,7 +69,7 @@ class AulynzaDesktopApp extends ConsumerWidget {
               ),
               GoRoute(
                 path: '/students',
-                builder: (context, state) => const StudentsPage(), // ROTA ATUALIZADA
+                builder: (context, state) => const StudentsPage(),
               ),
               GoRoute(
                 path: '/enrollments',
@@ -78,9 +79,7 @@ class AulynzaDesktopApp extends ConsumerWidget {
               ),
               GoRoute(
                 path: '/finance',
-                builder: (context, state) => PlaceholderPage(
-                  title: AppLocalizations.of(context)!.menuFinance,
-                ),
+                builder: (context, state) => const FinancePage(), // ROTA ATUALIZADA
               ),
               GoRoute(
                 path: '/settings',

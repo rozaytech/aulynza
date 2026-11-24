@@ -78,6 +78,8 @@
   "paymentMethod": "Método de Pagamento",
   "methodCash": "Dinheiro",
   "methodMpesa": "M-Pesa",
+  "methodEmola": "e-Mola",
+  "methodMkesh": "mKesh",
   "methodTransfer": "Transferência",
   "paymentReference": "Referência / Nº Transação",
   "receiptGenerated": "Recibo gerado: {number}",
@@ -89,5 +91,13 @@
     }
   },
   "paymentSuccess": "Pagamento registado com sucesso!",
-  "currencySymbol": "MT"
+  "currencySymbol": "MT",
+  "financeTitle": "Gestão Financeira",
+  "colReceipt": "Recibo",
+  "colStudent": "Aluno",
+  "colDate": "Data",
+  "colMethod": "Método",
+  "colAmount": "Valor",
+  "totalCollected": "Total Recebido (Geral)",
+  "noPaymentsFound": "Nenhum pagamento registado no sistema."
 }

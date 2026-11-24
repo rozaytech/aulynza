@@ -250,6 +250,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get methodMpesa => 'M-Pesa';
 
   @override
+  String get methodEmola => 'e-Mola';
+
+  @override
+  String get methodMkesh => 'mKesh';
+
+  @override
   String get methodTransfer => 'Bank Transfer';
 
   @override
@@ -265,4 +271,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get currencySymbol => 'MT';
+
+  @override
+  String get financeTitle => 'Financial Management';
+
+  @override
+  String get colReceipt => 'Receipt';
+
+  @override
+  String get colStudent => 'Student';
+
+  @override
+  String get colDate => 'Date';
+
+  @override
+  String get colMethod => 'Method';
+
+  @override
+  String get colAmount => 'Amount';
+
+  @override
+  String get totalCollected => 'Total Collected (All Time)';
+
+  @override
+  String get noPaymentsFound => 'No payments recorded in the system.';
 }

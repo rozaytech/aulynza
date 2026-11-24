@@ -39,7 +39,6 @@ class _AddPaymentDialogState extends ConsumerState<AddPaymentDialog> {
       final db = ref.read(databaseProvider);
       final repo = PaymentRepository(db);
       
-      // Converter para centavos arredondando para evitar erros de float
       final amountCents = (amount * 100).round();
 
       final receiptNumber = await repo.registerPayment(
@@ -105,6 +104,8 @@ class _AddPaymentDialogState extends ConsumerState<AddPaymentDialog> {
               items: [
                 DropdownMenuItem(value: 'cash', child: Text(l10n.methodCash)),
                 DropdownMenuItem(value: 'mpesa', child: Text(l10n.methodMpesa)),
+                DropdownMenuItem(value: 'emola', child: Text(l10n.methodEmola)), // NOVO
+                DropdownMenuItem(value: 'mkesh', child: Text(l10n.methodMkesh)), // NOVO
                 DropdownMenuItem(value: 'transfer', child: Text(l10n.methodTransfer)),
               ],
               onChanged: (v) => setState(() => _method = v!),

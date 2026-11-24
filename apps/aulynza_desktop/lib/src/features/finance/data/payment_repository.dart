@@ -1,7 +1,6 @@
 import 'package:aulynza_local_db/aulynza_local_db.dart';
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
-import 'package:intl/intl.dart';
 
 class PaymentRepository {
   final LocalDatabase db;
@@ -9,7 +8,6 @@ class PaymentRepository {
 
   PaymentRepository(this.db);
 
-  // Gera um número de recibo simples (ex: REC-2024-123456)
   String _generateReceiptNumber() {
     final year = DateTime.now().year;
     final random = DateTime.now().millisecondsSinceEpoch.toString().substring(7);
@@ -43,7 +41,6 @@ class PaymentRepository {
     return receiptNumber;
   }
 
-  // Stream para o Dashboard (Soma do mês actual)
   Stream<int> watchCurrentMonthRevenue() {
     final now = DateTime.now();
     final startOfMonth = DateTime(now.year, now.month, 1);
@@ -52,6 +49,34 @@ class PaymentRepository {
     final query = db.select(db.payments)
       ..where((t) => t.deletedAt.isNull())
       ..where((t) => t.paymentDate.isBetweenValues(startOfMonth, endOfMonth));
+
+    return query.watch().map((rows) {
+      return rows.fold<int>(0, (sum, row) => sum + row.amountCents);
+    });
+  }
+
+  // NOVO: Stream de todos os pagamentos com o nome do Aluno
+  Stream<List<({Payment payment, Student student})>> watchAllPaymentsWithStudent() {
+    final query = db.select(db.payments).join([
+      innerJoin(db.students, db.students.id.equalsExp(db.payments.studentId))
+    ])
+      ..where(db.payments.deletedAt.isNull())
+      ..orderBy([OrderingTerm.desc(db.payments.paymentDate)]);
+
+    return query.watch().map((rows) {
+      return rows.map((row) {
+        return (
+          payment: row.readTable(db.payments),
+          student: row.readTable(db.students),
+        );
+      }).toList();
+    });
+  }
+
+  // NOVO: Stream do total geral recebido
+  Stream<int> watchTotalRevenue() {
+    final query = db.select(db.payments)
+      ..where((t) => t.deletedAt.isNull());
 
     return query.watch().map((rows) {
       return rows.fold<int>(0, (sum, row) => sum + row.amountCents);
