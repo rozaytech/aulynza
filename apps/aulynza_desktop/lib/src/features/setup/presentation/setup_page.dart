@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart'; // Import necessário
 import 'package:aulynza_ui/aulynza_ui.dart';
 import '../data/school_repository.dart';
 import '../../../providers/database_provider.dart';
@@ -42,8 +43,8 @@ class _SetupPageState extends ConsumerState<SetupPage> {
       final repo = SchoolRepository(db);
       await repo.createSchool(name, code);
       
-      // Força o Riverpod a recalcular o estado de verificação da escola
       ref.invalidate(hasSchoolProvider);
+      if (mounted) context.go('/dashboard'); // Redirecionamento forçado
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

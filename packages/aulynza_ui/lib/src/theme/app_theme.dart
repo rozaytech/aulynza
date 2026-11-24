@@ -18,15 +18,18 @@ abstract class AppTheme {
         error: AppColors.error,
       ),
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.surface,
+        backgroundColor: AppColors.background,
         foregroundColor: AppColors.text,
         elevation: 0,
         centerTitle: false,
-        titleTextStyle: TextStyle(
-          fontFamily: fontFamily,
-          color: AppColors.text,
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
+        titleTextStyle: TextStyle(fontFamily: fontFamily, color: AppColors.text, fontSize: 20, fontWeight: FontWeight.bold),
+      ),
+      cardTheme: CardThemeData( // ALTERADO AQUI
+        color: AppColors.surface,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: Colors.black12),
         ),
       ),
       textTheme: const TextTheme(
@@ -60,15 +63,18 @@ abstract class AppTheme {
         error: AppColors.error,
       ),
       appBarTheme: const AppBarTheme(
-        backgroundColor: Color(0xFF1E293B),
+        backgroundColor: AppColors.primaryDark,
         foregroundColor: Colors.white,
         elevation: 0,
         centerTitle: false,
-        titleTextStyle: TextStyle(
-          fontFamily: fontFamily,
-          color: Colors.white,
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
+        titleTextStyle: TextStyle(fontFamily: fontFamily, color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+      ),
+      cardTheme: CardThemeData( // ALTERADO AQUI
+        color: const Color(0xFF1E293B),
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: Colors.white12),
         ),
       ),
       textTheme: const TextTheme(

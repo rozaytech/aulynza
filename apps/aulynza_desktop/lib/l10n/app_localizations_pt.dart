@@ -12,7 +12,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get appTitle => 'Aulynza Desk';
 
   @override
-  String get dashboardTitle => 'Aulynza Desk - Dashboard';
+  String get dashboardTitle => 'Painel Principal';
 
   @override
   String get offlineMode => 'Modo Offline';
@@ -50,4 +50,34 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get languageLabel => 'Idioma';
+
+  @override
+  String get menuDashboard => 'Painel Principal';
+
+  @override
+  String get menuStudents => 'Alunos';
+
+  @override
+  String get menuEnrollments => 'Matrículas';
+
+  @override
+  String get menuFinance => 'Financeiro';
+
+  @override
+  String get menuSettings => 'Configurações';
+
+  @override
+  String get dashboardTotalStudents => 'Total de Alunos';
+
+  @override
+  String get dashboardTotalRevenue => 'Receita Mensal';
+
+  @override
+  String get dashboardPendingFees => 'Propinas Pendentes';
+
+  @override
+  String get underConstruction => 'Módulo em Construção';
+
+  @override
+  String get trendUp => '+0% vs. mês anterior';
 }

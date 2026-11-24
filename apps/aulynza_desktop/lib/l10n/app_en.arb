@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
   "appTitle": "Aulynza Desk",
-  "dashboardTitle": "Aulynza Desk - Dashboard",
+  "dashboardTitle": "Dashboard",
   "offlineMode": "Offline Mode",
   "welcomeMessage": "Welcome to {schoolName}",
   "codeLabel": "Code: {code}",
@@ -12,5 +12,15 @@
   "themeDark": "Dark",
   "themeSystem": "System",
   "regionLangSection": "Region and Language",
-  "languageLabel": "Language"
+  "languageLabel": "Language",
+  "menuDashboard": "Dashboard",
+  "menuStudents": "Students",
+  "menuEnrollments": "Enrollments",
+  "menuFinance": "Finance",
+  "menuSettings": "Settings",
+  "dashboardTotalStudents": "Total Students",
+  "dashboardTotalRevenue": "Monthly Revenue",
+  "dashboardPendingFees": "Pending Fees",
+  "underConstruction": "Module Under Construction",
+  "trendUp": "+0% vs. last month"
 }

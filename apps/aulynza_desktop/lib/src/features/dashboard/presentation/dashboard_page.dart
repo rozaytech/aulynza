@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
-import 'package:go_router/go_router.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import '../../../providers/database_provider.dart';
+import '../../../providers/settings_provider.dart'; // Import necessário para ouvir o idioma
 import '../../setup/data/school_repository.dart';
 
 class DashboardPage extends ConsumerWidget {
@@ -15,52 +15,152 @@ class DashboardPage extends ConsumerWidget {
     final repo = SchoolRepository(db);
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.dashboardTitle),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.settings),
-            onPressed: () => context.push('/settings'),
+    // ESTA LINHA É O SEGREDO: Ouve a mudança de idioma para forçar a tradução dos cartões
+    ref.watch(localeProvider); 
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          FutureBuilder(
+            future: repo.getSchool(),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const SizedBox();
+              }
+              final school = snapshot.data;
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.welcomeMessage(school?.name ?? "Instituição"),
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    l10n.codeLabel(school?.code ?? "N/A"),
+                    style: const TextStyle(color: AppColors.secondary, fontSize: 15),
+                  ),
+                ],
+              );
+            },
           ),
-          Padding(
-            padding: const EdgeInsets.only(right: 16.0, left: 8.0),
-            child: Row(
-              children: [
-                const Icon(Icons.cloud_off, color: AppColors.secondary, size: 16),
-                const SizedBox(width: 4),
-                Text(l10n.offlineMode, style: const TextStyle(fontSize: 12, color: AppColors.secondary)),
-              ],
-            ),
-          )
+          const SizedBox(height: 40),
+          Row(
+            children: [
+              _KpiCard(
+                title: l10n.dashboardTotalStudents,
+                value: "0",
+                icon: Icons.people_alt_outlined,
+                color: AppColors.primary,
+                trend: l10n.trendUp,
+              ),
+              const SizedBox(width: 24),
+              _KpiCard(
+                title: l10n.dashboardTotalRevenue,
+                value: "0,00 MT",
+                icon: Icons.account_balance_wallet_outlined,
+                color: AppColors.accent,
+                trend: l10n.trendUp,
+              ),
+              const SizedBox(width: 24),
+              _KpiCard(
+                title: l10n.dashboardPendingFees,
+                value: "0,00 MT",
+                icon: Icons.receipt_long_outlined,
+                color: AppColors.error,
+                trend: l10n.trendUp,
+              ),
+            ],
+          ),
         ],
       ),
-      body: FutureBuilder(
-        future: repo.getSchool(),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          final school = snapshot.data;
-          return Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+    );
+  }
+}
+
+class _KpiCard extends StatelessWidget {
+  final String title;
+  final String value;
+  final IconData icon;
+  final Color color;
+  final String trend;
+
+  const _KpiCard({
+    required this.title,
+    required this.value,
+    required this.icon,
+    required this.color,
+    required this.trend,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.all(24),
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0xFF1E293B) : AppColors.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: isDark ? Colors.white12 : Colors.black12,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.02),
+              blurRadius: 8,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Icon(Icons.check_circle_outline, size: 80, color: AppColors.accent),
-                const SizedBox(height: 24),
                 Text(
-                  l10n.welcomeMessage(school?.name ?? "Instituição"),
-                  style: Theme.of(context).textTheme.headlineMedium,
+                  title,
+                  style: TextStyle(
+                    color: isDark ? Colors.white70 : AppColors.secondary,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  l10n.codeLabel(school?.code ?? "N/A"),
-                  style: const TextStyle(color: AppColors.secondary),
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Icon(icon, color: color, size: 22),
                 ),
               ],
             ),
-          );
-        },
+            const SizedBox(height: 20),
+            Text(
+              value,
+              style: TextStyle(
+                color: isDark ? Colors.white : AppColors.text,
+                fontSize: 28,
+                fontWeight: FontWeight.bold,
+                letterSpacing: -0.5,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              trend,
+              style: TextStyle(
+                color: color,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

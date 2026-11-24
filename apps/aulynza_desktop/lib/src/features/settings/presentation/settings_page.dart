@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import '../../../providers/settings_provider.dart';
 
@@ -12,13 +13,22 @@ class SettingsPage extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.settingsTitle),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(24),
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Row(
+            children: [
+              IconButton(
+                icon: const Icon(Icons.arrow_back),
+                onPressed: () => context.go('/dashboard'),
+              ),
+              const SizedBox(width: 8),
+              Text(l10n.settingsTitle, style: Theme.of(context).textTheme.headlineMedium),
+            ],
+          ),
+          const SizedBox(height: 32),
           Text(l10n.appearanceSection, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           Card(

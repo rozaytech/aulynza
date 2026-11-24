@@ -107,7 +107,7 @@ abstract class AppLocalizations {
   /// No description provided for @dashboardTitle.
   ///
   /// In pt, this message translates to:
-  /// **'Aulynza Desk - Dashboard'**
+  /// **'Painel Principal'**
   String get dashboardTitle;
 
   /// No description provided for @offlineMode.
@@ -175,6 +175,66 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Idioma'**
   String get languageLabel;
+
+  /// No description provided for @menuDashboard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Painel Principal'**
+  String get menuDashboard;
+
+  /// No description provided for @menuStudents.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alunos'**
+  String get menuStudents;
+
+  /// No description provided for @menuEnrollments.
+  ///
+  /// In pt, this message translates to:
+  /// **'Matrículas'**
+  String get menuEnrollments;
+
+  /// No description provided for @menuFinance.
+  ///
+  /// In pt, this message translates to:
+  /// **'Financeiro'**
+  String get menuFinance;
+
+  /// No description provided for @menuSettings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações'**
+  String get menuSettings;
+
+  /// No description provided for @dashboardTotalStudents.
+  ///
+  /// In pt, this message translates to:
+  /// **'Total de Alunos'**
+  String get dashboardTotalStudents;
+
+  /// No description provided for @dashboardTotalRevenue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Receita Mensal'**
+  String get dashboardTotalRevenue;
+
+  /// No description provided for @dashboardPendingFees.
+  ///
+  /// In pt, this message translates to:
+  /// **'Propinas Pendentes'**
+  String get dashboardPendingFees;
+
+  /// No description provided for @underConstruction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Módulo em Construção'**
+  String get underConstruction;
+
+  /// No description provided for @trendUp.
+  ///
+  /// In pt, this message translates to:
+  /// **'+0% vs. mês anterior'**
+  String get trendUp;
 }
 
 class _AppLocalizationsDelegate
