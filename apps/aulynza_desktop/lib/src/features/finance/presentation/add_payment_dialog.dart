@@ -104,9 +104,10 @@ class _AddPaymentDialogState extends ConsumerState<AddPaymentDialog> {
               items: [
                 DropdownMenuItem(value: 'cash', child: Text(l10n.methodCash)),
                 DropdownMenuItem(value: 'mpesa', child: Text(l10n.methodMpesa)),
-                DropdownMenuItem(value: 'emola', child: Text(l10n.methodEmola)), // NOVO
-                DropdownMenuItem(value: 'mkesh', child: Text(l10n.methodMkesh)), // NOVO
+                DropdownMenuItem(value: 'emola', child: Text(l10n.methodEmola)),
+                DropdownMenuItem(value: 'mkesh', child: Text(l10n.methodMkesh)),
                 DropdownMenuItem(value: 'transfer', child: Text(l10n.methodTransfer)),
+                DropdownMenuItem(value: 'card', child: Text(l10n.methodCard)), // NOVO
               ],
               onChanged: (v) => setState(() => _method = v!),
             ),

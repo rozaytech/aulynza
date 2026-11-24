@@ -29,7 +29,6 @@ class FinancePage extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(l10n.financeTitle, style: Theme.of(context).textTheme.headlineMedium),
-              // Resumo Total
               StreamBuilder<int>(
                 stream: repo.watchTotalRevenue(),
                 builder: (context, snapshot) {
@@ -106,6 +105,7 @@ class FinancePage extends ConsumerWidget {
                           if (methodStr == 'emola') methodStr = l10n.methodEmola;
                           if (methodStr == 'mkesh') methodStr = l10n.methodMkesh;
                           if (methodStr == 'transfer') methodStr = l10n.methodTransfer;
+                          if (methodStr == 'card') methodStr = l10n.methodCard; // NOVO
 
                           return DataRow(cells: [
                             DataCell(Text(p.receiptNumber, style: const TextStyle(fontWeight: FontWeight.w600))),

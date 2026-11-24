@@ -81,6 +81,7 @@
   "methodEmola": "e-Mola",
   "methodMkesh": "mKesh",
   "methodTransfer": "Bank Transfer",
+  "methodCard": "Bank Card",
   "paymentReference": "Reference / Transaction ID",
   "receiptGenerated": "Receipt generated: {number}",
   "paymentSuccess": "Payment recorded successfully!",

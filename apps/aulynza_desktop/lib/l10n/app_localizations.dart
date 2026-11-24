@@ -584,6 +584,12 @@ abstract class AppLocalizations {
   /// **'Transferência'**
   String get methodTransfer;
 
+  /// No description provided for @methodCard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cartão Bancário'**
+  String get methodCard;
+
   /// No description provided for @paymentReference.
   ///
   /// In pt, this message translates to:

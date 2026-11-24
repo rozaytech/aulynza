@@ -81,6 +81,7 @@
   "methodEmola": "e-Mola",
   "methodMkesh": "mKesh",
   "methodTransfer": "Transferência",
+  "methodCard": "Cartão Bancário",
   "paymentReference": "Referência / Nº Transação",
   "receiptGenerated": "Recibo gerado: {number}",
   "@receiptGenerated": {

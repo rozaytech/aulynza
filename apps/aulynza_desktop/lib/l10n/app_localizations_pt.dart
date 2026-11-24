@@ -259,6 +259,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get methodTransfer => 'Transferência';
 
   @override
+  String get methodCard => 'Cartão Bancário';
+
+  @override
   String get paymentReference => 'Referência / Nº Transação';
 
   @override
