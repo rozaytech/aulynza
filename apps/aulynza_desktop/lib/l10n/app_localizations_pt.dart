@@ -233,4 +233,36 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get logoComingSoon =>
       'Upload de logotipo será implementado na Fase de Documentos.';
+
+  @override
+  String get payFee => 'Registar Pagamento';
+
+  @override
+  String get amount => 'Valor (MT)';
+
+  @override
+  String get paymentMethod => 'Método de Pagamento';
+
+  @override
+  String get methodCash => 'Dinheiro';
+
+  @override
+  String get methodMpesa => 'M-Pesa';
+
+  @override
+  String get methodTransfer => 'Transferência';
+
+  @override
+  String get paymentReference => 'Referência / Nº Transação';
+
+  @override
+  String receiptGenerated(String number) {
+    return 'Recibo gerado: $number';
+  }
+
+  @override
+  String get paymentSuccess => 'Pagamento registado com sucesso!';
+
+  @override
+  String get currencySymbol => 'MT';
 }

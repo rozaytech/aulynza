@@ -5,6 +5,7 @@ import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import 'package:aulynza_local_db/aulynza_local_db.dart';
 import '../../../providers/database_provider.dart';
 import '../../setup/data/school_repository.dart';
+import '../../finance/presentation/add_payment_dialog.dart';
 import '../data/student_repository.dart';
 import 'add_student_dialog.dart';
 
@@ -80,7 +81,6 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
           ),
           const SizedBox(height: 24),
           
-          // BARRA DE PESQUISA E FILTROS (Agora fora do StreamBuilder)
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
@@ -137,11 +137,7 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                                 DropdownMenuItem(value: null, child: Text(l10n.all)),
                                 ...uniqueYears.map((y) => DropdownMenuItem(value: y, child: Text(y))),
                               ],
-                              onChanged: (val) {
-                                setState(() {
-                                  _selectedYear = val;
-                                });
-                              },
+                              onChanged: (val) => setState(() => _selectedYear = val),
                             ),
                           ),
                           const SizedBox(width: 16),
@@ -160,11 +156,7 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                                 DropdownMenuItem(value: null, child: Text(l10n.all)),
                                 ...uniqueClasses.map((c) => DropdownMenuItem(value: c, child: Text(c))),
                               ],
-                              onChanged: (val) {
-                                setState(() {
-                                  _selectedClass = val;
-                                });
-                              },
+                              onChanged: (val) => setState(() => _selectedClass = val),
                             ),
                           ),
                         ],
@@ -176,7 +168,6 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
             ),
           ),
           
-          // TABELA (Dentro do StreamBuilder)
           Expanded(
             child: StreamBuilder<List<Student>>(
               stream: studentRepo.watchAllStudents(),
@@ -221,13 +212,11 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                                 DataColumn(label: Text(l10n.colName)),
                                 DataColumn(label: Text(l10n.colClass)),
                                 DataColumn(label: Text(l10n.colYear)),
-                                DataColumn(label: Text(l10n.colEnrollment)),
                                 DataColumn(label: Text(l10n.colGuardian)),
                                 DataColumn(label: Text(l10n.colActions)),
                               ],
                               rows: filteredStudents.map((student) {
                                 final classStr = "${student.className ?? '-'} ${student.classGroup ?? ''}".trim();
-                                final enrollDateStr = "${student.enrollmentDate.day.toString().padLeft(2, '0')}/${student.enrollmentDate.month.toString().padLeft(2, '0')}/${student.enrollmentDate.year}";
 
                                 return DataRow(cells: [
                                   DataCell(
@@ -248,11 +237,23 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                                   ),
                                   DataCell(Text(classStr)),
                                   DataCell(Text(student.academicYear)),
-                                  DataCell(Text(enrollDateStr)),
                                   DataCell(Text(student.guardianName ?? '-')),
                                   DataCell(
                                     Row(
                                       children: [
+                                        IconButton(
+                                          icon: const Icon(Icons.payments_outlined, size: 20, color: AppColors.accent),
+                                          tooltip: l10n.payFee,
+                                          onPressed: () async {
+                                            final school = await schoolRepo.getSchool();
+                                            if (school != null && context.mounted) {
+                                              showDialog(
+                                                context: context, 
+                                                builder: (_) => AddPaymentDialog(schoolId: school.id, student: student),
+                                              );
+                                            }
+                                          },
+                                        ),
                                         IconButton(
                                           icon: const Icon(Icons.edit_outlined, size: 20, color: AppColors.primary),
                                           tooltip: l10n.editStudent,
@@ -276,10 +277,7 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                                                 title: Text(l10n.confirmDeleteTitle),
                                                 content: Text(l10n.confirmDeleteMessage(student.name)),
                                                 actions: [
-                                                  TextButton(
-                                                    onPressed: () => Navigator.of(ctx).pop(),
-                                                    child: Text(l10n.no),
-                                                  ),
+                                                  TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(l10n.no)),
                                                   ElevatedButton(
                                                     style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
                                                     onPressed: () async {

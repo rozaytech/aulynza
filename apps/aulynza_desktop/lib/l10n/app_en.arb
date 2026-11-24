@@ -58,7 +58,6 @@
   "filterClass": "Class",
   "exportBtn": "Export",
   "exportComingSoon": "Export will be implemented soon.",
-  
   "tabGeneral": "General Data",
   "tabAcademic": "Academic Parameters",
   "tabFinance": "Financial Parameters",
@@ -73,5 +72,15 @@
   "defaultTuition": "Base Tuition (MT)",
   "settingsSaved": "Settings saved successfully!",
   "logoUpload": "Upload Logo",
-  "logoComingSoon": "Logo upload will be implemented in the Documents phase."
+  "logoComingSoon": "Logo upload will be implemented in the Documents phase.",
+  "payFee": "Record Payment",
+  "amount": "Amount (MT)",
+  "paymentMethod": "Payment Method",
+  "methodCash": "Cash",
+  "methodMpesa": "M-Pesa",
+  "methodTransfer": "Bank Transfer",
+  "paymentReference": "Reference / Transaction ID",
+  "receiptGenerated": "Receipt generated: {number}",
+  "paymentSuccess": "Payment recorded successfully!",
+  "currencySymbol": "MT"
 }

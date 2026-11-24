@@ -58,7 +58,6 @@
   "filterClass": "Classe",
   "exportBtn": "Exportar",
   "exportComingSoon": "A exportação será implementada em breve.",
-  
   "tabGeneral": "Dados Gerais",
   "tabAcademic": "Parâmetros Académicos",
   "tabFinance": "Parâmetros Financeiros",
@@ -73,5 +72,22 @@
   "defaultTuition": "Propina Base (MT)",
   "settingsSaved": "Configurações guardadas com sucesso!",
   "logoUpload": "Carregar Logotipo",
-  "logoComingSoon": "Upload de logotipo será implementado na Fase de Documentos."
+  "logoComingSoon": "Upload de logotipo será implementado na Fase de Documentos.",
+  "payFee": "Registar Pagamento",
+  "amount": "Valor (MT)",
+  "paymentMethod": "Método de Pagamento",
+  "methodCash": "Dinheiro",
+  "methodMpesa": "M-Pesa",
+  "methodTransfer": "Transferência",
+  "paymentReference": "Referência / Nº Transação",
+  "receiptGenerated": "Recibo gerado: {number}",
+  "@receiptGenerated": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentSuccess": "Pagamento registado com sucesso!",
+  "currencySymbol": "MT"
 }

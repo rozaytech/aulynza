@@ -233,4 +233,36 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get logoComingSoon =>
       'Logo upload will be implemented in the Documents phase.';
+
+  @override
+  String get payFee => 'Record Payment';
+
+  @override
+  String get amount => 'Amount (MT)';
+
+  @override
+  String get paymentMethod => 'Payment Method';
+
+  @override
+  String get methodCash => 'Cash';
+
+  @override
+  String get methodMpesa => 'M-Pesa';
+
+  @override
+  String get methodTransfer => 'Bank Transfer';
+
+  @override
+  String get paymentReference => 'Reference / Transaction ID';
+
+  @override
+  String receiptGenerated(String number) {
+    return 'Receipt generated: $number';
+  }
+
+  @override
+  String get paymentSuccess => 'Payment recorded successfully!';
+
+  @override
+  String get currencySymbol => 'MT';
 }

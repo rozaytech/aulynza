@@ -535,6 +535,66 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Upload de logotipo será implementado na Fase de Documentos.'**
   String get logoComingSoon;
+
+  /// No description provided for @payFee.
+  ///
+  /// In pt, this message translates to:
+  /// **'Registar Pagamento'**
+  String get payFee;
+
+  /// No description provided for @amount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Valor (MT)'**
+  String get amount;
+
+  /// No description provided for @paymentMethod.
+  ///
+  /// In pt, this message translates to:
+  /// **'Método de Pagamento'**
+  String get paymentMethod;
+
+  /// No description provided for @methodCash.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dinheiro'**
+  String get methodCash;
+
+  /// No description provided for @methodMpesa.
+  ///
+  /// In pt, this message translates to:
+  /// **'M-Pesa'**
+  String get methodMpesa;
+
+  /// No description provided for @methodTransfer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Transferência'**
+  String get methodTransfer;
+
+  /// No description provided for @paymentReference.
+  ///
+  /// In pt, this message translates to:
+  /// **'Referência / Nº Transação'**
+  String get paymentReference;
+
+  /// No description provided for @receiptGenerated.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recibo gerado: {number}'**
+  String receiptGenerated(String number);
+
+  /// No description provided for @paymentSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pagamento registado com sucesso!'**
+  String get paymentSuccess;
+
+  /// No description provided for @currencySymbol.
+  ///
+  /// In pt, this message translates to:
+  /// **'MT'**
+  String get currencySymbol;
 }
 
 class _AppLocalizationsDelegate
