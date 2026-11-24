@@ -4,21 +4,7 @@
   "dashboardTitle": "Painel Principal",
   "offlineMode": "Modo Offline",
   "welcomeMessage": "Bem-vindo à {schoolName}",
-  "@welcomeMessage": {
-    "placeholders": {
-      "schoolName": {
-        "type": "String"
-      }
-    }
-  },
   "codeLabel": "Código: {code}",
-  "@codeLabel": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
   "settingsTitle": "Configurações",
   "appearanceSection": "Aparência",
   "appThemeLabel": "Tema da Aplicação",
@@ -36,5 +22,26 @@
   "dashboardTotalRevenue": "Receita Mensal",
   "dashboardPendingFees": "Propinas Pendentes",
   "underConstruction": "Módulo em Construção",
-  "trendUp": "+0% vs. mês anterior"
+  "trendUp": "+0% vs. mês anterior",
+  "studentsTitle": "Gestão de Alunos",
+  "addStudent": "Novo Aluno",
+  "studentName": "Nome Completo",
+  "studentBirthDate": "Data de Nascimento",
+  "studentGender": "Género",
+  "genderMale": "Masculino",
+  "genderFemale": "Feminino",
+  "guardianName": "Nome do Encarregado",
+  "guardianPhone": "Contacto Telefónico",
+  "save": "Guardar",
+  "cancel": "Cancelar",
+  "noStudentsFound": "Nenhum aluno registado.",
+  "academicYear": "Ano Lectivo",
+  "className": "Classe",
+  "classGroup": "Turma",
+  "enrollmentDate": "Data de Matrícula",
+  "colName": "Nome",
+  "colClass": "Classe / Turma",
+  "colYear": "Ano Lectivo",
+  "colEnrollment": "Matrícula",
+  "colGuardian": "Encarregado"
 }

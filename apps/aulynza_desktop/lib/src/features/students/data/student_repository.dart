@@ -1,0 +1,49 @@
+import 'package:aulynza_local_db/aulynza_local_db.dart';
+import 'package:drift/drift.dart';
+import 'package:uuid/uuid.dart';
+
+class StudentRepository {
+  final LocalDatabase db;
+  final _uuid = const Uuid();
+
+  StudentRepository(this.db);
+
+  Stream<List<Student>> watchAllStudents() {
+    return (db.select(db.students)
+          ..where((t) => t.deletedAt.isNull())
+          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]))
+      .watch();
+  }
+
+  Future<void> addStudent({
+    required String schoolId,
+    required String name,
+    DateTime? birthDate,
+    String? gender,
+    String? guardianName,
+    String? guardianPhone,
+    required String academicYear,
+    String? className,
+    String? classGroup,
+    required DateTime enrollmentDate,
+  }) async {
+    final now = DateTime.now();
+    await db.into(db.students).insert(
+          StudentsCompanion.insert(
+            id: _uuid.v4(),
+            schoolId: schoolId,
+            name: name,
+            birthDate: Value(birthDate),
+            gender: Value(gender),
+            guardianName: Value(guardianName),
+            guardianPhone: Value(guardianPhone),
+            academicYear: academicYear,
+            className: Value(className),
+            classGroup: Value(classGroup),
+            enrollmentDate: enrollmentDate,
+            createdAt: now,
+            updatedAt: now,
+          ),
+        );
+  }
+}

@@ -1,0 +1,151 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:aulynza_desktop/l10n/app_localizations.dart';
+import '../../../providers/database_provider.dart';
+import '../data/student_repository.dart';
+
+class AddStudentDialog extends ConsumerStatefulWidget {
+  final String schoolId;
+
+  const AddStudentDialog({super.key, required this.schoolId});
+
+  @override
+  ConsumerState<AddStudentDialog> createState() => _AddStudentDialogState();
+}
+
+class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
+  final _nameController = TextEditingController();
+  final _guardianController = TextEditingController();
+  final _phoneController = TextEditingController();
+  final _yearController = TextEditingController(text: DateTime.now().year.toString());
+  final _classController = TextEditingController();
+  final _groupController = TextEditingController();
+  
+  String _gender = 'M';
+  DateTime? _birthDate;
+  DateTime _enrollmentDate = DateTime.now();
+  bool _isLoading = false;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _guardianController.dispose();
+    _phoneController.dispose();
+    _yearController.dispose();
+    _classController.dispose();
+    _groupController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final name = _nameController.text.trim();
+    if (name.isEmpty) return;
+
+    setState(() => _isLoading = true);
+
+    try {
+      final db = ref.read(databaseProvider);
+      final repo = StudentRepository(db);
+      await repo.addStudent(
+        schoolId: widget.schoolId,
+        name: name,
+        birthDate: _birthDate,
+        gender: _gender,
+        guardianName: _guardianController.text.trim(),
+        guardianPhone: _phoneController.text.trim(),
+        academicYear: _yearController.text.trim(),
+        className: _classController.text.trim(),
+        classGroup: _groupController.text.trim(),
+        enrollmentDate: _enrollmentDate,
+      );
+      if (mounted) Navigator.of(context).pop();
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Erro ao guardar: $e')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return AlertDialog(
+      title: Text(l10n.addStudent),
+      content: SizedBox(
+        width: 600,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: _nameController,
+                decoration: InputDecoration(labelText: l10n.studentName, border: const OutlineInputBorder()),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextFormField(
+                      readOnly: true,
+                      decoration: InputDecoration(
+                        labelText: l10n.studentBirthDate,
+                        border: const OutlineInputBorder(),
+                        hintText: _birthDate != null ? "${_birthDate!.day}/${_birthDate!.month}/${_birthDate!.year}" : "dd/mm/aaaa",
+                      ),
+                      onTap: () async {
+                        final picked = await showDatePicker(context: context, initialDate: DateTime(2015), firstDate: DateTime(1990), lastDate: DateTime.now());
+                        if (picked != null) setState(() => _birthDate = picked);
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: DropdownButtonFormField<String>(
+                      value: _gender,
+                      decoration: InputDecoration(labelText: l10n.studentGender, border: const OutlineInputBorder()),
+                      items: [
+                        DropdownMenuItem(value: 'M', child: Text(l10n.genderMale)),
+                        DropdownMenuItem(value: 'F', child: Text(l10n.genderFemale)),
+                      ],
+                      onChanged: (v) => setState(() => _gender = v!),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 24),
+              Row(
+                children: [
+                  Expanded(child: TextField(controller: _yearController, decoration: InputDecoration(labelText: l10n.academicYear, border: const OutlineInputBorder()))),
+                  const SizedBox(width: 16),
+                  Expanded(child: TextField(controller: _classController, decoration: InputDecoration(labelText: l10n.className, border: const OutlineInputBorder()))),
+                  const SizedBox(width: 16),
+                  Expanded(child: TextField(controller: _groupController, decoration: InputDecoration(labelText: l10n.classGroup, border: const OutlineInputBorder()))),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(child: TextField(controller: _guardianController, decoration: InputDecoration(labelText: l10n.guardianName, border: const OutlineInputBorder()))),
+                  const SizedBox(width: 16),
+                  Expanded(child: TextField(controller: _phoneController, decoration: InputDecoration(labelText: l10n.guardianPhone, border: const OutlineInputBorder()))),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(l10n.cancel)),
+        ElevatedButton(
+          onPressed: _isLoading ? null : _save,
+          child: _isLoading ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2)) : Text(l10n.save),
+        ),
+      ],
+    );
+  }
+}

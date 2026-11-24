@@ -18,12 +18,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offlineMode => 'Offline Mode';
 
   @override
-  String welcomeMessage(String schoolName) {
+  String welcomeMessage(Object schoolName) {
     return 'Welcome to $schoolName';
   }
 
   @override
-  String codeLabel(String code) {
+  String codeLabel(Object code) {
     return 'Code: $code';
   }
 
@@ -80,4 +80,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trendUp => '+0% vs. last month';
+
+  @override
+  String get studentsTitle => 'Student Management';
+
+  @override
+  String get addStudent => 'New Student';
+
+  @override
+  String get studentName => 'Full Name';
+
+  @override
+  String get studentBirthDate => 'Date of Birth';
+
+  @override
+  String get studentGender => 'Gender';
+
+  @override
+  String get genderMale => 'Male';
+
+  @override
+  String get genderFemale => 'Female';
+
+  @override
+  String get guardianName => 'Guardian Name';
+
+  @override
+  String get guardianPhone => 'Phone Number';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get noStudentsFound => 'No students registered.';
+
+  @override
+  String get academicYear => 'Academic Year';
+
+  @override
+  String get className => 'Class';
+
+  @override
+  String get classGroup => 'Group';
+
+  @override
+  String get enrollmentDate => 'Enrollment Date';
+
+  @override
+  String get colName => 'Name';
+
+  @override
+  String get colClass => 'Class / Group';
+
+  @override
+  String get colYear => 'Academic Year';
+
+  @override
+  String get colEnrollment => 'Enrollment';
+
+  @override
+  String get colGuardian => 'Guardian';
 }

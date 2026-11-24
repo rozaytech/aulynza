@@ -18,12 +18,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get offlineMode => 'Modo Offline';
 
   @override
-  String welcomeMessage(String schoolName) {
+  String welcomeMessage(Object schoolName) {
     return 'Bem-vindo à $schoolName';
   }
 
   @override
-  String codeLabel(String code) {
+  String codeLabel(Object code) {
     return 'Código: $code';
   }
 
@@ -80,4 +80,67 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get trendUp => '+0% vs. mês anterior';
+
+  @override
+  String get studentsTitle => 'Gestão de Alunos';
+
+  @override
+  String get addStudent => 'Novo Aluno';
+
+  @override
+  String get studentName => 'Nome Completo';
+
+  @override
+  String get studentBirthDate => 'Data de Nascimento';
+
+  @override
+  String get studentGender => 'Género';
+
+  @override
+  String get genderMale => 'Masculino';
+
+  @override
+  String get genderFemale => 'Feminino';
+
+  @override
+  String get guardianName => 'Nome do Encarregado';
+
+  @override
+  String get guardianPhone => 'Contacto Telefónico';
+
+  @override
+  String get save => 'Guardar';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get noStudentsFound => 'Nenhum aluno registado.';
+
+  @override
+  String get academicYear => 'Ano Lectivo';
+
+  @override
+  String get className => 'Classe';
+
+  @override
+  String get classGroup => 'Turma';
+
+  @override
+  String get enrollmentDate => 'Data de Matrícula';
+
+  @override
+  String get colName => 'Nome';
+
+  @override
+  String get colClass => 'Classe / Turma';
+
+  @override
+  String get colYear => 'Ano Lectivo';
+
+  @override
+  String get colEnrollment => 'Matrícula';
+
+  @override
+  String get colGuardian => 'Encarregado';
 }

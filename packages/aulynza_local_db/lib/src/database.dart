@@ -5,15 +5,29 @@ import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 import 'tables/app_meta_table.dart';
 import 'tables/schools_table.dart';
+import 'tables/students_table.dart';
 
 part 'database.g.dart';
 
-@DriftDatabase(tables: [AppMeta, Schools])
+@DriftDatabase(tables: [AppMeta, Schools, Students])
 class LocalDatabase extends _$LocalDatabase {
   LocalDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 3; // Versão atualizada
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+        onCreate: (Migrator m) async {
+          await m.createAll();
+        },
+        onUpgrade: (Migrator m, int from, int to) async {
+          for (var table in allTables) {
+            await m.deleteTable(table.actualTableName);
+          }
+          await m.createAll();
+        },
+      );
 }
 
 LazyDatabase _openConnection() {

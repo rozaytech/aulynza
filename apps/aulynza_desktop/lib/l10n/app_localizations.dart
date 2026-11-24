@@ -120,13 +120,13 @@ abstract class AppLocalizations {
   ///
   /// In pt, this message translates to:
   /// **'Bem-vindo à {schoolName}'**
-  String welcomeMessage(String schoolName);
+  String welcomeMessage(Object schoolName);
 
   /// No description provided for @codeLabel.
   ///
   /// In pt, this message translates to:
   /// **'Código: {code}'**
-  String codeLabel(String code);
+  String codeLabel(Object code);
 
   /// No description provided for @settingsTitle.
   ///
@@ -235,6 +235,132 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'+0% vs. mês anterior'**
   String get trendUp;
+
+  /// No description provided for @studentsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gestão de Alunos'**
+  String get studentsTitle;
+
+  /// No description provided for @addStudent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo Aluno'**
+  String get addStudent;
+
+  /// No description provided for @studentName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome Completo'**
+  String get studentName;
+
+  /// No description provided for @studentBirthDate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data de Nascimento'**
+  String get studentBirthDate;
+
+  /// No description provided for @studentGender.
+  ///
+  /// In pt, this message translates to:
+  /// **'Género'**
+  String get studentGender;
+
+  /// No description provided for @genderMale.
+  ///
+  /// In pt, this message translates to:
+  /// **'Masculino'**
+  String get genderMale;
+
+  /// No description provided for @genderFemale.
+  ///
+  /// In pt, this message translates to:
+  /// **'Feminino'**
+  String get genderFemale;
+
+  /// No description provided for @guardianName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do Encarregado'**
+  String get guardianName;
+
+  /// No description provided for @guardianPhone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Contacto Telefónico'**
+  String get guardianPhone;
+
+  /// No description provided for @save.
+  ///
+  /// In pt, this message translates to:
+  /// **'Guardar'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get cancel;
+
+  /// No description provided for @noStudentsFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum aluno registado.'**
+  String get noStudentsFound;
+
+  /// No description provided for @academicYear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ano Lectivo'**
+  String get academicYear;
+
+  /// No description provided for @className.
+  ///
+  /// In pt, this message translates to:
+  /// **'Classe'**
+  String get className;
+
+  /// No description provided for @classGroup.
+  ///
+  /// In pt, this message translates to:
+  /// **'Turma'**
+  String get classGroup;
+
+  /// No description provided for @enrollmentDate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data de Matrícula'**
+  String get enrollmentDate;
+
+  /// No description provided for @colName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome'**
+  String get colName;
+
+  /// No description provided for @colClass.
+  ///
+  /// In pt, this message translates to:
+  /// **'Classe / Turma'**
+  String get colClass;
+
+  /// No description provided for @colYear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ano Lectivo'**
+  String get colYear;
+
+  /// No description provided for @colEnrollment.
+  ///
+  /// In pt, this message translates to:
+  /// **'Matrícula'**
+  String get colEnrollment;
+
+  /// No description provided for @colGuardian.
+  ///
+  /// In pt, this message translates to:
+  /// **'Encarregado'**
+  String get colGuardian;
 }
 
 class _AppLocalizationsDelegate

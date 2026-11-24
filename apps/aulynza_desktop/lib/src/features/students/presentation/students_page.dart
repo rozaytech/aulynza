@@ -1,0 +1,120 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:aulynza_ui/aulynza_ui.dart';
+import 'package:aulynza_desktop/l10n/app_localizations.dart';
+import 'package:aulynza_local_db/aulynza_local_db.dart';
+import '../../../providers/database_provider.dart';
+import '../../setup/data/school_repository.dart';
+import '../data/student_repository.dart';
+import 'add_student_dialog.dart';
+
+class StudentsPage extends ConsumerWidget {
+  const StudentsPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final db = ref.watch(databaseProvider);
+    final studentRepo = StudentRepository(db);
+    final schoolRepo = SchoolRepository(db);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Padding(
+      padding: const EdgeInsets.all(32.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(l10n.studentsTitle, style: Theme.of(context).textTheme.headlineMedium),
+              ElevatedButton.icon(
+                onPressed: () async {
+                  final school = await schoolRepo.getSchool();
+                  if (school != null && context.mounted) {
+                    showDialog(context: context, builder: (_) => AddStudentDialog(schoolId: school.id));
+                  }
+                },
+                icon: const Icon(Icons.add),
+                label: Text(l10n.addStudent),
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          Expanded(
+            child: StreamBuilder<List<Student>>(
+              stream: studentRepo.watchAllStudents(),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                final students = snapshot.data ?? [];
+                
+                if (students.isEmpty) {
+                  return Center(child: Text(l10n.noStudentsFound, style: const TextStyle(color: AppColors.secondary, fontSize: 16)));
+                }
+
+                return Container(
+                  decoration: BoxDecoration(
+                    color: isDark ? const Color(0xFF1E293B) : AppColors.surface,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: isDark ? Colors.white12 : Colors.black12),
+                  ),
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.vertical,
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: DataTable(
+                        headingTextStyle: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: isDark ? Colors.white70 : AppColors.secondary,
+                        ),
+                        dataTextStyle: TextStyle(
+                          color: isDark ? Colors.white : AppColors.text,
+                        ),
+                        columns: [
+                          DataColumn(label: Text(l10n.colName)),
+                          DataColumn(label: Text(l10n.colClass)),
+                          DataColumn(label: Text(l10n.colYear)),
+                          DataColumn(label: Text(l10n.colEnrollment)),
+                          DataColumn(label: Text(l10n.colGuardian)),
+                        ],
+                        rows: students.map((student) {
+                          final classStr = "${student.className ?? '-'} ${student.classGroup ?? ''}".trim();
+                          final enrollDateStr = "${student.enrollmentDate.day.toString().padLeft(2, '0')}/${student.enrollmentDate.month.toString().padLeft(2, '0')}/${student.enrollmentDate.year}";
+                          
+                          return DataRow(cells: [
+                            DataCell(
+                              Row(
+                                children: [
+                                  CircleAvatar(
+                                    radius: 16,
+                                    backgroundColor: AppColors.primary.withValues(alpha: 0.1),
+                                    child: Text(
+                                      student.name.substring(0, 1).toUpperCase(),
+                                      style: const TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.bold),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Text(student.name, style: const TextStyle(fontWeight: FontWeight.w600)),
+                                ],
+                              ),
+                            ),
+                            DataCell(Text(classStr)),
+                            DataCell(Text(student.academicYear)),
+                            DataCell(Text(enrollDateStr)),
+                            DataCell(Text(student.guardianName ?? '-')),
+                          ]);
+                        }).toList(),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
