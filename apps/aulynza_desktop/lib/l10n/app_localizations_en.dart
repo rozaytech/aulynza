@@ -186,5 +186,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportBtn => 'Export';
 
   @override
-  String get exportComingSoon => 'PDF/Excel export will be implemented soon.';
+  String get exportComingSoon => 'Export will be implemented soon.';
+
+  @override
+  String get tabGeneral => 'General Data';
+
+  @override
+  String get tabAcademic => 'Academic Parameters';
+
+  @override
+  String get tabFinance => 'Financial Parameters';
+
+  @override
+  String get schoolName => 'Institution Name';
+
+  @override
+  String get schoolCode => 'Acronym / Code';
+
+  @override
+  String get schoolNuit => 'NUIT (Tax ID)';
+
+  @override
+  String get schoolAddress => 'Physical Address';
+
+  @override
+  String get schoolPhone => 'Phone Number';
+
+  @override
+  String get schoolEmail => 'Email';
+
+  @override
+  String get currentAcademicYear => 'Current Academic Year';
+
+  @override
+  String get currentTerm => 'Current Term';
+
+  @override
+  String get defaultTuition => 'Base Tuition (MT)';
+
+  @override
+  String get settingsSaved => 'Settings saved successfully!';
+
+  @override
+  String get logoUpload => 'Upload Logo';
+
+  @override
+  String get logoComingSoon =>
+      'Logo upload will be implemented in the Documents phase.';
 }

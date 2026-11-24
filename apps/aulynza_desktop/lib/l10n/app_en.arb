@@ -57,5 +57,21 @@
   "filterYear": "Academic Year",
   "filterClass": "Class",
   "exportBtn": "Export",
-  "exportComingSoon": "PDF/Excel export will be implemented soon."
+  "exportComingSoon": "Export will be implemented soon.",
+  
+  "tabGeneral": "General Data",
+  "tabAcademic": "Academic Parameters",
+  "tabFinance": "Financial Parameters",
+  "schoolName": "Institution Name",
+  "schoolCode": "Acronym / Code",
+  "schoolNuit": "NUIT (Tax ID)",
+  "schoolAddress": "Physical Address",
+  "schoolPhone": "Phone Number",
+  "schoolEmail": "Email",
+  "currentAcademicYear": "Current Academic Year",
+  "currentTerm": "Current Term",
+  "defaultTuition": "Base Tuition (MT)",
+  "settingsSaved": "Settings saved successfully!",
+  "logoUpload": "Upload Logo",
+  "logoComingSoon": "Logo upload will be implemented in the Documents phase."
 }

@@ -443,8 +443,98 @@ abstract class AppLocalizations {
   /// No description provided for @exportComingSoon.
   ///
   /// In pt, this message translates to:
-  /// **'A exportação para PDF/Excel será implementada em breve.'**
+  /// **'A exportação será implementada em breve.'**
   String get exportComingSoon;
+
+  /// No description provided for @tabGeneral.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dados Gerais'**
+  String get tabGeneral;
+
+  /// No description provided for @tabAcademic.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parâmetros Académicos'**
+  String get tabAcademic;
+
+  /// No description provided for @tabFinance.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parâmetros Financeiros'**
+  String get tabFinance;
+
+  /// No description provided for @schoolName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome da Instituição'**
+  String get schoolName;
+
+  /// No description provided for @schoolCode.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sigla / Código'**
+  String get schoolCode;
+
+  /// No description provided for @schoolNuit.
+  ///
+  /// In pt, this message translates to:
+  /// **'NUIT'**
+  String get schoolNuit;
+
+  /// No description provided for @schoolAddress.
+  ///
+  /// In pt, this message translates to:
+  /// **'Endereço Físico'**
+  String get schoolAddress;
+
+  /// No description provided for @schoolPhone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Contacto Telefónico'**
+  String get schoolPhone;
+
+  /// No description provided for @schoolEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Email'**
+  String get schoolEmail;
+
+  /// No description provided for @currentAcademicYear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ano Lectivo Actual'**
+  String get currentAcademicYear;
+
+  /// No description provided for @currentTerm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Período Actual'**
+  String get currentTerm;
+
+  /// No description provided for @defaultTuition.
+  ///
+  /// In pt, this message translates to:
+  /// **'Propina Base (MT)'**
+  String get defaultTuition;
+
+  /// No description provided for @settingsSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações guardadas com sucesso!'**
+  String get settingsSaved;
+
+  /// No description provided for @logoUpload.
+  ///
+  /// In pt, this message translates to:
+  /// **'Carregar Logotipo'**
+  String get logoUpload;
+
+  /// No description provided for @logoComingSoon.
+  ///
+  /// In pt, this message translates to:
+  /// **'Upload de logotipo será implementado na Fase de Documentos.'**
+  String get logoComingSoon;
 }
 
 class _AppLocalizationsDelegate

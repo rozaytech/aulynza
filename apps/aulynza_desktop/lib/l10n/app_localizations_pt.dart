@@ -186,6 +186,51 @@ class AppLocalizationsPt extends AppLocalizations {
   String get exportBtn => 'Exportar';
 
   @override
-  String get exportComingSoon =>
-      'A exportação para PDF/Excel será implementada em breve.';
+  String get exportComingSoon => 'A exportação será implementada em breve.';
+
+  @override
+  String get tabGeneral => 'Dados Gerais';
+
+  @override
+  String get tabAcademic => 'Parâmetros Académicos';
+
+  @override
+  String get tabFinance => 'Parâmetros Financeiros';
+
+  @override
+  String get schoolName => 'Nome da Instituição';
+
+  @override
+  String get schoolCode => 'Sigla / Código';
+
+  @override
+  String get schoolNuit => 'NUIT';
+
+  @override
+  String get schoolAddress => 'Endereço Físico';
+
+  @override
+  String get schoolPhone => 'Contacto Telefónico';
+
+  @override
+  String get schoolEmail => 'Email';
+
+  @override
+  String get currentAcademicYear => 'Ano Lectivo Actual';
+
+  @override
+  String get currentTerm => 'Período Actual';
+
+  @override
+  String get defaultTuition => 'Propina Base (MT)';
+
+  @override
+  String get settingsSaved => 'Configurações guardadas com sucesso!';
+
+  @override
+  String get logoUpload => 'Carregar Logotipo';
+
+  @override
+  String get logoComingSoon =>
+      'Upload de logotipo será implementado na Fase de Documentos.';
 }

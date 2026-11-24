@@ -218,6 +218,53 @@ class $SchoolsTable extends Schools with TableInfo<$SchoolsTable, School> {
           GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 50),
       type: DriftSqlType.string,
       requiredDuringInsert: false);
+  static const VerificationMeta _nuitMeta = const VerificationMeta('nuit');
+  @override
+  late final GeneratedColumn<String> nuit = GeneratedColumn<String>(
+      'nuit', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _addressMeta =
+      const VerificationMeta('address');
+  @override
+  late final GeneratedColumn<String> address = GeneratedColumn<String>(
+      'address', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _phoneMeta = const VerificationMeta('phone');
+  @override
+  late final GeneratedColumn<String> phone = GeneratedColumn<String>(
+      'phone', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _emailMeta = const VerificationMeta('email');
+  @override
+  late final GeneratedColumn<String> email = GeneratedColumn<String>(
+      'email', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _logoPathMeta =
+      const VerificationMeta('logoPath');
+  @override
+  late final GeneratedColumn<String> logoPath = GeneratedColumn<String>(
+      'logo_path', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _currentAcademicYearMeta =
+      const VerificationMeta('currentAcademicYear');
+  @override
+  late final GeneratedColumn<String> currentAcademicYear =
+      GeneratedColumn<String>('current_academic_year', aliasedName, true,
+          type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _currentTermMeta =
+      const VerificationMeta('currentTerm');
+  @override
+  late final GeneratedColumn<String> currentTerm = GeneratedColumn<String>(
+      'current_term', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _defaultTuitionCentsMeta =
+      const VerificationMeta('defaultTuitionCents');
+  @override
+  late final GeneratedColumn<int> defaultTuitionCents = GeneratedColumn<int>(
+      'default_tuition_cents', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
   static const VerificationMeta _createdAtMeta =
       const VerificationMeta('createdAt');
   @override
@@ -231,7 +278,21 @@ class $SchoolsTable extends Schools with TableInfo<$SchoolsTable, School> {
       'updated_at', aliasedName, false,
       type: DriftSqlType.dateTime, requiredDuringInsert: true);
   @override
-  List<GeneratedColumn> get $columns => [id, name, code, createdAt, updatedAt];
+  List<GeneratedColumn> get $columns => [
+        id,
+        name,
+        code,
+        nuit,
+        address,
+        phone,
+        email,
+        logoPath,
+        currentAcademicYear,
+        currentTerm,
+        defaultTuitionCents,
+        createdAt,
+        updatedAt
+      ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -256,6 +317,44 @@ class $SchoolsTable extends Schools with TableInfo<$SchoolsTable, School> {
     if (data.containsKey('code')) {
       context.handle(
           _codeMeta, code.isAcceptableOrUnknown(data['code']!, _codeMeta));
+    }
+    if (data.containsKey('nuit')) {
+      context.handle(
+          _nuitMeta, nuit.isAcceptableOrUnknown(data['nuit']!, _nuitMeta));
+    }
+    if (data.containsKey('address')) {
+      context.handle(_addressMeta,
+          address.isAcceptableOrUnknown(data['address']!, _addressMeta));
+    }
+    if (data.containsKey('phone')) {
+      context.handle(
+          _phoneMeta, phone.isAcceptableOrUnknown(data['phone']!, _phoneMeta));
+    }
+    if (data.containsKey('email')) {
+      context.handle(
+          _emailMeta, email.isAcceptableOrUnknown(data['email']!, _emailMeta));
+    }
+    if (data.containsKey('logo_path')) {
+      context.handle(_logoPathMeta,
+          logoPath.isAcceptableOrUnknown(data['logo_path']!, _logoPathMeta));
+    }
+    if (data.containsKey('current_academic_year')) {
+      context.handle(
+          _currentAcademicYearMeta,
+          currentAcademicYear.isAcceptableOrUnknown(
+              data['current_academic_year']!, _currentAcademicYearMeta));
+    }
+    if (data.containsKey('current_term')) {
+      context.handle(
+          _currentTermMeta,
+          currentTerm.isAcceptableOrUnknown(
+              data['current_term']!, _currentTermMeta));
+    }
+    if (data.containsKey('default_tuition_cents')) {
+      context.handle(
+          _defaultTuitionCentsMeta,
+          defaultTuitionCents.isAcceptableOrUnknown(
+              data['default_tuition_cents']!, _defaultTuitionCentsMeta));
     }
     if (data.containsKey('created_at')) {
       context.handle(_createdAtMeta,
@@ -284,6 +383,22 @@ class $SchoolsTable extends Schools with TableInfo<$SchoolsTable, School> {
           .read(DriftSqlType.string, data['${effectivePrefix}name'])!,
       code: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}code']),
+      nuit: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}nuit']),
+      address: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}address']),
+      phone: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}phone']),
+      email: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}email']),
+      logoPath: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}logo_path']),
+      currentAcademicYear: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}current_academic_year']),
+      currentTerm: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}current_term']),
+      defaultTuitionCents: attachedDatabase.typeMapping.read(
+          DriftSqlType.int, data['${effectivePrefix}default_tuition_cents'])!,
       createdAt: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
       updatedAt: attachedDatabase.typeMapping
@@ -301,12 +416,28 @@ class School extends DataClass implements Insertable<School> {
   final String id;
   final String name;
   final String? code;
+  final String? nuit;
+  final String? address;
+  final String? phone;
+  final String? email;
+  final String? logoPath;
+  final String? currentAcademicYear;
+  final String? currentTerm;
+  final int defaultTuitionCents;
   final DateTime createdAt;
   final DateTime updatedAt;
   const School(
       {required this.id,
       required this.name,
       this.code,
+      this.nuit,
+      this.address,
+      this.phone,
+      this.email,
+      this.logoPath,
+      this.currentAcademicYear,
+      this.currentTerm,
+      required this.defaultTuitionCents,
       required this.createdAt,
       required this.updatedAt});
   @override
@@ -317,6 +448,28 @@ class School extends DataClass implements Insertable<School> {
     if (!nullToAbsent || code != null) {
       map['code'] = Variable<String>(code);
     }
+    if (!nullToAbsent || nuit != null) {
+      map['nuit'] = Variable<String>(nuit);
+    }
+    if (!nullToAbsent || address != null) {
+      map['address'] = Variable<String>(address);
+    }
+    if (!nullToAbsent || phone != null) {
+      map['phone'] = Variable<String>(phone);
+    }
+    if (!nullToAbsent || email != null) {
+      map['email'] = Variable<String>(email);
+    }
+    if (!nullToAbsent || logoPath != null) {
+      map['logo_path'] = Variable<String>(logoPath);
+    }
+    if (!nullToAbsent || currentAcademicYear != null) {
+      map['current_academic_year'] = Variable<String>(currentAcademicYear);
+    }
+    if (!nullToAbsent || currentTerm != null) {
+      map['current_term'] = Variable<String>(currentTerm);
+    }
+    map['default_tuition_cents'] = Variable<int>(defaultTuitionCents);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
@@ -327,6 +480,24 @@ class School extends DataClass implements Insertable<School> {
       id: Value(id),
       name: Value(name),
       code: code == null && nullToAbsent ? const Value.absent() : Value(code),
+      nuit: nuit == null && nullToAbsent ? const Value.absent() : Value(nuit),
+      address: address == null && nullToAbsent
+          ? const Value.absent()
+          : Value(address),
+      phone:
+          phone == null && nullToAbsent ? const Value.absent() : Value(phone),
+      email:
+          email == null && nullToAbsent ? const Value.absent() : Value(email),
+      logoPath: logoPath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(logoPath),
+      currentAcademicYear: currentAcademicYear == null && nullToAbsent
+          ? const Value.absent()
+          : Value(currentAcademicYear),
+      currentTerm: currentTerm == null && nullToAbsent
+          ? const Value.absent()
+          : Value(currentTerm),
+      defaultTuitionCents: Value(defaultTuitionCents),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
     );
@@ -339,6 +510,16 @@ class School extends DataClass implements Insertable<School> {
       id: serializer.fromJson<String>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       code: serializer.fromJson<String?>(json['code']),
+      nuit: serializer.fromJson<String?>(json['nuit']),
+      address: serializer.fromJson<String?>(json['address']),
+      phone: serializer.fromJson<String?>(json['phone']),
+      email: serializer.fromJson<String?>(json['email']),
+      logoPath: serializer.fromJson<String?>(json['logoPath']),
+      currentAcademicYear:
+          serializer.fromJson<String?>(json['currentAcademicYear']),
+      currentTerm: serializer.fromJson<String?>(json['currentTerm']),
+      defaultTuitionCents:
+          serializer.fromJson<int>(json['defaultTuitionCents']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -350,6 +531,14 @@ class School extends DataClass implements Insertable<School> {
       'id': serializer.toJson<String>(id),
       'name': serializer.toJson<String>(name),
       'code': serializer.toJson<String?>(code),
+      'nuit': serializer.toJson<String?>(nuit),
+      'address': serializer.toJson<String?>(address),
+      'phone': serializer.toJson<String?>(phone),
+      'email': serializer.toJson<String?>(email),
+      'logoPath': serializer.toJson<String?>(logoPath),
+      'currentAcademicYear': serializer.toJson<String?>(currentAcademicYear),
+      'currentTerm': serializer.toJson<String?>(currentTerm),
+      'defaultTuitionCents': serializer.toJson<int>(defaultTuitionCents),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
@@ -359,12 +548,30 @@ class School extends DataClass implements Insertable<School> {
           {String? id,
           String? name,
           Value<String?> code = const Value.absent(),
+          Value<String?> nuit = const Value.absent(),
+          Value<String?> address = const Value.absent(),
+          Value<String?> phone = const Value.absent(),
+          Value<String?> email = const Value.absent(),
+          Value<String?> logoPath = const Value.absent(),
+          Value<String?> currentAcademicYear = const Value.absent(),
+          Value<String?> currentTerm = const Value.absent(),
+          int? defaultTuitionCents,
           DateTime? createdAt,
           DateTime? updatedAt}) =>
       School(
         id: id ?? this.id,
         name: name ?? this.name,
         code: code.present ? code.value : this.code,
+        nuit: nuit.present ? nuit.value : this.nuit,
+        address: address.present ? address.value : this.address,
+        phone: phone.present ? phone.value : this.phone,
+        email: email.present ? email.value : this.email,
+        logoPath: logoPath.present ? logoPath.value : this.logoPath,
+        currentAcademicYear: currentAcademicYear.present
+            ? currentAcademicYear.value
+            : this.currentAcademicYear,
+        currentTerm: currentTerm.present ? currentTerm.value : this.currentTerm,
+        defaultTuitionCents: defaultTuitionCents ?? this.defaultTuitionCents,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
       );
@@ -373,6 +580,19 @@ class School extends DataClass implements Insertable<School> {
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
       code: data.code.present ? data.code.value : this.code,
+      nuit: data.nuit.present ? data.nuit.value : this.nuit,
+      address: data.address.present ? data.address.value : this.address,
+      phone: data.phone.present ? data.phone.value : this.phone,
+      email: data.email.present ? data.email.value : this.email,
+      logoPath: data.logoPath.present ? data.logoPath.value : this.logoPath,
+      currentAcademicYear: data.currentAcademicYear.present
+          ? data.currentAcademicYear.value
+          : this.currentAcademicYear,
+      currentTerm:
+          data.currentTerm.present ? data.currentTerm.value : this.currentTerm,
+      defaultTuitionCents: data.defaultTuitionCents.present
+          ? data.defaultTuitionCents.value
+          : this.defaultTuitionCents,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -384,6 +604,14 @@ class School extends DataClass implements Insertable<School> {
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('code: $code, ')
+          ..write('nuit: $nuit, ')
+          ..write('address: $address, ')
+          ..write('phone: $phone, ')
+          ..write('email: $email, ')
+          ..write('logoPath: $logoPath, ')
+          ..write('currentAcademicYear: $currentAcademicYear, ')
+          ..write('currentTerm: $currentTerm, ')
+          ..write('defaultTuitionCents: $defaultTuitionCents, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -391,7 +619,20 @@ class School extends DataClass implements Insertable<School> {
   }
 
   @override
-  int get hashCode => Object.hash(id, name, code, createdAt, updatedAt);
+  int get hashCode => Object.hash(
+      id,
+      name,
+      code,
+      nuit,
+      address,
+      phone,
+      email,
+      logoPath,
+      currentAcademicYear,
+      currentTerm,
+      defaultTuitionCents,
+      createdAt,
+      updatedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -399,6 +640,14 @@ class School extends DataClass implements Insertable<School> {
           other.id == this.id &&
           other.name == this.name &&
           other.code == this.code &&
+          other.nuit == this.nuit &&
+          other.address == this.address &&
+          other.phone == this.phone &&
+          other.email == this.email &&
+          other.logoPath == this.logoPath &&
+          other.currentAcademicYear == this.currentAcademicYear &&
+          other.currentTerm == this.currentTerm &&
+          other.defaultTuitionCents == this.defaultTuitionCents &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
 }
@@ -407,6 +656,14 @@ class SchoolsCompanion extends UpdateCompanion<School> {
   final Value<String> id;
   final Value<String> name;
   final Value<String?> code;
+  final Value<String?> nuit;
+  final Value<String?> address;
+  final Value<String?> phone;
+  final Value<String?> email;
+  final Value<String?> logoPath;
+  final Value<String?> currentAcademicYear;
+  final Value<String?> currentTerm;
+  final Value<int> defaultTuitionCents;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
@@ -414,6 +671,14 @@ class SchoolsCompanion extends UpdateCompanion<School> {
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.code = const Value.absent(),
+    this.nuit = const Value.absent(),
+    this.address = const Value.absent(),
+    this.phone = const Value.absent(),
+    this.email = const Value.absent(),
+    this.logoPath = const Value.absent(),
+    this.currentAcademicYear = const Value.absent(),
+    this.currentTerm = const Value.absent(),
+    this.defaultTuitionCents = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -422,6 +687,14 @@ class SchoolsCompanion extends UpdateCompanion<School> {
     required String id,
     required String name,
     this.code = const Value.absent(),
+    this.nuit = const Value.absent(),
+    this.address = const Value.absent(),
+    this.phone = const Value.absent(),
+    this.email = const Value.absent(),
+    this.logoPath = const Value.absent(),
+    this.currentAcademicYear = const Value.absent(),
+    this.currentTerm = const Value.absent(),
+    this.defaultTuitionCents = const Value.absent(),
     required DateTime createdAt,
     required DateTime updatedAt,
     this.rowid = const Value.absent(),
@@ -433,6 +706,14 @@ class SchoolsCompanion extends UpdateCompanion<School> {
     Expression<String>? id,
     Expression<String>? name,
     Expression<String>? code,
+    Expression<String>? nuit,
+    Expression<String>? address,
+    Expression<String>? phone,
+    Expression<String>? email,
+    Expression<String>? logoPath,
+    Expression<String>? currentAcademicYear,
+    Expression<String>? currentTerm,
+    Expression<int>? defaultTuitionCents,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
@@ -441,6 +722,16 @@ class SchoolsCompanion extends UpdateCompanion<School> {
       if (id != null) 'id': id,
       if (name != null) 'name': name,
       if (code != null) 'code': code,
+      if (nuit != null) 'nuit': nuit,
+      if (address != null) 'address': address,
+      if (phone != null) 'phone': phone,
+      if (email != null) 'email': email,
+      if (logoPath != null) 'logo_path': logoPath,
+      if (currentAcademicYear != null)
+        'current_academic_year': currentAcademicYear,
+      if (currentTerm != null) 'current_term': currentTerm,
+      if (defaultTuitionCents != null)
+        'default_tuition_cents': defaultTuitionCents,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
@@ -451,6 +742,14 @@ class SchoolsCompanion extends UpdateCompanion<School> {
       {Value<String>? id,
       Value<String>? name,
       Value<String?>? code,
+      Value<String?>? nuit,
+      Value<String?>? address,
+      Value<String?>? phone,
+      Value<String?>? email,
+      Value<String?>? logoPath,
+      Value<String?>? currentAcademicYear,
+      Value<String?>? currentTerm,
+      Value<int>? defaultTuitionCents,
       Value<DateTime>? createdAt,
       Value<DateTime>? updatedAt,
       Value<int>? rowid}) {
@@ -458,6 +757,14 @@ class SchoolsCompanion extends UpdateCompanion<School> {
       id: id ?? this.id,
       name: name ?? this.name,
       code: code ?? this.code,
+      nuit: nuit ?? this.nuit,
+      address: address ?? this.address,
+      phone: phone ?? this.phone,
+      email: email ?? this.email,
+      logoPath: logoPath ?? this.logoPath,
+      currentAcademicYear: currentAcademicYear ?? this.currentAcademicYear,
+      currentTerm: currentTerm ?? this.currentTerm,
+      defaultTuitionCents: defaultTuitionCents ?? this.defaultTuitionCents,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
@@ -475,6 +782,31 @@ class SchoolsCompanion extends UpdateCompanion<School> {
     }
     if (code.present) {
       map['code'] = Variable<String>(code.value);
+    }
+    if (nuit.present) {
+      map['nuit'] = Variable<String>(nuit.value);
+    }
+    if (address.present) {
+      map['address'] = Variable<String>(address.value);
+    }
+    if (phone.present) {
+      map['phone'] = Variable<String>(phone.value);
+    }
+    if (email.present) {
+      map['email'] = Variable<String>(email.value);
+    }
+    if (logoPath.present) {
+      map['logo_path'] = Variable<String>(logoPath.value);
+    }
+    if (currentAcademicYear.present) {
+      map['current_academic_year'] =
+          Variable<String>(currentAcademicYear.value);
+    }
+    if (currentTerm.present) {
+      map['current_term'] = Variable<String>(currentTerm.value);
+    }
+    if (defaultTuitionCents.present) {
+      map['default_tuition_cents'] = Variable<int>(defaultTuitionCents.value);
     }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
@@ -494,6 +826,14 @@ class SchoolsCompanion extends UpdateCompanion<School> {
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('code: $code, ')
+          ..write('nuit: $nuit, ')
+          ..write('address: $address, ')
+          ..write('phone: $phone, ')
+          ..write('email: $email, ')
+          ..write('logoPath: $logoPath, ')
+          ..write('currentAcademicYear: $currentAcademicYear, ')
+          ..write('currentTerm: $currentTerm, ')
+          ..write('defaultTuitionCents: $defaultTuitionCents, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
@@ -1377,6 +1717,14 @@ typedef $$SchoolsTableCreateCompanionBuilder = SchoolsCompanion Function({
   required String id,
   required String name,
   Value<String?> code,
+  Value<String?> nuit,
+  Value<String?> address,
+  Value<String?> phone,
+  Value<String?> email,
+  Value<String?> logoPath,
+  Value<String?> currentAcademicYear,
+  Value<String?> currentTerm,
+  Value<int> defaultTuitionCents,
   required DateTime createdAt,
   required DateTime updatedAt,
   Value<int> rowid,
@@ -1385,6 +1733,14 @@ typedef $$SchoolsTableUpdateCompanionBuilder = SchoolsCompanion Function({
   Value<String> id,
   Value<String> name,
   Value<String?> code,
+  Value<String?> nuit,
+  Value<String?> address,
+  Value<String?> phone,
+  Value<String?> email,
+  Value<String?> logoPath,
+  Value<String?> currentAcademicYear,
+  Value<String?> currentTerm,
+  Value<int> defaultTuitionCents,
   Value<DateTime> createdAt,
   Value<DateTime> updatedAt,
   Value<int> rowid,
@@ -1407,6 +1763,32 @@ class $$SchoolsTableFilterComposer
 
   ColumnFilters<String> get code => $composableBuilder(
       column: $table.code, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get nuit => $composableBuilder(
+      column: $table.nuit, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get address => $composableBuilder(
+      column: $table.address, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get phone => $composableBuilder(
+      column: $table.phone, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get email => $composableBuilder(
+      column: $table.email, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get logoPath => $composableBuilder(
+      column: $table.logoPath, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get currentAcademicYear => $composableBuilder(
+      column: $table.currentAcademicYear,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get currentTerm => $composableBuilder(
+      column: $table.currentTerm, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get defaultTuitionCents => $composableBuilder(
+      column: $table.defaultTuitionCents,
+      builder: (column) => ColumnFilters(column));
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
       column: $table.createdAt, builder: (column) => ColumnFilters(column));
@@ -1433,6 +1815,32 @@ class $$SchoolsTableOrderingComposer
   ColumnOrderings<String> get code => $composableBuilder(
       column: $table.code, builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<String> get nuit => $composableBuilder(
+      column: $table.nuit, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get address => $composableBuilder(
+      column: $table.address, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get phone => $composableBuilder(
+      column: $table.phone, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get email => $composableBuilder(
+      column: $table.email, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get logoPath => $composableBuilder(
+      column: $table.logoPath, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get currentAcademicYear => $composableBuilder(
+      column: $table.currentAcademicYear,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get currentTerm => $composableBuilder(
+      column: $table.currentTerm, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get defaultTuitionCents => $composableBuilder(
+      column: $table.defaultTuitionCents,
+      builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
       column: $table.createdAt, builder: (column) => ColumnOrderings(column));
 
@@ -1457,6 +1865,30 @@ class $$SchoolsTableAnnotationComposer
 
   GeneratedColumn<String> get code =>
       $composableBuilder(column: $table.code, builder: (column) => column);
+
+  GeneratedColumn<String> get nuit =>
+      $composableBuilder(column: $table.nuit, builder: (column) => column);
+
+  GeneratedColumn<String> get address =>
+      $composableBuilder(column: $table.address, builder: (column) => column);
+
+  GeneratedColumn<String> get phone =>
+      $composableBuilder(column: $table.phone, builder: (column) => column);
+
+  GeneratedColumn<String> get email =>
+      $composableBuilder(column: $table.email, builder: (column) => column);
+
+  GeneratedColumn<String> get logoPath =>
+      $composableBuilder(column: $table.logoPath, builder: (column) => column);
+
+  GeneratedColumn<String> get currentAcademicYear => $composableBuilder(
+      column: $table.currentAcademicYear, builder: (column) => column);
+
+  GeneratedColumn<String> get currentTerm => $composableBuilder(
+      column: $table.currentTerm, builder: (column) => column);
+
+  GeneratedColumn<int> get defaultTuitionCents => $composableBuilder(
+      column: $table.defaultTuitionCents, builder: (column) => column);
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -1491,6 +1923,14 @@ class $$SchoolsTableTableManager extends RootTableManager<
             Value<String> id = const Value.absent(),
             Value<String> name = const Value.absent(),
             Value<String?> code = const Value.absent(),
+            Value<String?> nuit = const Value.absent(),
+            Value<String?> address = const Value.absent(),
+            Value<String?> phone = const Value.absent(),
+            Value<String?> email = const Value.absent(),
+            Value<String?> logoPath = const Value.absent(),
+            Value<String?> currentAcademicYear = const Value.absent(),
+            Value<String?> currentTerm = const Value.absent(),
+            Value<int> defaultTuitionCents = const Value.absent(),
             Value<DateTime> createdAt = const Value.absent(),
             Value<DateTime> updatedAt = const Value.absent(),
             Value<int> rowid = const Value.absent(),
@@ -1499,6 +1939,14 @@ class $$SchoolsTableTableManager extends RootTableManager<
             id: id,
             name: name,
             code: code,
+            nuit: nuit,
+            address: address,
+            phone: phone,
+            email: email,
+            logoPath: logoPath,
+            currentAcademicYear: currentAcademicYear,
+            currentTerm: currentTerm,
+            defaultTuitionCents: defaultTuitionCents,
             createdAt: createdAt,
             updatedAt: updatedAt,
             rowid: rowid,
@@ -1507,6 +1955,14 @@ class $$SchoolsTableTableManager extends RootTableManager<
             required String id,
             required String name,
             Value<String?> code = const Value.absent(),
+            Value<String?> nuit = const Value.absent(),
+            Value<String?> address = const Value.absent(),
+            Value<String?> phone = const Value.absent(),
+            Value<String?> email = const Value.absent(),
+            Value<String?> logoPath = const Value.absent(),
+            Value<String?> currentAcademicYear = const Value.absent(),
+            Value<String?> currentTerm = const Value.absent(),
+            Value<int> defaultTuitionCents = const Value.absent(),
             required DateTime createdAt,
             required DateTime updatedAt,
             Value<int> rowid = const Value.absent(),
@@ -1515,6 +1971,14 @@ class $$SchoolsTableTableManager extends RootTableManager<
             id: id,
             name: name,
             code: code,
+            nuit: nuit,
+            address: address,
+            phone: phone,
+            email: email,
+            logoPath: logoPath,
+            currentAcademicYear: currentAcademicYear,
+            currentTerm: currentTerm,
+            defaultTuitionCents: defaultTuitionCents,
             createdAt: createdAt,
             updatedAt: updatedAt,
             rowid: rowid,

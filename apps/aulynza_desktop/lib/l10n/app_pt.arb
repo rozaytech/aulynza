@@ -57,5 +57,21 @@
   "filterYear": "Ano Lectivo",
   "filterClass": "Classe",
   "exportBtn": "Exportar",
-  "exportComingSoon": "A exportação para PDF/Excel será implementada em breve."
+  "exportComingSoon": "A exportação será implementada em breve.",
+  
+  "tabGeneral": "Dados Gerais",
+  "tabAcademic": "Parâmetros Académicos",
+  "tabFinance": "Parâmetros Financeiros",
+  "schoolName": "Nome da Instituição",
+  "schoolCode": "Sigla / Código",
+  "schoolNuit": "NUIT",
+  "schoolAddress": "Endereço Físico",
+  "schoolPhone": "Contacto Telefónico",
+  "schoolEmail": "Email",
+  "currentAcademicYear": "Ano Lectivo Actual",
+  "currentTerm": "Período Actual",
+  "defaultTuition": "Propina Base (MT)",
+  "settingsSaved": "Configurações guardadas com sucesso!",
+  "logoUpload": "Carregar Logotipo",
+  "logoComingSoon": "Upload de logotipo será implementado na Fase de Documentos."
 }
