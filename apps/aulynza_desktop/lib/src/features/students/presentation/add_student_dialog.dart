@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:aulynza_local_db/aulynza_local_db.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import '../../../providers/database_provider.dart';
 import '../data/student_repository.dart';
 
 class AddStudentDialog extends ConsumerStatefulWidget {
   final String schoolId;
+  final Student? studentToEdit; // NOVO: Se for nulo, estamos a criar. Se tiver valor, estamos a editar.
 
-  const AddStudentDialog({super.key, required this.schoolId});
+  const AddStudentDialog({super.key, required this.schoolId, this.studentToEdit});
 
   @override
   ConsumerState<AddStudentDialog> createState() => _AddStudentDialogState();
@@ -17,7 +19,7 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
   final _nameController = TextEditingController();
   final _guardianController = TextEditingController();
   final _phoneController = TextEditingController();
-  final _yearController = TextEditingController(text: DateTime.now().year.toString());
+  final _yearController = TextEditingController();
   final _classController = TextEditingController();
   final _groupController = TextEditingController();
   
@@ -25,6 +27,27 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
   DateTime? _birthDate;
   DateTime _enrollmentDate = DateTime.now();
   bool _isLoading = false;
+
+  bool get isEditing => widget.studentToEdit != null;
+
+  @override
+  void initState() {
+    super.initState();
+    if (isEditing) {
+      final s = widget.studentToEdit!;
+      _nameController.text = s.name;
+      _guardianController.text = s.guardianName ?? '';
+      _phoneController.text = s.guardianPhone ?? '';
+      _yearController.text = s.academicYear;
+      _classController.text = s.className ?? '';
+      _groupController.text = s.classGroup ?? '';
+      _gender = s.gender ?? 'M';
+      _birthDate = s.birthDate;
+      _enrollmentDate = s.enrollmentDate;
+    } else {
+      _yearController.text = DateTime.now().year.toString();
+    }
+  }
 
   @override
   void dispose() {
@@ -46,18 +69,34 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
     try {
       final db = ref.read(databaseProvider);
       final repo = StudentRepository(db);
-      await repo.addStudent(
-        schoolId: widget.schoolId,
-        name: name,
-        birthDate: _birthDate,
-        gender: _gender,
-        guardianName: _guardianController.text.trim(),
-        guardianPhone: _phoneController.text.trim(),
-        academicYear: _yearController.text.trim(),
-        className: _classController.text.trim(),
-        classGroup: _groupController.text.trim(),
-        enrollmentDate: _enrollmentDate,
-      );
+      
+      if (isEditing) {
+        await repo.updateStudent(
+          id: widget.studentToEdit!.id,
+          name: name,
+          birthDate: _birthDate,
+          gender: _gender,
+          guardianName: _guardianController.text.trim(),
+          guardianPhone: _phoneController.text.trim(),
+          academicYear: _yearController.text.trim(),
+          className: _classController.text.trim(),
+          classGroup: _groupController.text.trim(),
+        );
+      } else {
+        await repo.addStudent(
+          schoolId: widget.schoolId,
+          name: name,
+          birthDate: _birthDate,
+          gender: _gender,
+          guardianName: _guardianController.text.trim(),
+          guardianPhone: _phoneController.text.trim(),
+          academicYear: _yearController.text.trim(),
+          className: _classController.text.trim(),
+          classGroup: _groupController.text.trim(),
+          enrollmentDate: _enrollmentDate,
+        );
+      }
+      
       if (mounted) Navigator.of(context).pop();
     } catch (e) {
       if (mounted) {
@@ -75,7 +114,7 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
     final l10n = AppLocalizations.of(context)!;
 
     return AlertDialog(
-      title: Text(l10n.addStudent),
+      title: Text(isEditing ? l10n.editStudent : l10n.addStudent),
       content: SizedBox(
         width: 600,
         child: SingleChildScrollView(
@@ -98,7 +137,7 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
                         hintText: _birthDate != null ? "${_birthDate!.day}/${_birthDate!.month}/${_birthDate!.year}" : "dd/mm/aaaa",
                       ),
                       onTap: () async {
-                        final picked = await showDatePicker(context: context, initialDate: DateTime(2015), firstDate: DateTime(1990), lastDate: DateTime.now());
+                        final picked = await showDatePicker(context: context, initialDate: _birthDate ?? DateTime(2015), firstDate: DateTime(1990), lastDate: DateTime.now());
                         if (picked != null) setState(() => _birthDate = picked);
                       },
                     ),
@@ -143,7 +182,7 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
         TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(l10n.cancel)),
         ElevatedButton(
           onPressed: _isLoading ? null : _save,
-          child: _isLoading ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2)) : Text(l10n.save),
+          child: _isLoading ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2)) : Text(isEditing ? l10n.saveChanges : l10n.save),
         ),
       ],
     );

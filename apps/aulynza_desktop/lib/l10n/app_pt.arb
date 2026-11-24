@@ -25,6 +25,7 @@
   "trendUp": "+0% vs. mês anterior",
   "studentsTitle": "Gestão de Alunos",
   "addStudent": "Novo Aluno",
+  "editStudent": "Editar Aluno",
   "studentName": "Nome Completo",
   "studentBirthDate": "Data de Nascimento",
   "studentGender": "Género",
@@ -33,7 +34,9 @@
   "guardianName": "Nome do Encarregado",
   "guardianPhone": "Contacto Telefónico",
   "save": "Guardar",
+  "saveChanges": "Guardar Alterações",
   "cancel": "Cancelar",
+  "delete": "Eliminar",
   "noStudentsFound": "Nenhum aluno registado.",
   "academicYear": "Ano Lectivo",
   "className": "Classe",
@@ -43,5 +46,17 @@
   "colClass": "Classe / Turma",
   "colYear": "Ano Lectivo",
   "colEnrollment": "Matrícula",
-  "colGuardian": "Encarregado"
+  "colGuardian": "Encarregado",
+  "colActions": "Acções",
+  "confirmDeleteTitle": "Eliminar Aluno",
+  "confirmDeleteMessage": "Tem a certeza que deseja eliminar o aluno {name}? Esta acção pode ser revertida apenas por administradores.",
+  "@confirmDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "yes": "Sim",
+  "no": "Não"
 }

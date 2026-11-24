@@ -46,4 +46,38 @@ class StudentRepository {
           ),
         );
   }
+
+  Future<void> updateStudent({
+    required String id,
+    required String name,
+    DateTime? birthDate,
+    String? gender,
+    String? guardianName,
+    String? guardianPhone,
+    required String academicYear,
+    String? className,
+    String? classGroup,
+  }) async {
+    await (db.update(db.students)..where((t) => t.id.equals(id))).write(
+      StudentsCompanion(
+        name: Value(name),
+        birthDate: Value(birthDate),
+        gender: Value(gender),
+        guardianName: Value(guardianName),
+        guardianPhone: Value(guardianPhone),
+        academicYear: Value(academicYear),
+        className: Value(className),
+        classGroup: Value(classGroup),
+        updatedAt: Value(DateTime.now()),
+      ),
+    );
+  }
+
+  Future<void> deleteStudent(String id) async {
+    await (db.update(db.students)..where((t) => t.id.equals(id))).write(
+      StudentsCompanion(
+        deletedAt: Value(DateTime.now()),
+      ),
+    );
+  }
 }

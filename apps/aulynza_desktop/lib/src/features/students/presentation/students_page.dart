@@ -78,6 +78,7 @@ class StudentsPage extends ConsumerWidget {
                           DataColumn(label: Text(l10n.colYear)),
                           DataColumn(label: Text(l10n.colEnrollment)),
                           DataColumn(label: Text(l10n.colGuardian)),
+                          DataColumn(label: Text(l10n.colActions)), // NOVA COLUNA
                         ],
                         rows: students.map((student) {
                           final classStr = "${student.className ?? '-'} ${student.classGroup ?? ''}".trim();
@@ -104,6 +105,53 @@ class StudentsPage extends ConsumerWidget {
                             DataCell(Text(student.academicYear)),
                             DataCell(Text(enrollDateStr)),
                             DataCell(Text(student.guardianName ?? '-')),
+                            // BOTÕES DE ACÇÃO
+                            DataCell(
+                              Row(
+                                children: [
+                                  IconButton(
+                                    icon: const Icon(Icons.edit_outlined, size: 20, color: AppColors.primary),
+                                    tooltip: l10n.editStudent,
+                                    onPressed: () async {
+                                      final school = await schoolRepo.getSchool();
+                                      if (school != null && context.mounted) {
+                                        showDialog(
+                                          context: context, 
+                                          builder: (_) => AddStudentDialog(schoolId: school.id, studentToEdit: student),
+                                        );
+                                      }
+                                    },
+                                  ),
+                                  IconButton(
+                                    icon: const Icon(Icons.delete_outline, size: 20, color: AppColors.error),
+                                    tooltip: l10n.delete,
+                                    onPressed: () {
+                                      showDialog(
+                                        context: context,
+                                        builder: (ctx) => AlertDialog(
+                                          title: Text(l10n.confirmDeleteTitle),
+                                          content: Text(l10n.confirmDeleteMessage(student.name)),
+                                          actions: [
+                                            TextButton(
+                                              onPressed: () => Navigator.of(ctx).pop(),
+                                              child: Text(l10n.no),
+                                            ),
+                                            ElevatedButton(
+                                              style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
+                                              onPressed: () async {
+                                                await studentRepo.deleteStudent(student.id);
+                                                if (ctx.mounted) Navigator.of(ctx).pop();
+                                              },
+                                              child: Text(l10n.yes),
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ],
+                              ),
+                            ),
                           ]);
                         }).toList(),
                       ),

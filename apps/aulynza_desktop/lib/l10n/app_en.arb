@@ -25,6 +25,7 @@
   "trendUp": "+0% vs. last month",
   "studentsTitle": "Student Management",
   "addStudent": "New Student",
+  "editStudent": "Edit Student",
   "studentName": "Full Name",
   "studentBirthDate": "Date of Birth",
   "studentGender": "Gender",
@@ -33,7 +34,9 @@
   "guardianName": "Guardian Name",
   "guardianPhone": "Phone Number",
   "save": "Save",
+  "saveChanges": "Save Changes",
   "cancel": "Cancel",
+  "delete": "Delete",
   "noStudentsFound": "No students registered.",
   "academicYear": "Academic Year",
   "className": "Class",
@@ -43,5 +46,10 @@
   "colClass": "Class / Group",
   "colYear": "Academic Year",
   "colEnrollment": "Enrollment",
-  "colGuardian": "Guardian"
+  "colGuardian": "Guardian",
+  "colActions": "Actions",
+  "confirmDeleteTitle": "Delete Student",
+  "confirmDeleteMessage": "Are you sure you want to delete {name}? This action can only be undone by administrators.",
+  "yes": "Yes",
+  "no": "No"
 }

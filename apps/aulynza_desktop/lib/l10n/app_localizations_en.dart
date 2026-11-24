@@ -88,6 +88,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addStudent => 'New Student';
 
   @override
+  String get editStudent => 'Edit Student';
+
+  @override
   String get studentName => 'Full Name';
 
   @override
@@ -112,7 +115,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get save => 'Save';
 
   @override
+  String get saveChanges => 'Save Changes';
+
+  @override
   String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
 
   @override
   String get noStudentsFound => 'No students registered.';
@@ -143,4 +152,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get colGuardian => 'Guardian';
+
+  @override
+  String get colActions => 'Actions';
+
+  @override
+  String get confirmDeleteTitle => 'Delete Student';
+
+  @override
+  String confirmDeleteMessage(String name) {
+    return 'Are you sure you want to delete $name? This action can only be undone by administrators.';
+  }
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
 }

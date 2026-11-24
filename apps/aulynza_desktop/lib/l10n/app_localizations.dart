@@ -248,6 +248,12 @@ abstract class AppLocalizations {
   /// **'Novo Aluno'**
   String get addStudent;
 
+  /// No description provided for @editStudent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Aluno'**
+  String get editStudent;
+
   /// No description provided for @studentName.
   ///
   /// In pt, this message translates to:
@@ -296,11 +302,23 @@ abstract class AppLocalizations {
   /// **'Guardar'**
   String get save;
 
+  /// No description provided for @saveChanges.
+  ///
+  /// In pt, this message translates to:
+  /// **'Guardar Alterações'**
+  String get saveChanges;
+
   /// No description provided for @cancel.
   ///
   /// In pt, this message translates to:
   /// **'Cancelar'**
   String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Eliminar'**
+  String get delete;
 
   /// No description provided for @noStudentsFound.
   ///
@@ -361,6 +379,36 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Encarregado'**
   String get colGuardian;
+
+  /// No description provided for @colActions.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acções'**
+  String get colActions;
+
+  /// No description provided for @confirmDeleteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Eliminar Aluno'**
+  String get confirmDeleteTitle;
+
+  /// No description provided for @confirmDeleteMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tem a certeza que deseja eliminar o aluno {name}? Esta acção pode ser revertida apenas por administradores.'**
+  String confirmDeleteMessage(String name);
+
+  /// No description provided for @yes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sim'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não'**
+  String get no;
 }
 
 class _AppLocalizationsDelegate
