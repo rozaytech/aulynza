@@ -51,9 +51,12 @@ class DashboardPage extends ConsumerWidget {
             spacing: 24,
             runSpacing: 24,
             children: [
-              // Cartão 1: Alunos (Dinâmico)
+              // Cartão 1: Alunos (Filtrado apenas os activos)
               StreamBuilder<int>(
-                stream: db.select(db.students).watch().map((rows) => rows.length),
+                stream: (db.select(db.students)
+                      ..where((t) => t.deletedAt.isNull())) // FILTRO AQUI
+                    .watch()
+                    .map((rows) => rows.length),
                 builder: (context, snapshot) {
                   final count = snapshot.data ?? 0;
                   return SizedBox(
