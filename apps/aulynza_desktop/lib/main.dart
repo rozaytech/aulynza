@@ -6,7 +6,7 @@ import 'package:aulynza_ui/aulynza_ui.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import 'src/providers/settings_provider.dart';
 import 'src/features/setup/presentation/setup_page.dart';
-import 'src/features/setup/setup_provider.dart'; // IMPORT EM FALTA AQUI
+import 'src/features/setup/setup_provider.dart';
 import 'src/features/dashboard/presentation/dashboard_page.dart';
 import 'src/features/settings/presentation/settings_page.dart';
 import 'src/features/placeholder/placeholder_page.dart';
@@ -67,15 +67,21 @@ class AulynzaDesktopApp extends ConsumerWidget {
               ),
               GoRoute(
                 path: '/students',
-                builder: (context, state) => const PlaceholderPage(title: 'Alunos'),
+                builder: (context, state) => PlaceholderPage(
+                  title: AppLocalizations.of(context)!.menuStudents,
+                ),
               ),
               GoRoute(
                 path: '/enrollments',
-                builder: (context, state) => const PlaceholderPage(title: 'Matrículas'),
+                builder: (context, state) => PlaceholderPage(
+                  title: AppLocalizations.of(context)!.menuEnrollments,
+                ),
               ),
               GoRoute(
                 path: '/finance',
-                builder: (context, state) => const PlaceholderPage(title: 'Financeiro'),
+                builder: (context, state) => PlaceholderPage(
+                  title: AppLocalizations.of(context)!.menuFinance,
+                ),
               ),
               GoRoute(
                 path: '/settings',
