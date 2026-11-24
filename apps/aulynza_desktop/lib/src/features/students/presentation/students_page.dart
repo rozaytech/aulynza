@@ -79,58 +79,49 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
             ],
           ),
           const SizedBox(height: 24),
-          Expanded(
-            child: StreamBuilder<List<Student>>(
-              stream: studentRepo.watchAllStudents(),
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                final allStudents = snapshot.data ?? [];
-                
-                final uniqueYears = allStudents.map((s) => s.academicYear).toSet().toList()..sort();
-                final uniqueClasses = allStudents.map((s) => s.className).whereType<String>().toSet().toList()..sort();
-
-                final filteredStudents = allStudents.where((s) {
-                  final matchesSearch = s.name.toLowerCase().contains(_searchQuery) || (s.guardianName?.toLowerCase().contains(_searchQuery) ?? false);
-                  final matchesYear = _selectedYear == null || s.academicYear == _selectedYear;
-                  final matchesClass = _selectedClass == null || s.className == _selectedClass;
-                  return matchesSearch && matchesYear && matchesClass;
-                }).toList();
-
-                return Column(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF1E293B) : AppColors.surface,
-                        borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-                        border: Border.all(color: isDark ? Colors.white12 : Colors.black12),
+          
+          // BARRA DE PESQUISA E FILTROS (Agora fora do StreamBuilder)
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: isDark ? const Color(0xFF1E293B) : AppColors.surface,
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+              border: Border.all(color: isDark ? Colors.white12 : Colors.black12),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: TextField(
+                    controller: _searchController,
+                    focusNode: _searchFocusNode,
+                    decoration: InputDecoration(
+                      hintText: l10n.searchHint,
+                      prefixIcon: const Icon(Icons.search, color: AppColors.secondary),
+                      isDense: true,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: BorderSide(color: isDark ? Colors.white12 : Colors.black12),
                       ),
-                      child: Row(
+                    ),
+                    onChanged: (val) {
+                      setState(() {
+                        _searchQuery = val.toLowerCase();
+                      });
+                    },
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: FutureBuilder<List<Student>>(
+                    future: db.select(db.students).get(),
+                    builder: (context, snapshot) {
+                      final students = snapshot.data ?? [];
+                      final uniqueYears = students.map((s) => s.academicYear).toSet().toList()..sort();
+                      final uniqueClasses = students.map((s) => s.className).whereType<String>().toSet().toList()..sort();
+
+                      return Row(
                         children: [
-                          Expanded(
-                            flex: 2,
-                            child: TextField(
-                              controller: _searchController,
-                              focusNode: _searchFocusNode,
-                              decoration: InputDecoration(
-                                hintText: l10n.searchHint,
-                                prefixIcon: const Icon(Icons.search, color: AppColors.secondary),
-                                isDense: true,
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                  borderSide: BorderSide(color: isDark ? Colors.white12 : Colors.black12),
-                                ),
-                              ),
-                              onChanged: (val) {
-                                setState(() {
-                                  _searchQuery = val.toLowerCase();
-                                });
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 16),
                           Expanded(
                             child: DropdownButtonFormField<String>(
                               value: _selectedYear,
@@ -177,120 +168,139 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                             ),
                           ),
                         ],
-                      ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+          
+          // TABELA (Dentro do StreamBuilder)
+          Expanded(
+            child: StreamBuilder<List<Student>>(
+              stream: studentRepo.watchAllStudents(),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                final allStudents = snapshot.data ?? [];
+
+                final filteredStudents = allStudents.where((s) {
+                  final matchesSearch = s.name.toLowerCase().contains(_searchQuery) || (s.guardianName?.toLowerCase().contains(_searchQuery) ?? false);
+                  final matchesYear = _selectedYear == null || s.academicYear == _selectedYear;
+                  final matchesClass = _selectedClass == null || s.className == _selectedClass;
+                  return matchesSearch && matchesYear && matchesClass;
+                }).toList();
+
+                return Container(
+                  decoration: BoxDecoration(
+                    color: isDark ? const Color(0xFF1E293B) : AppColors.surface,
+                    borderRadius: const BorderRadius.vertical(bottom: Radius.circular(12)),
+                    border: Border(
+                      left: BorderSide(color: isDark ? Colors.white12 : Colors.black12),
+                      right: BorderSide(color: isDark ? Colors.white12 : Colors.black12),
+                      bottom: BorderSide(color: isDark ? Colors.white12 : Colors.black12),
                     ),
-                    Expanded(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: isDark ? const Color(0xFF1E293B) : AppColors.surface,
-                          borderRadius: const BorderRadius.vertical(bottom: Radius.circular(12)),
-                          border: Border(
-                            left: BorderSide(color: isDark ? Colors.white12 : Colors.black12),
-                            right: BorderSide(color: isDark ? Colors.white12 : Colors.black12),
-                            bottom: BorderSide(color: isDark ? Colors.white12 : Colors.black12),
+                  ),
+                  child: filteredStudents.isEmpty
+                      ? Center(child: Text(l10n.noStudentsFound, style: const TextStyle(color: AppColors.secondary, fontSize: 16)))
+                      : SingleChildScrollView(
+                          scrollDirection: Axis.vertical,
+                          child: SizedBox(
+                            width: double.infinity,
+                            child: DataTable(
+                              headingTextStyle: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: isDark ? Colors.white70 : AppColors.secondary,
+                              ),
+                              dataTextStyle: TextStyle(
+                                color: isDark ? Colors.white : AppColors.text,
+                              ),
+                              columns: [
+                                DataColumn(label: Text(l10n.colName)),
+                                DataColumn(label: Text(l10n.colClass)),
+                                DataColumn(label: Text(l10n.colYear)),
+                                DataColumn(label: Text(l10n.colEnrollment)),
+                                DataColumn(label: Text(l10n.colGuardian)),
+                                DataColumn(label: Text(l10n.colActions)),
+                              ],
+                              rows: filteredStudents.map((student) {
+                                final classStr = "${student.className ?? '-'} ${student.classGroup ?? ''}".trim();
+                                final enrollDateStr = "${student.enrollmentDate.day.toString().padLeft(2, '0')}/${student.enrollmentDate.month.toString().padLeft(2, '0')}/${student.enrollmentDate.year}";
+
+                                return DataRow(cells: [
+                                  DataCell(
+                                    Row(
+                                      children: [
+                                        CircleAvatar(
+                                          radius: 16,
+                                          backgroundColor: AppColors.primary.withValues(alpha: 0.1),
+                                          child: Text(
+                                            student.name.substring(0, 1).toUpperCase(),
+                                            style: const TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.bold),
+                                          ),
+                                        ),
+                                        const SizedBox(width: 12),
+                                        Text(student.name, style: const TextStyle(fontWeight: FontWeight.w600)),
+                                      ],
+                                    ),
+                                  ),
+                                  DataCell(Text(classStr)),
+                                  DataCell(Text(student.academicYear)),
+                                  DataCell(Text(enrollDateStr)),
+                                  DataCell(Text(student.guardianName ?? '-')),
+                                  DataCell(
+                                    Row(
+                                      children: [
+                                        IconButton(
+                                          icon: const Icon(Icons.edit_outlined, size: 20, color: AppColors.primary),
+                                          tooltip: l10n.editStudent,
+                                          onPressed: () async {
+                                            final school = await schoolRepo.getSchool();
+                                            if (school != null && context.mounted) {
+                                              showDialog(
+                                                context: context, 
+                                                builder: (_) => AddStudentDialog(schoolId: school.id, studentToEdit: student),
+                                              );
+                                            }
+                                          },
+                                        ),
+                                        IconButton(
+                                          icon: const Icon(Icons.delete_outline, size: 20, color: AppColors.error),
+                                          tooltip: l10n.delete,
+                                          onPressed: () {
+                                            showDialog(
+                                              context: context,
+                                              builder: (ctx) => AlertDialog(
+                                                title: Text(l10n.confirmDeleteTitle),
+                                                content: Text(l10n.confirmDeleteMessage(student.name)),
+                                                actions: [
+                                                  TextButton(
+                                                    onPressed: () => Navigator.of(ctx).pop(),
+                                                    child: Text(l10n.no),
+                                                  ),
+                                                  ElevatedButton(
+                                                    style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
+                                                    onPressed: () async {
+                                                      await studentRepo.deleteStudent(student.id);
+                                                      if (ctx.mounted) Navigator.of(ctx).pop();
+                                                    },
+                                                    child: Text(l10n.yes),
+                                                  ),
+                                                ],
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ]);
+                              }).toList(),
+                            ),
                           ),
                         ),
-                        child: filteredStudents.isEmpty
-                            ? Center(child: Text(l10n.noStudentsFound, style: const TextStyle(color: AppColors.secondary, fontSize: 16)))
-                            : SingleChildScrollView(
-                                scrollDirection: Axis.vertical,
-                                child: SizedBox(
-                                  width: double.infinity,
-                                  child: DataTable(
-                                    headingTextStyle: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      color: isDark ? Colors.white70 : AppColors.secondary,
-                                    ),
-                                    dataTextStyle: TextStyle(
-                                      color: isDark ? Colors.white : AppColors.text,
-                                    ),
-                                    columns: [
-                                      DataColumn(label: Text(l10n.colName)),
-                                      DataColumn(label: Text(l10n.colClass)),
-                                      DataColumn(label: Text(l10n.colYear)),
-                                      DataColumn(label: Text(l10n.colEnrollment)),
-                                      DataColumn(label: Text(l10n.colGuardian)),
-                                      DataColumn(label: Text(l10n.colActions)),
-                                    ],
-                                    rows: filteredStudents.map((student) {
-                                      final classStr = "${student.className ?? '-'} ${student.classGroup ?? ''}".trim();
-                                      final enrollDateStr = "${student.enrollmentDate.day.toString().padLeft(2, '0')}/${student.enrollmentDate.month.toString().padLeft(2, '0')}/${student.enrollmentDate.year}";
-                                      
-                                      return DataRow(cells: [
-                                        DataCell(
-                                          Row(
-                                            children: [
-                                              CircleAvatar(
-                                                radius: 16,
-                                                backgroundColor: AppColors.primary.withValues(alpha: 0.1),
-                                                child: Text(
-                                                  student.name.substring(0, 1).toUpperCase(),
-                                                  style: const TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.bold),
-                                                ),
-                                              ),
-                                              const SizedBox(width: 12),
-                                              Text(student.name, style: const TextStyle(fontWeight: FontWeight.w600)),
-                                            ],
-                                          ),
-                                        ),
-                                        DataCell(Text(classStr)),
-                                        DataCell(Text(student.academicYear)),
-                                        DataCell(Text(enrollDateStr)),
-                                        DataCell(Text(student.guardianName ?? '-')),
-                                        DataCell(
-                                          Row(
-                                            children: [
-                                              IconButton(
-                                                icon: const Icon(Icons.edit_outlined, size: 20, color: AppColors.primary),
-                                                tooltip: l10n.editStudent,
-                                                onPressed: () async {
-                                                  final school = await schoolRepo.getSchool();
-                                                  if (school != null && context.mounted) {
-                                                    showDialog(
-                                                      context: context, 
-                                                      builder: (_) => AddStudentDialog(schoolId: school.id, studentToEdit: student),
-                                                    );
-                                                  }
-                                                },
-                                              ),
-                                              IconButton(
-                                                icon: const Icon(Icons.delete_outline, size: 20, color: AppColors.error),
-                                                tooltip: l10n.delete,
-                                                onPressed: () {
-                                                  showDialog(
-                                                    context: context,
-                                                    builder: (ctx) => AlertDialog(
-                                                      title: Text(l10n.confirmDeleteTitle),
-                                                      content: Text(l10n.confirmDeleteMessage(student.name)),
-                                                      actions: [
-                                                        TextButton(
-                                                          onPressed: () => Navigator.of(ctx).pop(),
-                                                          child: Text(l10n.no),
-                                                        ),
-                                                        ElevatedButton(
-                                                          style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
-                                                          onPressed: () async {
-                                                            await studentRepo.deleteStudent(student.id);
-                                                            if (ctx.mounted) Navigator.of(ctx).pop();
-                                                          },
-                                                          child: Text(l10n.yes),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  );
-                                                },
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ]);
-                                    }).toList(),
-                                  ),
-                                ),
-                              ),
-                      ),
-                    ),
-                  ],
                 );
               },
             ),
