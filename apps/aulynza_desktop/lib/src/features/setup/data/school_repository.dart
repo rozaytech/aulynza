@@ -60,4 +60,13 @@ class SchoolRepository {
       ),
     );
   }
+
+  Future<void> updateLogo(String id, String? logoPath) async {
+    await (db.update(db.schools)..where((t) => t.id.equals(id))).write(
+      SchoolsCompanion(
+        logoPath: Value(logoPath),
+        updatedAt: Value(DateTime.now()),
+      ),
+    );
+  }
 }

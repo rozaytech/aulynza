@@ -1,8 +1,10 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
+import '../../providers/school_provider.dart';
 
 class Sidebar extends ConsumerWidget {
   final String location;
@@ -13,6 +15,7 @@ class Sidebar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final schoolAsync = ref.watch(schoolProvider);
     
     return Container(
       width: 260,
@@ -20,20 +23,46 @@ class Sidebar extends ConsumerWidget {
       child: Column(
         children: [
           const SizedBox(height: 32),
-          // Logotipo / Título
+          // Logotipo e Nome Dinâmicos
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Row(
               children: [
-                Icon(Icons.school, color: isDark ? AppColors.accent : Colors.white, size: 32),
+                schoolAsync.when(
+                  data: (school) {
+                    if (school?.logoPath != null && school!.logoPath!.isNotEmpty) {
+                      return ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.file(
+                          File(school.logoPath!),
+                          width: 32,
+                          height: 32,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => Icon(Icons.school, color: isDark ? AppColors.accent : Colors.white, size: 32),
+                        ),
+                      );
+                    }
+                    return Icon(Icons.school, color: isDark ? AppColors.accent : Colors.white, size: 32);
+                  },
+                  loading: () => Icon(Icons.school, color: isDark ? AppColors.accent : Colors.white, size: 32),
+                  error: (_, __) => Icon(Icons.school, color: isDark ? AppColors.accent : Colors.white, size: 32),
+                ),
                 const SizedBox(width: 12),
-                Text(
-                  'Aulynza',
-                  style: TextStyle(
-                    color: isDark ? Colors.white : Colors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 1.2,
+                Expanded(
+                  child: schoolAsync.when(
+                    data: (school) => Text(
+                      school?.name ?? 'Aulynza',
+                      style: TextStyle(
+                        color: isDark ? Colors.white : Colors.white,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 0.5,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    loading: () => Text('Aulynza', style: TextStyle(color: isDark ? Colors.white : Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+                    error: (_, __) => Text('Aulynza', style: TextStyle(color: isDark ? Colors.white : Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
                   ),
                 ),
               ],

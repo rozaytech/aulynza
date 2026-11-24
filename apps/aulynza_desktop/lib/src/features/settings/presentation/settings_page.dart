@@ -1,3 +1,9 @@
+import 'dart:io';
+import 'package:file_picker/file_picker.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:drift/drift.dart' show Value;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,6 +12,7 @@ import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import 'package:aulynza_local_db/aulynza_local_db.dart';
 import '../../../providers/database_provider.dart';
 import '../../../providers/settings_provider.dart';
+import '../../../providers/school_provider.dart';
 import '../../setup/data/school_repository.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
@@ -18,7 +25,6 @@ class SettingsPage extends ConsumerStatefulWidget {
 class _SettingsPageState extends ConsumerState<SettingsPage> {
   final _formKey = GlobalKey<FormState>();
   
-  // Controllers
   final _nameController = TextEditingController();
   final _codeController = TextEditingController();
   final _nuitController = TextEditingController();
@@ -35,13 +41,13 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   @override
   void initState() {
     super.initState();
-    _loadSchoolData();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _loadSchoolData();
+    });
   }
 
   Future<void> _loadSchoolData() async {
-    final db = ref.read(databaseProvider);
-    final repo = SchoolRepository(db);
-    final school = await repo.getSchool();
+    final school = await ref.read(schoolProvider.future);
     
     if (school != null) {
       _school = school;
@@ -55,7 +61,42 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       _termController.text = school.currentTerm ?? '1º Trimestre';
       _tuitionController.text = (school.defaultTuitionCents / 100).toStringAsFixed(2);
     }
-    setState(() => _isLoading = false);
+    if (mounted) setState(() => _isLoading = false);
+  }
+
+  Future<void> _pickLogo() async {
+    if (_school == null) return;
+
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+      type: FileType.image,
+      allowMultiple: false,
+    );
+
+    if (result != null && result.files.single.path != null) {
+      final sourceFile = File(result.files.single.path!);
+      final appDir = await getApplicationDocumentsDirectory();
+      final fileName = 'logo_${DateTime.now().millisecondsSinceEpoch}${p.extension(sourceFile.path)}';
+      final destFile = File(p.join(appDir.path, fileName));
+      
+      await sourceFile.copy(destFile.path);
+
+      if (_school!.logoPath != null && _school!.logoPath!.isNotEmpty) {
+        final oldFile = File(_school!.logoPath!);
+        if (await oldFile.exists()) {
+          try { await oldFile.delete(); } catch (_) {}
+        }
+      }
+
+      final db = ref.read(databaseProvider);
+      final repo = SchoolRepository(db);
+      await repo.updateLogo(_school!.id, destFile.path);
+
+      ref.invalidate(schoolProvider);
+
+      setState(() {
+        _school = _school!.copyWith(logoPath: Value(destFile.path));
+      });
+    }
   }
 
   Future<void> _saveSettings() async {
@@ -64,7 +105,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     final db = ref.read(databaseProvider);
     final repo = SchoolRepository(db);
     
-    // Converter propina de MT para centavos (ex: 1500.50 MT -> 150050 centavos)
     final tuitionCents = (double.tryParse(_tuitionController.text.replaceAll(',', '.')) ?? 0 * 100).round();
 
     await repo.updateSchool(
@@ -79,6 +119,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       currentTerm: _termController.text.trim(),
       defaultTuitionCents: tuitionCents,
     );
+
+    ref.invalidate(schoolProvider);
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -164,29 +206,39 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Placeholder do Logo
-                        Container(
-                          width: 150,
-                          height: 150,
-                          decoration: BoxDecoration(
-                            color: isDark ? const Color(0xFF1E293B) : AppColors.surface,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: isDark ? Colors.white12 : Colors.black12),
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const Icon(Icons.image_outlined, size: 48, color: AppColors.secondary),
-                              const SizedBox(height: 8),
-                              TextButton(
-                                onPressed: () {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(content: Text(l10n.logoComingSoon)),
-                                  );
-                                },
-                                child: Text(l10n.logoUpload, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12)),
-                              )
-                            ],
+                        // LOGOTIPO
+                        InkWell(
+                          onTap: _pickLogo,
+                          borderRadius: BorderRadius.circular(16),
+                          child: Container(
+                            width: 150,
+                            height: 150,
+                            decoration: BoxDecoration(
+                              color: isDark ? const Color(0xFF1E293B) : AppColors.surface,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: isDark ? Colors.white12 : Colors.black12),
+                            ),
+                            child: _school?.logoPath != null && _school!.logoPath!.isNotEmpty
+                                ? ClipRRect(
+                                    borderRadius: BorderRadius.circular(16),
+                                    child: Image.file(
+                                      File(_school!.logoPath!),
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (context, error, stackTrace) => const Icon(Icons.broken_image, size: 48, color: AppColors.secondary),
+                                    ),
+                                  )
+                                : Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      const Icon(Icons.image_outlined, size: 48, color: AppColors.secondary),
+                                      const SizedBox(height: 8),
+                                      Text(
+                                        l10n.logoUpload,
+                                        textAlign: TextAlign.center,
+                                        style: const TextStyle(fontSize: 12, color: AppColors.secondary),
+                                      ),
+                                    ],
+                                  ),
                           ),
                         ),
                         const SizedBox(width: 32),
@@ -224,7 +276,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     const SizedBox(height: 48),
                     const Divider(),
                     const SizedBox(height: 24),
-                    // Sistema (Tema e Idioma movidos para aqui de forma elegante)
                     Text(l10n.regionLangSection, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 16),
                     Row(

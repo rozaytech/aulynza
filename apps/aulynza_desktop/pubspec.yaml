@@ -17,6 +17,9 @@ dependencies:
   go_router: ^13.2.0
   drift: ^2.16.0
   uuid: ^4.3.3
+  file_picker: ^8.1.2
+  path: ^1.9.0
+  path_provider: ^2.1.2
   aulynza_core:
     path: ../../packages/aulynza_core
   aulynza_models:
@@ -37,4 +40,4 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  generate: true # Adicionado para ativar o l10n
+  generate: true
