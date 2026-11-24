@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
+import 'package:aulynza_desktop/l10n/app_localizations.dart'; // Importante
 import 'src/providers/settings_provider.dart';
 import 'src/features/setup/presentation/setup_page.dart';
 import 'src/features/dashboard/presentation/dashboard_page.dart';
@@ -57,16 +58,14 @@ class AulynzaDesktopApp extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
 
     return MaterialApp.router(
-      title: 'Aulynza Desk',
+      onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: themeMode,
       locale: locale,
-      supportedLocales: const [
-        Locale('pt', 'MZ'),
-        Locale('en', 'US'),
-      ],
+      supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [
+        AppLocalizations.delegate, // Adicionado o delegate gerado
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,

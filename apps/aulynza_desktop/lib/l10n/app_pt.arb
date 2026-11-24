@@ -1,0 +1,30 @@
+{
+  "@@locale": "pt",
+  "appTitle": "Aulynza Desk",
+  "dashboardTitle": "Aulynza Desk - Dashboard",
+  "offlineMode": "Modo Offline",
+  "welcomeMessage": "Bem-vindo à {schoolName}",
+  "@welcomeMessage": {
+    "placeholders": {
+      "schoolName": {
+        "type": "String"
+      }
+    }
+  },
+  "codeLabel": "Código: {code}",
+  "@codeLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "Configurações",
+  "appearanceSection": "Aparência",
+  "appThemeLabel": "Tema da Aplicação",
+  "themeLight": "Claro",
+  "themeDark": "Escuro",
+  "themeSystem": "Sistema",
+  "regionLangSection": "Região e Idioma",
+  "languageLabel": "Idioma"
+}

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import '../../../providers/settings_provider.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -9,27 +10,28 @@ class SettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(themeModeProvider);
     final locale = ref.watch(localeProvider);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Configurações'),
+        title: Text(l10n.settingsTitle),
       ),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
-          const Text('Aparência', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          Text(l10n.appearanceSection, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           Card(
             child: ListTile(
               leading: const Icon(Icons.color_lens),
-              title: const Text('Tema da Aplicação'),
+              title: Text(l10n.appThemeLabel),
               trailing: DropdownButton<ThemeMode>(
                 value: themeMode,
                 underline: const SizedBox(),
-                items: const [
-                  DropdownMenuItem(value: ThemeMode.light, child: Text('Claro')),
-                  DropdownMenuItem(value: ThemeMode.dark, child: Text('Escuro')),
-                  DropdownMenuItem(value: ThemeMode.system, child: Text('Sistema')),
+                items: [
+                  DropdownMenuItem(value: ThemeMode.light, child: Text(l10n.themeLight)),
+                  DropdownMenuItem(value: ThemeMode.dark, child: Text(l10n.themeDark)),
+                  DropdownMenuItem(value: ThemeMode.system, child: Text(l10n.themeSystem)),
                 ],
                 onChanged: (val) {
                   if (val != null) ref.read(themeModeProvider.notifier).state = val;
@@ -38,12 +40,12 @@ class SettingsPage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 24),
-          const Text('Região e Idioma', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          Text(l10n.regionLangSection, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           Card(
             child: ListTile(
               leading: const Icon(Icons.language),
-              title: const Text('Idioma'),
+              title: Text(l10n.languageLabel),
               trailing: DropdownButton<Locale>(
                 value: locale,
                 underline: const SizedBox(),

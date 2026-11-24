@@ -1,0 +1,16 @@
+{
+  "@@locale": "en",
+  "appTitle": "Aulynza Desk",
+  "dashboardTitle": "Aulynza Desk - Dashboard",
+  "offlineMode": "Offline Mode",
+  "welcomeMessage": "Welcome to {schoolName}",
+  "codeLabel": "Code: {code}",
+  "settingsTitle": "Settings",
+  "appearanceSection": "Appearance",
+  "appThemeLabel": "Application Theme",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "regionLangSection": "Region and Language",
+  "languageLabel": "Language"
+}
