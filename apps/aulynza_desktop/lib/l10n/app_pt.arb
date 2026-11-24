@@ -50,13 +50,12 @@
   "colActions": "Acções",
   "confirmDeleteTitle": "Eliminar Aluno",
   "confirmDeleteMessage": "Tem a certeza que deseja eliminar o aluno {name}? Esta acção pode ser revertida apenas por administradores.",
-  "@confirmDeleteMessage": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "yes": "Sim",
-  "no": "Não"
+  "no": "Não",
+  "searchHint": "Pesquisar por nome ou encarregado...",
+  "all": "Todos",
+  "filterYear": "Ano Lectivo",
+  "filterClass": "Classe",
+  "exportBtn": "Exportar",
+  "exportComingSoon": "A exportação para PDF/Excel será implementada em breve."
 }

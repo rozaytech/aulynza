@@ -51,5 +51,11 @@
   "confirmDeleteTitle": "Delete Student",
   "confirmDeleteMessage": "Are you sure you want to delete {name}? This action can only be undone by administrators.",
   "yes": "Yes",
-  "no": "No"
+  "no": "No",
+  "searchHint": "Search by name or guardian...",
+  "all": "All",
+  "filterYear": "Academic Year",
+  "filterClass": "Class",
+  "exportBtn": "Export",
+  "exportComingSoon": "PDF/Excel export will be implemented soon."
 }

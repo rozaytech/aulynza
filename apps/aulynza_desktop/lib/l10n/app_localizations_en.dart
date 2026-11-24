@@ -160,7 +160,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get confirmDeleteTitle => 'Delete Student';
 
   @override
-  String confirmDeleteMessage(String name) {
+  String confirmDeleteMessage(Object name) {
     return 'Are you sure you want to delete $name? This action can only be undone by administrators.';
   }
 
@@ -169,4 +169,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get no => 'No';
+
+  @override
+  String get searchHint => 'Search by name or guardian...';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get filterYear => 'Academic Year';
+
+  @override
+  String get filterClass => 'Class';
+
+  @override
+  String get exportBtn => 'Export';
+
+  @override
+  String get exportComingSoon => 'PDF/Excel export will be implemented soon.';
 }

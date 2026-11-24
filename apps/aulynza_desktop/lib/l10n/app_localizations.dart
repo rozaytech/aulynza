@@ -396,7 +396,7 @@ abstract class AppLocalizations {
   ///
   /// In pt, this message translates to:
   /// **'Tem a certeza que deseja eliminar o aluno {name}? Esta acção pode ser revertida apenas por administradores.'**
-  String confirmDeleteMessage(String name);
+  String confirmDeleteMessage(Object name);
 
   /// No description provided for @yes.
   ///
@@ -409,6 +409,42 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Não'**
   String get no;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pesquisar por nome ou encarregado...'**
+  String get searchHint;
+
+  /// No description provided for @all.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todos'**
+  String get all;
+
+  /// No description provided for @filterYear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ano Lectivo'**
+  String get filterYear;
+
+  /// No description provided for @filterClass.
+  ///
+  /// In pt, this message translates to:
+  /// **'Classe'**
+  String get filterClass;
+
+  /// No description provided for @exportBtn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar'**
+  String get exportBtn;
+
+  /// No description provided for @exportComingSoon.
+  ///
+  /// In pt, this message translates to:
+  /// **'A exportação para PDF/Excel será implementada em breve.'**
+  String get exportComingSoon;
 }
 
 class _AppLocalizationsDelegate
