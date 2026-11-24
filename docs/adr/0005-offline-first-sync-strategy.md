@@ -9,7 +9,7 @@
 
 A realidade operacional em Pemba inclui internet instável (Starlink Mini
 com quedas), cortes de energia e secretarias que trabalham 8 h/dia sem
-poder depender da cloud. O EduNexa Desk tem de ser utilizável de forma
+poder depender da cloud. O Aulynza Desk tem de ser utilizável de forma
 integral sem rede. Quando a rede volta, os dados têm de convergir com a
 cloud sem duplicar alunos, matrículas, pagamentos, recibos ou notas, e
 sem corromper numeração de documentos.
@@ -230,7 +230,7 @@ para esta evolução: a tabela `receipt_sequences` já tem `hub_id` opcional.
 ## Consequências
 
 - Positivas: Desk opera 100 % offline; numeração estável; dinheiro e notas com histórico íntegro; conflitos raros e sempre auditáveis.
-- Negativas: complexidade real no motor de sync; exige testes de cenários (duplo pagamento, recibo emitido em 2 dispositivos, nota revista offline). Mitigação: suite de testes de integração dedicada em `server/edunexa_api/tests/sync` e testes no `packages/edunexa_sync` com dois "desks" simulados.
+- Negativas: complexidade real no motor de sync; exige testes de cenários (duplo pagamento, recibo emitido em 2 dispositivos, nota revista offline). Mitigação: suite de testes de integração dedicada em `server/aulynza_api/tests/sync` e testes no `packages/aulynza_sync` com dois "desks" simulados.
 - Necessidade de UI dedicada a conflitos (Fase 6).
 
 ## Alternativas consideradas

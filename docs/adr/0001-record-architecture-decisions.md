@@ -6,7 +6,7 @@
 
 ## Contexto
 
-O EduNexa é um produto comercial, multi-componente (Desk, Portal, API,
+O Aulynza é um produto comercial, multi-componente (Desk, Portal, API,
 Cloud DB), offline-first e multi-tenant. Vai evoluir durante meses com
 uma única pessoa a tomar decisões estruturais. Sem registo histórico,
 perdemos o "porquê" das escolhas e arriscamos reversões silenciosas.

@@ -1,4 +1,4 @@
-# EduNexa — Visão Arquitectural (C4 Nível 1: Contexto)
+# Aulynza — Visão Arquitectural (C4 Nível 1: Contexto)
 
 - **Versão:** 1.0
 - **Data:** 2025-11-23
@@ -9,7 +9,7 @@
 
 ## 1. Objectivo deste documento
 
-Fornecer a visão de contexto do EduNexa: quem usa o sistema, que sistemas
+Fornecer a visão de contexto do Aulynza: quem usa o sistema, que sistemas
 externos interage com ele e como os quatro contentores principais se
 relacionam. É o primeiro dos três níveis C4 (Contexto → Contentores →
 Componentes). Os níveis 2 e 3 serão criados nas Fases 1 e 2, à medida que
@@ -42,15 +42,15 @@ flowchart TB
     end
 
     subgraph Local["Instalação Local da Escola (LAN)"]
-        DESK["<b>EduNexa Desk</b><br/>Flutter Windows<br/>SQLite + Drift<br/>Offline-first"]
+        DESK["<b>Aulynza Desk</b><br/>Flutter Windows<br/>SQLite + Drift<br/>Offline-first"]
         PRINT[("Impressora Canon<br/>iR 2530i")]
         DESK -- documentos A4/A5, PDF --> PRINT
     end
 
-    subgraph Cloud["Cloud EduNexa"]
-        PORTAL["<b>EduNexa Portal</b><br/>Flutter Web<br/>Vercel"]
-        API["<b>EduNexa API</b><br/>Node.js + Fastify<br/>Render<br/>(inclui Licensing)"]
-        DB[("<b>EduNexa Cloud DB</b><br/>PostgreSQL 16+<br/>RLS multi-tenant")]
+    subgraph Cloud["Cloud Aulynza"]
+        PORTAL["<b>Aulynza Portal</b><br/>Flutter Web<br/>Vercel"]
+        API["<b>Aulynza API</b><br/>Node.js + Fastify<br/>Render<br/>(inclui Licensing)"]
+        DB[("<b>Aulynza Cloud DB</b><br/>PostgreSQL 16+<br/>RLS multi-tenant")]
         API --> DB
         PORTAL --> API
     end

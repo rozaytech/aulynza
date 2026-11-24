@@ -1,4 +1,4 @@
-# EduNexa
+# Aulynza
 
 **Academic Management System (AMS) SaaS** — sistema integrado de gestão
 escolar para instituições privadas de ensino em Moçambique.
@@ -14,10 +14,10 @@ escolar para instituições privadas de ensino em Moçambique.
 
 | Componente | Tecnologia | Papel |
 |------------|------------|-------|
-| **EduNexa Desk** | Flutter (Windows) + SQLite/Drift | Operação local offline-first (secretaria, direcção) |
-| **EduNexa Portal** | Flutter Web | Encarregados e alunos (mobile-first) |
-| **EduNexa API** | Node.js + Fastify + PostgreSQL | Backend central, multi-tenant, sync, licensing |
-| **EduNexa Cloud** | PostgreSQL | Base de dados central sincronizada |
+| **Aulynza Desk** | Flutter (Windows) + SQLite/Drift | Operação local offline-first (secretaria, direcção) |
+| **Aulynza Portal** | Flutter Web | Encarregados e alunos (mobile-first) |
+| **Aulynza API** | Node.js + Fastify + PostgreSQL | Backend central, multi-tenant, sync, licensing |
+| **Aulynza Cloud** | PostgreSQL | Base de dados central sincronizada |
 
 Modelo: **monólito modular**, offline-first, multi-tenant por `school_id`,
 licenciamento por alunos/módulos/dispositivos/período.

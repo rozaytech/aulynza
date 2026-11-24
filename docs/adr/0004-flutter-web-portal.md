@@ -1,4 +1,4 @@
-# ADR 0004 — Flutter Web para o EduNexa Portal
+# ADR 0004 — Flutter Web para o Aulynza Portal
 
 - **Estado:** Aceite
 - **Data:** 2025-11-23
@@ -9,7 +9,7 @@
 O Portal do Encarregado serve encarregados e alunos: login, notas, faltas,
 propinas, extratos, recibos, comunicados, pré-inscrição. É mobile-first,
 usado em Android modesto (Redmi Note 13, 8 GB RAM), com internet instável.
-Precisa de partilhar regras de domínio com o EduNexa Desk (que é Flutter).
+Precisa de partilhar regras de domínio com o Aulynza Desk (que é Flutter).
 
 O developer tem experiência em React, mas o ambiente já inclui Flutter SDK
 e o desk inteiro é Flutter/Dart.
@@ -19,15 +19,15 @@ e o desk inteiro é Flutter/Dart.
 **Flutter Web** para o Portal do Encarregado, partilhando com o Desk via
 packages Dart:
 
-- `edunexa_core` → entidades de domínio, value objects, enums, validadores,
+- `aulynza_core` → entidades de domínio, value objects, enums, validadores,
   regras puras (sem IO).
-- `edunexa_models` → DTOs `freezed` + `json_serializable`, mesmos contratos
+- `aulynza_models` → DTOs `freezed` + `json_serializable`, mesmos contratos
   REST.
-- `edunexa_api_client` → cliente Dio tipado, autenticação, retry, erros.
-- `edunexa_ui` → design system (tokens, componentes base, layout).
+- `aulynza_api_client` → cliente Dio tipado, autenticação, retry, erros.
+- `aulynza_ui` → design system (tokens, componentes base, layout).
 
 **Não partilhamos** entre Desk e Portal:
-- Camada Drift/SQLite (`edunexa_local_db` só Desk).
+- Camada Drift/SQLite (`aulynza_local_db` só Desk).
 - Widgets específicos de janela Windows (drag, menus nativos).
 - Componentes Desktop-only (sidebar fixa, densidade de tabela).
 

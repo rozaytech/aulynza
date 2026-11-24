@@ -1,0 +1,18 @@
+name: aulynza_sync
+description: Motor de sincronização offline-first do Aulynza.
+version: 0.1.0
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  aulynza_core:
+    path: ../aulynza_core
+  aulynza_local_db:
+    path: ../aulynza_local_db
+  aulynza_api_client:
+    path: ../aulynza_api_client

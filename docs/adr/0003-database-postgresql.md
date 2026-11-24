@@ -7,7 +7,7 @@
 
 ## Contexto
 
-Precisamos de uma base de dados cloud para o EduNexa API (multi-tenant,
+Precisamos de uma base de dados cloud para o Aulynza API (multi-tenant,
 offline-first, sync delta). Domínios: alunos, matrículas, financeiro,
 notas, assiduidade, licenciamento, auditoria. Requisitos duros:
 
@@ -24,7 +24,7 @@ a questão de manter Turso ou migrar para PostgreSQL.
 
 ## Decisão
 
-**PostgreSQL 16+** como base de dados central (EduNexa Cloud), hospedado
+**PostgreSQL 16+** como base de dados central (Aulynza Cloud), hospedado
 em Render (tier básico no piloto). Tipos críticos:
 
 - **Dinheiro:** `NUMERIC(19,4)` em todas as colunas monetárias. Nunca
@@ -39,7 +39,7 @@ em Render (tier básico no piloto). Tipos críticos:
 - **Driver:** `postgres` (porsager) — tagged template literals, queries
   parametrizadas (sem interpolação), compatível com Fastify.
 
-**SQLite + Drift** continua a ser a base local do EduNexa Desk
+**SQLite + Drift** continua a ser a base local do Aulynza Desk
 (offline-first). A compatibilidade conceptual dos schemas é mantida:
 mesmos UUIDs, mesmos campos lógicos, tipos SQLite equivalentes
 (`TEXT` para UUID, `INTEGER` para `NUMERIC` em cêntimos quando aplicável,

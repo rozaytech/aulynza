@@ -1,0 +1,63 @@
+import fastify, { FastifyError, FastifyRequest, FastifyReply } from 'fastify';
+import cors from '@fastify/cors';
+import helmet from '@fastify/helmet';
+import rateLimit from '@fastify/rate-limit';
+import jwt from '@fastify/jwt';
+import { env } from './config/env.js';
+import { AppError } from './shared/errors/AppError.js';
+
+export function buildApp() {
+  const app = fastify({
+    logger: true,
+  });
+
+  app.register(helmet);
+  app.register(cors, {
+    origin: true,
+  });
+  app.register(rateLimit, {
+    max: 100,
+    timeWindow: '1 minute',
+  });
+  app.register(jwt, {
+    secret: env.JWT_SECRET,
+  });
+
+  app.setErrorHandler((error: FastifyError, request: FastifyRequest, reply: FastifyReply) => {
+    if (error instanceof AppError) {
+      return reply.status(error.statusCode).send({
+        status: 'error',
+        code: error.code,
+        message: error.message,
+      });
+    }
+
+    if (error.validation) {
+      return reply.status(400).send({
+        status: 'error',
+        code: 'VALIDATION_ERROR',
+        message: 'Erro de validação nos dados enviados.',
+        details: error.validation,
+      });
+    }
+
+    request.log.error(error);
+
+    return reply.status(500).send({
+      status: 'error',
+      code: 'INTERNAL_SERVER_ERROR',
+      message: 'Erro interno do servidor.',
+    });
+  });
+
+  app.get('/health', async () => {
+    return {
+      status: 'ok',
+      service: 'Aulynza API',
+      timestamp: new Date().toISOString(),
+      environment: env.NODE_ENV,
+    };
+  });
+
+  return app;
+}

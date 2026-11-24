@@ -7,7 +7,7 @@
 
 ## Contexto
 
-EduNexa é SaaS. Uma única base de dados PostgreSQL vai alojar múltiplas
+Aulynza é SaaS. Uma única base de dados PostgreSQL vai alojar múltiplas
 escolas (tenants) no piloto e, progressivamente, dezenas em Pemba e
 noutras províncias. Os dados incluem informação de menores, finanças e
 notas — qualquer fuga entre tenants é inaceitável do ponto de vista

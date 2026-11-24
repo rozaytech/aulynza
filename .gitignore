@@ -1,5 +1,5 @@
 # ============================================================
-# EduNexa — Monorepo .gitignore
+# Aulynza — Monorepo .gitignore
 # Última revisão: Fase 0
 # ============================================================
 
@@ -71,7 +71,7 @@ dist/
 .nuxt/
 .output/
 .nyc_output/
-server/edunexa_api/build/
+server/aulynza_api/build/
 
 # ---------- Environment / Secrets ----------
 .env
@@ -96,7 +96,7 @@ server/edunexa_api/build/
 *.db-wal
 *.db-shm
 data/local/
-*.edunexa.db
+*.aulynza.db
 
 # ---------- Logs ----------
 *.log

@@ -6,7 +6,7 @@
 
 ## Contexto
 
-O EduNexa tem 4 componentes principais (Desk, Portal, API, Cloud DB)
+O Aulynza tem 4 componentes principais (Desk, Portal, API, Cloud DB)
 partilhando entidades, validadores, regras de domínio, contratos REST
 e enums. Alterações ao modelo `Student`, `Enrollment` ou `Payment` vão
 atravessar Desktop + Portal + API em simultâneo. Um único developer
