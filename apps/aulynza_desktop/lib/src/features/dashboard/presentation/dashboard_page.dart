@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
+import 'package:aulynza_local_db/aulynza_local_db.dart';
 import '../../../providers/database_provider.dart';
 import '../../../providers/settings_provider.dart';
 import '../../setup/data/school_repository.dart';
@@ -46,21 +47,28 @@ class DashboardPage extends ConsumerWidget {
             },
           ),
           const SizedBox(height: 40),
-          // WRAP em vez de ROW para evitar overflow
           Wrap(
             spacing: 24,
             runSpacing: 24,
             children: [
-              SizedBox(
-                width: 320, // Largura fixa para os cartões
-                child: _KpiCard(
-                  title: l10n.dashboardTotalStudents,
-                  value: "0",
-                  icon: Icons.people_alt_outlined,
-                  color: AppColors.primary,
-                  trend: l10n.trendUp,
-                ),
+              // Cartão 1: Alunos (Dinâmico)
+              StreamBuilder<int>(
+                stream: db.select(db.students).watch().map((rows) => rows.length),
+                builder: (context, snapshot) {
+                  final count = snapshot.data ?? 0;
+                  return SizedBox(
+                    width: 320,
+                    child: _KpiCard(
+                      title: l10n.dashboardTotalStudents,
+                      value: count.toString(),
+                      icon: Icons.people_alt_outlined,
+                      color: AppColors.primary,
+                      trend: l10n.trendUp,
+                    ),
+                  );
+                },
               ),
+              // Cartão 2: Receita (Estático por agora)
               SizedBox(
                 width: 320,
                 child: _KpiCard(
@@ -71,6 +79,7 @@ class DashboardPage extends ConsumerWidget {
                   trend: l10n.trendUp,
                 ),
               ),
+              // Cartão 3: Propinas (Estático por agora)
               SizedBox(
                 width: 320,
                 child: _KpiCard(
