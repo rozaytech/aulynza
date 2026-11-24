@@ -67,6 +67,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuSettings => 'Settings';
 
   @override
+  String get menuGuardians => 'Guardians';
+
+  @override
   String get dashboardTotalStudents => 'Total Students';
 
   @override
@@ -157,10 +160,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get colActions => 'Actions';
 
   @override
-  String get confirmDeleteTitle => 'Delete Student';
+  String get confirmDeleteTitle => 'Delete';
 
   @override
-  String confirmDeleteMessage(Object name) {
+  String confirmDeleteMessage(String name) {
     return 'Are you sure you want to delete $name? This action can only be undone by administrators.';
   }
 
@@ -298,4 +301,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noPaymentsFound => 'No payments recorded in the system.';
+
+  @override
+  String get guardiansTitle => 'Guardian Management';
+
+  @override
+  String get addGuardian => 'New Guardian';
+
+  @override
+  String get editGuardian => 'Edit Guardian';
+
+  @override
+  String get guardianProfession => 'Profession';
+
+  @override
+  String get guardianAddress => 'Address';
+
+  @override
+  String get guardianEmail => 'Email';
+
+  @override
+  String get selectGuardian => 'Select Guardian';
+
+  @override
+  String get relationship => 'Relationship (Father, Mother...)';
+
+  @override
+  String get noGuardiansFound => 'No guardians registered.';
 }

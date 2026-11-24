@@ -67,6 +67,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get menuSettings => 'Configurações';
 
   @override
+  String get menuGuardians => 'Encarregados';
+
+  @override
   String get dashboardTotalStudents => 'Total de Alunos';
 
   @override
@@ -157,11 +160,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get colActions => 'Acções';
 
   @override
-  String get confirmDeleteTitle => 'Eliminar Aluno';
+  String get confirmDeleteTitle => 'Eliminar';
 
   @override
-  String confirmDeleteMessage(Object name) {
-    return 'Tem a certeza que deseja eliminar o aluno $name? Esta acção pode ser revertida apenas por administradores.';
+  String confirmDeleteMessage(String name) {
+    return 'Tem a certeza que deseja eliminar $name? Esta acção pode ser revertida apenas por administradores.';
   }
 
   @override
@@ -298,4 +301,31 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get noPaymentsFound => 'Nenhum pagamento registado no sistema.';
+
+  @override
+  String get guardiansTitle => 'Gestão de Encarregados';
+
+  @override
+  String get addGuardian => 'Novo Encarregado';
+
+  @override
+  String get editGuardian => 'Editar Encarregado';
+
+  @override
+  String get guardianProfession => 'Profissão';
+
+  @override
+  String get guardianAddress => 'Endereço';
+
+  @override
+  String get guardianEmail => 'Email';
+
+  @override
+  String get selectGuardian => 'Selecionar Encarregado';
+
+  @override
+  String get relationship => 'Parentesco (Pai, Mãe, Tio...)';
+
+  @override
+  String get noGuardiansFound => 'Nenhum encarregado registado.';
 }

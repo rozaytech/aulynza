@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
-import 'package:aulynza_local_db/aulynza_local_db.dart';
 import '../../../providers/database_provider.dart';
 import '../../../providers/settings_provider.dart';
 import '../../setup/data/school_repository.dart';
-import '../../finance/data/payment_repository.dart'; // IMPORTANTE
+import '../../finance/data/payment_repository.dart';
 
 class DashboardPage extends ConsumerWidget {
   const DashboardPage({super.key});
@@ -15,7 +14,7 @@ class DashboardPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final db = ref.watch(databaseProvider);
     final repo = SchoolRepository(db);
-    final paymentRepo = PaymentRepository(db); // REPOSITÓRIO FINANCEIRO
+    final paymentRepo = PaymentRepository(db);
     final l10n = AppLocalizations.of(context)!;
 
     ref.watch(localeProvider);
@@ -45,7 +44,6 @@ class DashboardPage extends ConsumerWidget {
             spacing: 24,
             runSpacing: 24,
             children: [
-              // TOTAL DE ALUNOS
               StreamBuilder<int>(
                 stream: (db.select(db.students)..where((t) => t.deletedAt.isNull())).watch().map((rows) => rows.length),
                 builder: (context, snapshot) {
@@ -61,7 +59,6 @@ class DashboardPage extends ConsumerWidget {
                   );
                 },
               ),
-              // RECEITA MENSAL (DINÂMICA)
               StreamBuilder<int>(
                 stream: paymentRepo.watchCurrentMonthRevenue(),
                 builder: (context, snapshot) {
@@ -79,7 +76,6 @@ class DashboardPage extends ConsumerWidget {
                   );
                 },
               ),
-              // PROPINAS PENDENTES (ESTÁTICO POR ENQUANTO)
               SizedBox(
                 width: 320,
                 child: _KpiCard(

@@ -5,3 +5,5 @@ export 'src/tables/app_meta_table.dart';
 export 'src/tables/schools_table.dart';
 export 'src/tables/students_table.dart';
 export 'src/tables/payments_table.dart';
+export 'src/tables/guardians_table.dart';
+export 'src/tables/student_guardians_table.dart';

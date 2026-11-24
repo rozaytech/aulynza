@@ -8,11 +8,29 @@ class StudentRepository {
 
   StudentRepository(this.db);
 
-  Stream<List<Student>> watchAllStudents() {
-    return (db.select(db.students)
-          ..where((t) => t.deletedAt.isNull())
-          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]))
-      .watch();
+  Stream<List<({Student student, Guardian? guardian})>> watchAllStudentsWithGuardians() {
+    final query = db.select(db.students).join([
+      leftOuterJoin(
+        db.studentGuardians,
+        db.studentGuardians.studentId.equalsExp(db.students.id) &
+            db.studentGuardians.isPrimary.equals(true),
+      ),
+      leftOuterJoin(
+        db.guardians,
+        db.guardians.id.equalsExp(db.studentGuardians.guardianId),
+      ),
+    ])
+      ..where(db.students.deletedAt.isNull())
+      ..orderBy([OrderingTerm.desc(db.students.createdAt)]);
+
+    return query.watch().map((rows) {
+      return rows.map((row) {
+        return (
+          student: row.readTable(db.students),
+          guardian: row.readTableOrNull(db.guardians),
+        );
+      }).toList();
+    });
   }
 
   Future<void> addStudent({
@@ -20,57 +38,86 @@ class StudentRepository {
     required String name,
     DateTime? birthDate,
     String? gender,
-    String? guardianName,
-    String? guardianPhone,
     required String academicYear,
     String? className,
     String? classGroup,
     required DateTime enrollmentDate,
+    String? guardianId,
   }) async {
     final now = DateTime.now();
-    await db.into(db.students).insert(
-          StudentsCompanion.insert(
-            id: _uuid.v4(),
-            schoolId: schoolId,
-            name: name,
-            birthDate: Value(birthDate),
-            gender: Value(gender),
-            guardianName: Value(guardianName),
-            guardianPhone: Value(guardianPhone),
-            academicYear: academicYear,
-            className: Value(className),
-            classGroup: Value(classGroup),
-            enrollmentDate: enrollmentDate,
-            createdAt: now,
-            updatedAt: now,
-          ),
-        );
+    final studentId = _uuid.v4();
+
+    await db.transaction(() async {
+      await db.into(db.students).insert(
+            StudentsCompanion.insert(
+              id: studentId,
+              schoolId: schoolId,
+              name: name,
+              birthDate: Value(birthDate),
+              gender: Value(gender),
+              academicYear: academicYear,
+              className: Value(className),
+              classGroup: Value(classGroup),
+              enrollmentDate: enrollmentDate,
+              createdAt: now,
+              updatedAt: now,
+            ),
+          );
+
+      if (guardianId != null) {
+        await db.into(db.studentGuardians).insert(
+              StudentGuardiansCompanion.insert(
+                id: _uuid.v4(),
+                schoolId: schoolId,
+                studentId: studentId,
+                guardianId: guardianId,
+                isPrimary: const Value(true),
+                createdAt: now,
+              ),
+            );
+      }
+    });
   }
 
   Future<void> updateStudent({
+    required String schoolId,
     required String id,
     required String name,
     DateTime? birthDate,
     String? gender,
-    String? guardianName,
-    String? guardianPhone,
     required String academicYear,
     String? className,
     String? classGroup,
+    String? guardianId,
   }) async {
-    await (db.update(db.students)..where((t) => t.id.equals(id))).write(
-      StudentsCompanion(
-        name: Value(name),
-        birthDate: Value(birthDate),
-        gender: Value(gender),
-        guardianName: Value(guardianName),
-        guardianPhone: Value(guardianPhone),
-        academicYear: Value(academicYear),
-        className: Value(className),
-        classGroup: Value(classGroup),
-        updatedAt: Value(DateTime.now()),
-      ),
-    );
+    await db.transaction(() async {
+      await (db.update(db.students)..where((t) => t.id.equals(id))).write(
+        StudentsCompanion(
+          name: Value(name),
+          birthDate: Value(birthDate),
+          gender: Value(gender),
+          academicYear: Value(academicYear),
+          className: Value(className),
+          classGroup: Value(classGroup),
+          updatedAt: Value(DateTime.now()),
+        ),
+      );
+
+      await (db.delete(db.studentGuardians)..where((t) => t.studentId.equals(id))).go();
+      
+      if (guardianId != null) {
+        await db.into(db.studentGuardians).insert(
+          StudentGuardiansCompanion.insert(
+            id: _uuid.v4(),
+            schoolId: schoolId,
+            studentId: id,
+            guardianId: guardianId,
+            isPrimary: const Value(true),
+            createdAt: DateTime.now(),
+          ),
+        );
+      }
+    });
   }
 
   Future<void> deleteStudent(String id) async {

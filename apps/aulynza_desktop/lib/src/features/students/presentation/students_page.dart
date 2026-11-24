@@ -124,7 +124,7 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                         children: [
                           Expanded(
                             child: DropdownButtonFormField<String>(
-                              value: _selectedYear,
+                              initialValue: _selectedYear,
                               decoration: InputDecoration(
                                 hintText: l10n.filterYear,
                                 isDense: true,
@@ -143,7 +143,7 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                           const SizedBox(width: 16),
                           Expanded(
                             child: DropdownButtonFormField<String>(
-                              value: _selectedClass,
+                              initialValue: _selectedClass,
                               decoration: InputDecoration(
                                 hintText: l10n.filterClass,
                                 isDense: true,
@@ -169,16 +169,17 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
           ),
           
           Expanded(
-            child: StreamBuilder<List<Student>>(
-              stream: studentRepo.watchAllStudents(),
+            child: StreamBuilder<List<({Student student, Guardian? guardian})>>(
+              stream: studentRepo.watchAllStudentsWithGuardians(),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(child: CircularProgressIndicator());
                 }
-                final allStudents = snapshot.data ?? [];
+                final allRecords = snapshot.data ?? [];
 
-                final filteredStudents = allStudents.where((s) {
-                  final matchesSearch = s.name.toLowerCase().contains(_searchQuery) || (s.guardianName?.toLowerCase().contains(_searchQuery) ?? false);
+                final filteredRecords = allRecords.where((record) {
+                  final s = record.student;
+                  final matchesSearch = s.name.toLowerCase().contains(_searchQuery) || (record.guardian?.name.toLowerCase().contains(_searchQuery) ?? false);
                   final matchesYear = _selectedYear == null || s.academicYear == _selectedYear;
                   final matchesClass = _selectedClass == null || s.className == _selectedClass;
                   return matchesSearch && matchesYear && matchesClass;
@@ -194,7 +195,7 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                       bottom: BorderSide(color: isDark ? Colors.white12 : Colors.black12),
                     ),
                   ),
-                  child: filteredStudents.isEmpty
+                  child: filteredRecords.isEmpty
                       ? Center(child: Text(l10n.noStudentsFound, style: const TextStyle(color: AppColors.secondary, fontSize: 16)))
                       : SingleChildScrollView(
                           scrollDirection: Axis.vertical,
@@ -215,7 +216,9 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                                 DataColumn(label: Text(l10n.colGuardian)),
                                 DataColumn(label: Text(l10n.colActions)),
                               ],
-                              rows: filteredStudents.map((student) {
+                              rows: filteredRecords.map((record) {
+                                final student = record.student;
+                                final guardian = record.guardian;
                                 final classStr = "${student.className ?? '-'} ${student.classGroup ?? ''}".trim();
 
                                 return DataRow(cells: [
@@ -237,7 +240,7 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                                   ),
                                   DataCell(Text(classStr)),
                                   DataCell(Text(student.academicYear)),
-                                  DataCell(Text(student.guardianName ?? '-')),
+                                  DataCell(Text(guardian?.name ?? '-')),
                                   DataCell(
                                     Row(
                                       children: [

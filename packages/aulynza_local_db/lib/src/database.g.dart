@@ -877,18 +877,6 @@ class $StudentsTable extends Students with TableInfo<$StudentsTable, Student> {
   late final GeneratedColumn<String> gender = GeneratedColumn<String>(
       'gender', aliasedName, true,
       type: DriftSqlType.string, requiredDuringInsert: false);
-  static const VerificationMeta _guardianNameMeta =
-      const VerificationMeta('guardianName');
-  @override
-  late final GeneratedColumn<String> guardianName = GeneratedColumn<String>(
-      'guardian_name', aliasedName, true,
-      type: DriftSqlType.string, requiredDuringInsert: false);
-  static const VerificationMeta _guardianPhoneMeta =
-      const VerificationMeta('guardianPhone');
-  @override
-  late final GeneratedColumn<String> guardianPhone = GeneratedColumn<String>(
-      'guardian_phone', aliasedName, true,
-      type: DriftSqlType.string, requiredDuringInsert: false);
   static const VerificationMeta _academicYearMeta =
       const VerificationMeta('academicYear');
   @override
@@ -945,8 +933,6 @@ class $StudentsTable extends Students with TableInfo<$StudentsTable, Student> {
         name,
         birthDate,
         gender,
-        guardianName,
-        guardianPhone,
         academicYear,
         className,
         classGroup,
@@ -990,18 +976,6 @@ class $StudentsTable extends Students with TableInfo<$StudentsTable, Student> {
     if (data.containsKey('gender')) {
       context.handle(_genderMeta,
           gender.isAcceptableOrUnknown(data['gender']!, _genderMeta));
-    }
-    if (data.containsKey('guardian_name')) {
-      context.handle(
-          _guardianNameMeta,
-          guardianName.isAcceptableOrUnknown(
-              data['guardian_name']!, _guardianNameMeta));
-    }
-    if (data.containsKey('guardian_phone')) {
-      context.handle(
-          _guardianPhoneMeta,
-          guardianPhone.isAcceptableOrUnknown(
-              data['guardian_phone']!, _guardianPhoneMeta));
     }
     if (data.containsKey('academic_year')) {
       context.handle(
@@ -1068,10 +1042,6 @@ class $StudentsTable extends Students with TableInfo<$StudentsTable, Student> {
           .read(DriftSqlType.dateTime, data['${effectivePrefix}birth_date']),
       gender: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}gender']),
-      guardianName: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}guardian_name']),
-      guardianPhone: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}guardian_phone']),
       academicYear: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}academic_year'])!,
       className: attachedDatabase.typeMapping
@@ -1103,8 +1073,6 @@ class Student extends DataClass implements Insertable<Student> {
   final String name;
   final DateTime? birthDate;
   final String? gender;
-  final String? guardianName;
-  final String? guardianPhone;
   final String academicYear;
   final String? className;
   final String? classGroup;
@@ -1119,8 +1087,6 @@ class Student extends DataClass implements Insertable<Student> {
       required this.name,
       this.birthDate,
       this.gender,
-      this.guardianName,
-      this.guardianPhone,
       required this.academicYear,
       this.className,
       this.classGroup,
@@ -1140,12 +1106,6 @@ class Student extends DataClass implements Insertable<Student> {
     }
     if (!nullToAbsent || gender != null) {
       map['gender'] = Variable<String>(gender);
-    }
-    if (!nullToAbsent || guardianName != null) {
-      map['guardian_name'] = Variable<String>(guardianName);
-    }
-    if (!nullToAbsent || guardianPhone != null) {
-      map['guardian_phone'] = Variable<String>(guardianPhone);
     }
     map['academic_year'] = Variable<String>(academicYear);
     if (!nullToAbsent || className != null) {
@@ -1174,12 +1134,6 @@ class Student extends DataClass implements Insertable<Student> {
           : Value(birthDate),
       gender:
           gender == null && nullToAbsent ? const Value.absent() : Value(gender),
-      guardianName: guardianName == null && nullToAbsent
-          ? const Value.absent()
-          : Value(guardianName),
-      guardianPhone: guardianPhone == null && nullToAbsent
-          ? const Value.absent()
-          : Value(guardianPhone),
       academicYear: Value(academicYear),
       className: className == null && nullToAbsent
           ? const Value.absent()
@@ -1206,8 +1160,6 @@ class Student extends DataClass implements Insertable<Student> {
       name: serializer.fromJson<String>(json['name']),
       birthDate: serializer.fromJson<DateTime?>(json['birthDate']),
       gender: serializer.fromJson<String?>(json['gender']),
-      guardianName: serializer.fromJson<String?>(json['guardianName']),
-      guardianPhone: serializer.fromJson<String?>(json['guardianPhone']),
       academicYear: serializer.fromJson<String>(json['academicYear']),
       className: serializer.fromJson<String?>(json['className']),
       classGroup: serializer.fromJson<String?>(json['classGroup']),
@@ -1227,8 +1179,6 @@ class Student extends DataClass implements Insertable<Student> {
       'name': serializer.toJson<String>(name),
       'birthDate': serializer.toJson<DateTime?>(birthDate),
       'gender': serializer.toJson<String?>(gender),
-      'guardianName': serializer.toJson<String?>(guardianName),
-      'guardianPhone': serializer.toJson<String?>(guardianPhone),
       'academicYear': serializer.toJson<String>(academicYear),
       'className': serializer.toJson<String?>(className),
       'classGroup': serializer.toJson<String?>(classGroup),
@@ -1246,8 +1196,6 @@ class Student extends DataClass implements Insertable<Student> {
           String? name,
           Value<DateTime?> birthDate = const Value.absent(),
           Value<String?> gender = const Value.absent(),
-          Value<String?> guardianName = const Value.absent(),
-          Value<String?> guardianPhone = const Value.absent(),
           String? academicYear,
           Value<String?> className = const Value.absent(),
           Value<String?> classGroup = const Value.absent(),
@@ -1262,10 +1210,6 @@ class Student extends DataClass implements Insertable<Student> {
         name: name ?? this.name,
         birthDate: birthDate.present ? birthDate.value : this.birthDate,
         gender: gender.present ? gender.value : this.gender,
-        guardianName:
-            guardianName.present ? guardianName.value : this.guardianName,
-        guardianPhone:
-            guardianPhone.present ? guardianPhone.value : this.guardianPhone,
         academicYear: academicYear ?? this.academicYear,
         className: className.present ? className.value : this.className,
         classGroup: classGroup.present ? classGroup.value : this.classGroup,
@@ -1282,12 +1226,6 @@ class Student extends DataClass implements Insertable<Student> {
       name: data.name.present ? data.name.value : this.name,
       birthDate: data.birthDate.present ? data.birthDate.value : this.birthDate,
       gender: data.gender.present ? data.gender.value : this.gender,
-      guardianName: data.guardianName.present
-          ? data.guardianName.value
-          : this.guardianName,
-      guardianPhone: data.guardianPhone.present
-          ? data.guardianPhone.value
-          : this.guardianPhone,
       academicYear: data.academicYear.present
           ? data.academicYear.value
           : this.academicYear,
@@ -1312,8 +1250,6 @@ class Student extends DataClass implements Insertable<Student> {
           ..write('name: $name, ')
           ..write('birthDate: $birthDate, ')
           ..write('gender: $gender, ')
-          ..write('guardianName: $guardianName, ')
-          ..write('guardianPhone: $guardianPhone, ')
           ..write('academicYear: $academicYear, ')
           ..write('className: $className, ')
           ..write('classGroup: $classGroup, ')
@@ -1333,8 +1269,6 @@ class Student extends DataClass implements Insertable<Student> {
       name,
       birthDate,
       gender,
-      guardianName,
-      guardianPhone,
       academicYear,
       className,
       classGroup,
@@ -1352,8 +1286,6 @@ class Student extends DataClass implements Insertable<Student> {
           other.name == this.name &&
           other.birthDate == this.birthDate &&
           other.gender == this.gender &&
-          other.guardianName == this.guardianName &&
-          other.guardianPhone == this.guardianPhone &&
           other.academicYear == this.academicYear &&
           other.className == this.className &&
           other.classGroup == this.classGroup &&
@@ -1370,8 +1302,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
   final Value<String> name;
   final Value<DateTime?> birthDate;
   final Value<String?> gender;
-  final Value<String?> guardianName;
-  final Value<String?> guardianPhone;
   final Value<String> academicYear;
   final Value<String?> className;
   final Value<String?> classGroup;
@@ -1387,8 +1317,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
     this.name = const Value.absent(),
     this.birthDate = const Value.absent(),
     this.gender = const Value.absent(),
-    this.guardianName = const Value.absent(),
-    this.guardianPhone = const Value.absent(),
     this.academicYear = const Value.absent(),
     this.className = const Value.absent(),
     this.classGroup = const Value.absent(),
@@ -1405,8 +1333,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
     required String name,
     this.birthDate = const Value.absent(),
     this.gender = const Value.absent(),
-    this.guardianName = const Value.absent(),
-    this.guardianPhone = const Value.absent(),
     required String academicYear,
     this.className = const Value.absent(),
     this.classGroup = const Value.absent(),
@@ -1429,8 +1355,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
     Expression<String>? name,
     Expression<DateTime>? birthDate,
     Expression<String>? gender,
-    Expression<String>? guardianName,
-    Expression<String>? guardianPhone,
     Expression<String>? academicYear,
     Expression<String>? className,
     Expression<String>? classGroup,
@@ -1447,8 +1371,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
       if (name != null) 'name': name,
       if (birthDate != null) 'birth_date': birthDate,
       if (gender != null) 'gender': gender,
-      if (guardianName != null) 'guardian_name': guardianName,
-      if (guardianPhone != null) 'guardian_phone': guardianPhone,
       if (academicYear != null) 'academic_year': academicYear,
       if (className != null) 'class_name': className,
       if (classGroup != null) 'class_group': classGroup,
@@ -1467,8 +1389,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
       Value<String>? name,
       Value<DateTime?>? birthDate,
       Value<String?>? gender,
-      Value<String?>? guardianName,
-      Value<String?>? guardianPhone,
       Value<String>? academicYear,
       Value<String?>? className,
       Value<String?>? classGroup,
@@ -1484,8 +1404,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
       name: name ?? this.name,
       birthDate: birthDate ?? this.birthDate,
       gender: gender ?? this.gender,
-      guardianName: guardianName ?? this.guardianName,
-      guardianPhone: guardianPhone ?? this.guardianPhone,
       academicYear: academicYear ?? this.academicYear,
       className: className ?? this.className,
       classGroup: classGroup ?? this.classGroup,
@@ -1515,12 +1433,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
     }
     if (gender.present) {
       map['gender'] = Variable<String>(gender.value);
-    }
-    if (guardianName.present) {
-      map['guardian_name'] = Variable<String>(guardianName.value);
-    }
-    if (guardianPhone.present) {
-      map['guardian_phone'] = Variable<String>(guardianPhone.value);
     }
     if (academicYear.present) {
       map['academic_year'] = Variable<String>(academicYear.value);
@@ -1560,8 +1472,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
           ..write('name: $name, ')
           ..write('birthDate: $birthDate, ')
           ..write('gender: $gender, ')
-          ..write('guardianName: $guardianName, ')
-          ..write('guardianPhone: $guardianPhone, ')
           ..write('academicYear: $academicYear, ')
           ..write('className: $className, ')
           ..write('classGroup: $classGroup, ')
@@ -2105,6 +2015,957 @@ class PaymentsCompanion extends UpdateCompanion<Payment> {
   }
 }
 
+class $GuardiansTable extends Guardians
+    with TableInfo<$GuardiansTable, Guardian> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GuardiansTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _schoolIdMeta =
+      const VerificationMeta('schoolId');
+  @override
+  late final GeneratedColumn<String> schoolId = GeneratedColumn<String>(
+      'school_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+      'name', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 255),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true);
+  static const VerificationMeta _phoneMeta = const VerificationMeta('phone');
+  @override
+  late final GeneratedColumn<String> phone = GeneratedColumn<String>(
+      'phone', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _emailMeta = const VerificationMeta('email');
+  @override
+  late final GeneratedColumn<String> email = GeneratedColumn<String>(
+      'email', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _professionMeta =
+      const VerificationMeta('profession');
+  @override
+  late final GeneratedColumn<String> profession = GeneratedColumn<String>(
+      'profession', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _addressMeta =
+      const VerificationMeta('address');
+  @override
+  late final GeneratedColumn<String> address = GeneratedColumn<String>(
+      'address', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        schoolId,
+        name,
+        phone,
+        email,
+        profession,
+        address,
+        createdAt,
+        updatedAt,
+        deletedAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'guardians';
+  @override
+  VerificationContext validateIntegrity(Insertable<Guardian> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('school_id')) {
+      context.handle(_schoolIdMeta,
+          schoolId.isAcceptableOrUnknown(data['school_id']!, _schoolIdMeta));
+    } else if (isInserting) {
+      context.missing(_schoolIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+          _nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('phone')) {
+      context.handle(
+          _phoneMeta, phone.isAcceptableOrUnknown(data['phone']!, _phoneMeta));
+    }
+    if (data.containsKey('email')) {
+      context.handle(
+          _emailMeta, email.isAcceptableOrUnknown(data['email']!, _emailMeta));
+    }
+    if (data.containsKey('profession')) {
+      context.handle(
+          _professionMeta,
+          profession.isAcceptableOrUnknown(
+              data['profession']!, _professionMeta));
+    }
+    if (data.containsKey('address')) {
+      context.handle(_addressMeta,
+          address.isAcceptableOrUnknown(data['address']!, _addressMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Guardian map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Guardian(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      schoolId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}school_id'])!,
+      name: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      phone: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}phone']),
+      email: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}email']),
+      profession: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}profession']),
+      address: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}address']),
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
+    );
+  }
+
+  @override
+  $GuardiansTable createAlias(String alias) {
+    return $GuardiansTable(attachedDatabase, alias);
+  }
+}
+
+class Guardian extends DataClass implements Insertable<Guardian> {
+  final String id;
+  final String schoolId;
+  final String name;
+  final String? phone;
+  final String? email;
+  final String? profession;
+  final String? address;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  const Guardian(
+      {required this.id,
+      required this.schoolId,
+      required this.name,
+      this.phone,
+      this.email,
+      this.profession,
+      this.address,
+      required this.createdAt,
+      required this.updatedAt,
+      this.deletedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['school_id'] = Variable<String>(schoolId);
+    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || phone != null) {
+      map['phone'] = Variable<String>(phone);
+    }
+    if (!nullToAbsent || email != null) {
+      map['email'] = Variable<String>(email);
+    }
+    if (!nullToAbsent || profession != null) {
+      map['profession'] = Variable<String>(profession);
+    }
+    if (!nullToAbsent || address != null) {
+      map['address'] = Variable<String>(address);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    return map;
+  }
+
+  GuardiansCompanion toCompanion(bool nullToAbsent) {
+    return GuardiansCompanion(
+      id: Value(id),
+      schoolId: Value(schoolId),
+      name: Value(name),
+      phone:
+          phone == null && nullToAbsent ? const Value.absent() : Value(phone),
+      email:
+          email == null && nullToAbsent ? const Value.absent() : Value(email),
+      profession: profession == null && nullToAbsent
+          ? const Value.absent()
+          : Value(profession),
+      address: address == null && nullToAbsent
+          ? const Value.absent()
+          : Value(address),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory Guardian.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Guardian(
+      id: serializer.fromJson<String>(json['id']),
+      schoolId: serializer.fromJson<String>(json['schoolId']),
+      name: serializer.fromJson<String>(json['name']),
+      phone: serializer.fromJson<String?>(json['phone']),
+      email: serializer.fromJson<String?>(json['email']),
+      profession: serializer.fromJson<String?>(json['profession']),
+      address: serializer.fromJson<String?>(json['address']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'schoolId': serializer.toJson<String>(schoolId),
+      'name': serializer.toJson<String>(name),
+      'phone': serializer.toJson<String?>(phone),
+      'email': serializer.toJson<String?>(email),
+      'profession': serializer.toJson<String?>(profession),
+      'address': serializer.toJson<String?>(address),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+    };
+  }
+
+  Guardian copyWith(
+          {String? id,
+          String? schoolId,
+          String? name,
+          Value<String?> phone = const Value.absent(),
+          Value<String?> email = const Value.absent(),
+          Value<String?> profession = const Value.absent(),
+          Value<String?> address = const Value.absent(),
+          DateTime? createdAt,
+          DateTime? updatedAt,
+          Value<DateTime?> deletedAt = const Value.absent()}) =>
+      Guardian(
+        id: id ?? this.id,
+        schoolId: schoolId ?? this.schoolId,
+        name: name ?? this.name,
+        phone: phone.present ? phone.value : this.phone,
+        email: email.present ? email.value : this.email,
+        profession: profession.present ? profession.value : this.profession,
+        address: address.present ? address.value : this.address,
+        createdAt: createdAt ?? this.createdAt,
+        updatedAt: updatedAt ?? this.updatedAt,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+      );
+  Guardian copyWithCompanion(GuardiansCompanion data) {
+    return Guardian(
+      id: data.id.present ? data.id.value : this.id,
+      schoolId: data.schoolId.present ? data.schoolId.value : this.schoolId,
+      name: data.name.present ? data.name.value : this.name,
+      phone: data.phone.present ? data.phone.value : this.phone,
+      email: data.email.present ? data.email.value : this.email,
+      profession:
+          data.profession.present ? data.profession.value : this.profession,
+      address: data.address.present ? data.address.value : this.address,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Guardian(')
+          ..write('id: $id, ')
+          ..write('schoolId: $schoolId, ')
+          ..write('name: $name, ')
+          ..write('phone: $phone, ')
+          ..write('email: $email, ')
+          ..write('profession: $profession, ')
+          ..write('address: $address, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, schoolId, name, phone, email, profession,
+      address, createdAt, updatedAt, deletedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Guardian &&
+          other.id == this.id &&
+          other.schoolId == this.schoolId &&
+          other.name == this.name &&
+          other.phone == this.phone &&
+          other.email == this.email &&
+          other.profession == this.profession &&
+          other.address == this.address &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class GuardiansCompanion extends UpdateCompanion<Guardian> {
+  final Value<String> id;
+  final Value<String> schoolId;
+  final Value<String> name;
+  final Value<String?> phone;
+  final Value<String?> email;
+  final Value<String?> profession;
+  final Value<String?> address;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> rowid;
+  const GuardiansCompanion({
+    this.id = const Value.absent(),
+    this.schoolId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.phone = const Value.absent(),
+    this.email = const Value.absent(),
+    this.profession = const Value.absent(),
+    this.address = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  GuardiansCompanion.insert({
+    required String id,
+    required String schoolId,
+    required String name,
+    this.phone = const Value.absent(),
+    this.email = const Value.absent(),
+    this.profession = const Value.absent(),
+    this.address = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        schoolId = Value(schoolId),
+        name = Value(name),
+        createdAt = Value(createdAt),
+        updatedAt = Value(updatedAt);
+  static Insertable<Guardian> custom({
+    Expression<String>? id,
+    Expression<String>? schoolId,
+    Expression<String>? name,
+    Expression<String>? phone,
+    Expression<String>? email,
+    Expression<String>? profession,
+    Expression<String>? address,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (schoolId != null) 'school_id': schoolId,
+      if (name != null) 'name': name,
+      if (phone != null) 'phone': phone,
+      if (email != null) 'email': email,
+      if (profession != null) 'profession': profession,
+      if (address != null) 'address': address,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  GuardiansCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? schoolId,
+      Value<String>? name,
+      Value<String?>? phone,
+      Value<String?>? email,
+      Value<String?>? profession,
+      Value<String?>? address,
+      Value<DateTime>? createdAt,
+      Value<DateTime>? updatedAt,
+      Value<DateTime?>? deletedAt,
+      Value<int>? rowid}) {
+    return GuardiansCompanion(
+      id: id ?? this.id,
+      schoolId: schoolId ?? this.schoolId,
+      name: name ?? this.name,
+      phone: phone ?? this.phone,
+      email: email ?? this.email,
+      profession: profession ?? this.profession,
+      address: address ?? this.address,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (schoolId.present) {
+      map['school_id'] = Variable<String>(schoolId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (phone.present) {
+      map['phone'] = Variable<String>(phone.value);
+    }
+    if (email.present) {
+      map['email'] = Variable<String>(email.value);
+    }
+    if (profession.present) {
+      map['profession'] = Variable<String>(profession.value);
+    }
+    if (address.present) {
+      map['address'] = Variable<String>(address.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GuardiansCompanion(')
+          ..write('id: $id, ')
+          ..write('schoolId: $schoolId, ')
+          ..write('name: $name, ')
+          ..write('phone: $phone, ')
+          ..write('email: $email, ')
+          ..write('profession: $profession, ')
+          ..write('address: $address, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $StudentGuardiansTable extends StudentGuardians
+    with TableInfo<$StudentGuardiansTable, StudentGuardian> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StudentGuardiansTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _schoolIdMeta =
+      const VerificationMeta('schoolId');
+  @override
+  late final GeneratedColumn<String> schoolId = GeneratedColumn<String>(
+      'school_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _studentIdMeta =
+      const VerificationMeta('studentId');
+  @override
+  late final GeneratedColumn<String> studentId = GeneratedColumn<String>(
+      'student_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _guardianIdMeta =
+      const VerificationMeta('guardianId');
+  @override
+  late final GeneratedColumn<String> guardianId = GeneratedColumn<String>(
+      'guardian_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _relationshipMeta =
+      const VerificationMeta('relationship');
+  @override
+  late final GeneratedColumn<String> relationship = GeneratedColumn<String>(
+      'relationship', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _isPrimaryMeta =
+      const VerificationMeta('isPrimary');
+  @override
+  late final GeneratedColumn<bool> isPrimary = GeneratedColumn<bool>(
+      'is_primary', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("is_primary" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        schoolId,
+        studentId,
+        guardianId,
+        relationship,
+        isPrimary,
+        createdAt,
+        deletedAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'student_guardians';
+  @override
+  VerificationContext validateIntegrity(Insertable<StudentGuardian> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('school_id')) {
+      context.handle(_schoolIdMeta,
+          schoolId.isAcceptableOrUnknown(data['school_id']!, _schoolIdMeta));
+    } else if (isInserting) {
+      context.missing(_schoolIdMeta);
+    }
+    if (data.containsKey('student_id')) {
+      context.handle(_studentIdMeta,
+          studentId.isAcceptableOrUnknown(data['student_id']!, _studentIdMeta));
+    } else if (isInserting) {
+      context.missing(_studentIdMeta);
+    }
+    if (data.containsKey('guardian_id')) {
+      context.handle(
+          _guardianIdMeta,
+          guardianId.isAcceptableOrUnknown(
+              data['guardian_id']!, _guardianIdMeta));
+    } else if (isInserting) {
+      context.missing(_guardianIdMeta);
+    }
+    if (data.containsKey('relationship')) {
+      context.handle(
+          _relationshipMeta,
+          relationship.isAcceptableOrUnknown(
+              data['relationship']!, _relationshipMeta));
+    }
+    if (data.containsKey('is_primary')) {
+      context.handle(_isPrimaryMeta,
+          isPrimary.isAcceptableOrUnknown(data['is_primary']!, _isPrimaryMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  StudentGuardian map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StudentGuardian(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      schoolId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}school_id'])!,
+      studentId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}student_id'])!,
+      guardianId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}guardian_id'])!,
+      relationship: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}relationship']),
+      isPrimary: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}is_primary'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
+    );
+  }
+
+  @override
+  $StudentGuardiansTable createAlias(String alias) {
+    return $StudentGuardiansTable(attachedDatabase, alias);
+  }
+}
+
+class StudentGuardian extends DataClass implements Insertable<StudentGuardian> {
+  final String id;
+  final String schoolId;
+  final String studentId;
+  final String guardianId;
+  final String? relationship;
+  final bool isPrimary;
+  final DateTime createdAt;
+  final DateTime? deletedAt;
+  const StudentGuardian(
+      {required this.id,
+      required this.schoolId,
+      required this.studentId,
+      required this.guardianId,
+      this.relationship,
+      required this.isPrimary,
+      required this.createdAt,
+      this.deletedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['school_id'] = Variable<String>(schoolId);
+    map['student_id'] = Variable<String>(studentId);
+    map['guardian_id'] = Variable<String>(guardianId);
+    if (!nullToAbsent || relationship != null) {
+      map['relationship'] = Variable<String>(relationship);
+    }
+    map['is_primary'] = Variable<bool>(isPrimary);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    return map;
+  }
+
+  StudentGuardiansCompanion toCompanion(bool nullToAbsent) {
+    return StudentGuardiansCompanion(
+      id: Value(id),
+      schoolId: Value(schoolId),
+      studentId: Value(studentId),
+      guardianId: Value(guardianId),
+      relationship: relationship == null && nullToAbsent
+          ? const Value.absent()
+          : Value(relationship),
+      isPrimary: Value(isPrimary),
+      createdAt: Value(createdAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory StudentGuardian.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StudentGuardian(
+      id: serializer.fromJson<String>(json['id']),
+      schoolId: serializer.fromJson<String>(json['schoolId']),
+      studentId: serializer.fromJson<String>(json['studentId']),
+      guardianId: serializer.fromJson<String>(json['guardianId']),
+      relationship: serializer.fromJson<String?>(json['relationship']),
+      isPrimary: serializer.fromJson<bool>(json['isPrimary']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'schoolId': serializer.toJson<String>(schoolId),
+      'studentId': serializer.toJson<String>(studentId),
+      'guardianId': serializer.toJson<String>(guardianId),
+      'relationship': serializer.toJson<String?>(relationship),
+      'isPrimary': serializer.toJson<bool>(isPrimary),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+    };
+  }
+
+  StudentGuardian copyWith(
+          {String? id,
+          String? schoolId,
+          String? studentId,
+          String? guardianId,
+          Value<String?> relationship = const Value.absent(),
+          bool? isPrimary,
+          DateTime? createdAt,
+          Value<DateTime?> deletedAt = const Value.absent()}) =>
+      StudentGuardian(
+        id: id ?? this.id,
+        schoolId: schoolId ?? this.schoolId,
+        studentId: studentId ?? this.studentId,
+        guardianId: guardianId ?? this.guardianId,
+        relationship:
+            relationship.present ? relationship.value : this.relationship,
+        isPrimary: isPrimary ?? this.isPrimary,
+        createdAt: createdAt ?? this.createdAt,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+      );
+  StudentGuardian copyWithCompanion(StudentGuardiansCompanion data) {
+    return StudentGuardian(
+      id: data.id.present ? data.id.value : this.id,
+      schoolId: data.schoolId.present ? data.schoolId.value : this.schoolId,
+      studentId: data.studentId.present ? data.studentId.value : this.studentId,
+      guardianId:
+          data.guardianId.present ? data.guardianId.value : this.guardianId,
+      relationship: data.relationship.present
+          ? data.relationship.value
+          : this.relationship,
+      isPrimary: data.isPrimary.present ? data.isPrimary.value : this.isPrimary,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StudentGuardian(')
+          ..write('id: $id, ')
+          ..write('schoolId: $schoolId, ')
+          ..write('studentId: $studentId, ')
+          ..write('guardianId: $guardianId, ')
+          ..write('relationship: $relationship, ')
+          ..write('isPrimary: $isPrimary, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, schoolId, studentId, guardianId,
+      relationship, isPrimary, createdAt, deletedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StudentGuardian &&
+          other.id == this.id &&
+          other.schoolId == this.schoolId &&
+          other.studentId == this.studentId &&
+          other.guardianId == this.guardianId &&
+          other.relationship == this.relationship &&
+          other.isPrimary == this.isPrimary &&
+          other.createdAt == this.createdAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class StudentGuardiansCompanion extends UpdateCompanion<StudentGuardian> {
+  final Value<String> id;
+  final Value<String> schoolId;
+  final Value<String> studentId;
+  final Value<String> guardianId;
+  final Value<String?> relationship;
+  final Value<bool> isPrimary;
+  final Value<DateTime> createdAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> rowid;
+  const StudentGuardiansCompanion({
+    this.id = const Value.absent(),
+    this.schoolId = const Value.absent(),
+    this.studentId = const Value.absent(),
+    this.guardianId = const Value.absent(),
+    this.relationship = const Value.absent(),
+    this.isPrimary = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StudentGuardiansCompanion.insert({
+    required String id,
+    required String schoolId,
+    required String studentId,
+    required String guardianId,
+    this.relationship = const Value.absent(),
+    this.isPrimary = const Value.absent(),
+    required DateTime createdAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        schoolId = Value(schoolId),
+        studentId = Value(studentId),
+        guardianId = Value(guardianId),
+        createdAt = Value(createdAt);
+  static Insertable<StudentGuardian> custom({
+    Expression<String>? id,
+    Expression<String>? schoolId,
+    Expression<String>? studentId,
+    Expression<String>? guardianId,
+    Expression<String>? relationship,
+    Expression<bool>? isPrimary,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (schoolId != null) 'school_id': schoolId,
+      if (studentId != null) 'student_id': studentId,
+      if (guardianId != null) 'guardian_id': guardianId,
+      if (relationship != null) 'relationship': relationship,
+      if (isPrimary != null) 'is_primary': isPrimary,
+      if (createdAt != null) 'created_at': createdAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StudentGuardiansCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? schoolId,
+      Value<String>? studentId,
+      Value<String>? guardianId,
+      Value<String?>? relationship,
+      Value<bool>? isPrimary,
+      Value<DateTime>? createdAt,
+      Value<DateTime?>? deletedAt,
+      Value<int>? rowid}) {
+    return StudentGuardiansCompanion(
+      id: id ?? this.id,
+      schoolId: schoolId ?? this.schoolId,
+      studentId: studentId ?? this.studentId,
+      guardianId: guardianId ?? this.guardianId,
+      relationship: relationship ?? this.relationship,
+      isPrimary: isPrimary ?? this.isPrimary,
+      createdAt: createdAt ?? this.createdAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (schoolId.present) {
+      map['school_id'] = Variable<String>(schoolId.value);
+    }
+    if (studentId.present) {
+      map['student_id'] = Variable<String>(studentId.value);
+    }
+    if (guardianId.present) {
+      map['guardian_id'] = Variable<String>(guardianId.value);
+    }
+    if (relationship.present) {
+      map['relationship'] = Variable<String>(relationship.value);
+    }
+    if (isPrimary.present) {
+      map['is_primary'] = Variable<bool>(isPrimary.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StudentGuardiansCompanion(')
+          ..write('id: $id, ')
+          ..write('schoolId: $schoolId, ')
+          ..write('studentId: $studentId, ')
+          ..write('guardianId: $guardianId, ')
+          ..write('relationship: $relationship, ')
+          ..write('isPrimary: $isPrimary, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$LocalDatabase extends GeneratedDatabase {
   _$LocalDatabase(QueryExecutor e) : super(e);
   $LocalDatabaseManager get managers => $LocalDatabaseManager(this);
@@ -2112,12 +2973,15 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
   late final $SchoolsTable schools = $SchoolsTable(this);
   late final $StudentsTable students = $StudentsTable(this);
   late final $PaymentsTable payments = $PaymentsTable(this);
+  late final $GuardiansTable guardians = $GuardiansTable(this);
+  late final $StudentGuardiansTable studentGuardians =
+      $StudentGuardiansTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities =>
-      [appMeta, schools, students, payments];
+      [appMeta, schools, students, payments, guardians, studentGuardians];
   @override
   DriftDatabaseOptions get options =>
       const DriftDatabaseOptions(storeDateTimeAsText: true);
@@ -2538,8 +3402,6 @@ typedef $$StudentsTableCreateCompanionBuilder = StudentsCompanion Function({
   required String name,
   Value<DateTime?> birthDate,
   Value<String?> gender,
-  Value<String?> guardianName,
-  Value<String?> guardianPhone,
   required String academicYear,
   Value<String?> className,
   Value<String?> classGroup,
@@ -2556,8 +3418,6 @@ typedef $$StudentsTableUpdateCompanionBuilder = StudentsCompanion Function({
   Value<String> name,
   Value<DateTime?> birthDate,
   Value<String?> gender,
-  Value<String?> guardianName,
-  Value<String?> guardianPhone,
   Value<String> academicYear,
   Value<String?> className,
   Value<String?> classGroup,
@@ -2592,12 +3452,6 @@ class $$StudentsTableFilterComposer
 
   ColumnFilters<String> get gender => $composableBuilder(
       column: $table.gender, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<String> get guardianName => $composableBuilder(
-      column: $table.guardianName, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<String> get guardianPhone => $composableBuilder(
-      column: $table.guardianPhone, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<String> get academicYear => $composableBuilder(
       column: $table.academicYear, builder: (column) => ColumnFilters(column));
@@ -2649,14 +3503,6 @@ class $$StudentsTableOrderingComposer
   ColumnOrderings<String> get gender => $composableBuilder(
       column: $table.gender, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get guardianName => $composableBuilder(
-      column: $table.guardianName,
-      builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<String> get guardianPhone => $composableBuilder(
-      column: $table.guardianPhone,
-      builder: (column) => ColumnOrderings(column));
-
   ColumnOrderings<String> get academicYear => $composableBuilder(
       column: $table.academicYear,
       builder: (column) => ColumnOrderings(column));
@@ -2707,12 +3553,6 @@ class $$StudentsTableAnnotationComposer
 
   GeneratedColumn<String> get gender =>
       $composableBuilder(column: $table.gender, builder: (column) => column);
-
-  GeneratedColumn<String> get guardianName => $composableBuilder(
-      column: $table.guardianName, builder: (column) => column);
-
-  GeneratedColumn<String> get guardianPhone => $composableBuilder(
-      column: $table.guardianPhone, builder: (column) => column);
 
   GeneratedColumn<String> get academicYear => $composableBuilder(
       column: $table.academicYear, builder: (column) => column);
@@ -2767,8 +3607,6 @@ class $$StudentsTableTableManager extends RootTableManager<
             Value<String> name = const Value.absent(),
             Value<DateTime?> birthDate = const Value.absent(),
             Value<String?> gender = const Value.absent(),
-            Value<String?> guardianName = const Value.absent(),
-            Value<String?> guardianPhone = const Value.absent(),
             Value<String> academicYear = const Value.absent(),
             Value<String?> className = const Value.absent(),
             Value<String?> classGroup = const Value.absent(),
@@ -2785,8 +3623,6 @@ class $$StudentsTableTableManager extends RootTableManager<
             name: name,
             birthDate: birthDate,
             gender: gender,
-            guardianName: guardianName,
-            guardianPhone: guardianPhone,
             academicYear: academicYear,
             className: className,
             classGroup: classGroup,
@@ -2803,8 +3639,6 @@ class $$StudentsTableTableManager extends RootTableManager<
             required String name,
             Value<DateTime?> birthDate = const Value.absent(),
             Value<String?> gender = const Value.absent(),
-            Value<String?> guardianName = const Value.absent(),
-            Value<String?> guardianPhone = const Value.absent(),
             required String academicYear,
             Value<String?> className = const Value.absent(),
             Value<String?> classGroup = const Value.absent(),
@@ -2821,8 +3655,6 @@ class $$StudentsTableTableManager extends RootTableManager<
             name: name,
             birthDate: birthDate,
             gender: gender,
-            guardianName: guardianName,
-            guardianPhone: guardianPhone,
             academicYear: academicYear,
             className: className,
             classGroup: classGroup,
@@ -3094,6 +3926,466 @@ typedef $$PaymentsTableProcessedTableManager = ProcessedTableManager<
     (Payment, BaseReferences<_$LocalDatabase, $PaymentsTable, Payment>),
     Payment,
     PrefetchHooks Function()>;
+typedef $$GuardiansTableCreateCompanionBuilder = GuardiansCompanion Function({
+  required String id,
+  required String schoolId,
+  required String name,
+  Value<String?> phone,
+  Value<String?> email,
+  Value<String?> profession,
+  Value<String?> address,
+  required DateTime createdAt,
+  required DateTime updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<int> rowid,
+});
+typedef $$GuardiansTableUpdateCompanionBuilder = GuardiansCompanion Function({
+  Value<String> id,
+  Value<String> schoolId,
+  Value<String> name,
+  Value<String?> phone,
+  Value<String?> email,
+  Value<String?> profession,
+  Value<String?> address,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<int> rowid,
+});
+
+class $$GuardiansTableFilterComposer
+    extends Composer<_$LocalDatabase, $GuardiansTable> {
+  $$GuardiansTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get schoolId => $composableBuilder(
+      column: $table.schoolId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get name => $composableBuilder(
+      column: $table.name, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get phone => $composableBuilder(
+      column: $table.phone, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get email => $composableBuilder(
+      column: $table.email, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get profession => $composableBuilder(
+      column: $table.profession, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get address => $composableBuilder(
+      column: $table.address, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+      column: $table.deletedAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$GuardiansTableOrderingComposer
+    extends Composer<_$LocalDatabase, $GuardiansTable> {
+  $$GuardiansTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get schoolId => $composableBuilder(
+      column: $table.schoolId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get name => $composableBuilder(
+      column: $table.name, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get phone => $composableBuilder(
+      column: $table.phone, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get email => $composableBuilder(
+      column: $table.email, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get profession => $composableBuilder(
+      column: $table.profession, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get address => $composableBuilder(
+      column: $table.address, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+      column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$GuardiansTableAnnotationComposer
+    extends Composer<_$LocalDatabase, $GuardiansTable> {
+  $$GuardiansTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get schoolId =>
+      $composableBuilder(column: $table.schoolId, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get phone =>
+      $composableBuilder(column: $table.phone, builder: (column) => column);
+
+  GeneratedColumn<String> get email =>
+      $composableBuilder(column: $table.email, builder: (column) => column);
+
+  GeneratedColumn<String> get profession => $composableBuilder(
+      column: $table.profession, builder: (column) => column);
+
+  GeneratedColumn<String> get address =>
+      $composableBuilder(column: $table.address, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+}
+
+class $$GuardiansTableTableManager extends RootTableManager<
+    _$LocalDatabase,
+    $GuardiansTable,
+    Guardian,
+    $$GuardiansTableFilterComposer,
+    $$GuardiansTableOrderingComposer,
+    $$GuardiansTableAnnotationComposer,
+    $$GuardiansTableCreateCompanionBuilder,
+    $$GuardiansTableUpdateCompanionBuilder,
+    (Guardian, BaseReferences<_$LocalDatabase, $GuardiansTable, Guardian>),
+    Guardian,
+    PrefetchHooks Function()> {
+  $$GuardiansTableTableManager(_$LocalDatabase db, $GuardiansTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$GuardiansTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$GuardiansTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$GuardiansTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> schoolId = const Value.absent(),
+            Value<String> name = const Value.absent(),
+            Value<String?> phone = const Value.absent(),
+            Value<String?> email = const Value.absent(),
+            Value<String?> profession = const Value.absent(),
+            Value<String?> address = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+            Value<DateTime?> deletedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              GuardiansCompanion(
+            id: id,
+            schoolId: schoolId,
+            name: name,
+            phone: phone,
+            email: email,
+            profession: profession,
+            address: address,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+            deletedAt: deletedAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String schoolId,
+            required String name,
+            Value<String?> phone = const Value.absent(),
+            Value<String?> email = const Value.absent(),
+            Value<String?> profession = const Value.absent(),
+            Value<String?> address = const Value.absent(),
+            required DateTime createdAt,
+            required DateTime updatedAt,
+            Value<DateTime?> deletedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              GuardiansCompanion.insert(
+            id: id,
+            schoolId: schoolId,
+            name: name,
+            phone: phone,
+            email: email,
+            profession: profession,
+            address: address,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+            deletedAt: deletedAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$GuardiansTableProcessedTableManager = ProcessedTableManager<
+    _$LocalDatabase,
+    $GuardiansTable,
+    Guardian,
+    $$GuardiansTableFilterComposer,
+    $$GuardiansTableOrderingComposer,
+    $$GuardiansTableAnnotationComposer,
+    $$GuardiansTableCreateCompanionBuilder,
+    $$GuardiansTableUpdateCompanionBuilder,
+    (Guardian, BaseReferences<_$LocalDatabase, $GuardiansTable, Guardian>),
+    Guardian,
+    PrefetchHooks Function()>;
+typedef $$StudentGuardiansTableCreateCompanionBuilder
+    = StudentGuardiansCompanion Function({
+  required String id,
+  required String schoolId,
+  required String studentId,
+  required String guardianId,
+  Value<String?> relationship,
+  Value<bool> isPrimary,
+  required DateTime createdAt,
+  Value<DateTime?> deletedAt,
+  Value<int> rowid,
+});
+typedef $$StudentGuardiansTableUpdateCompanionBuilder
+    = StudentGuardiansCompanion Function({
+  Value<String> id,
+  Value<String> schoolId,
+  Value<String> studentId,
+  Value<String> guardianId,
+  Value<String?> relationship,
+  Value<bool> isPrimary,
+  Value<DateTime> createdAt,
+  Value<DateTime?> deletedAt,
+  Value<int> rowid,
+});
+
+class $$StudentGuardiansTableFilterComposer
+    extends Composer<_$LocalDatabase, $StudentGuardiansTable> {
+  $$StudentGuardiansTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get schoolId => $composableBuilder(
+      column: $table.schoolId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get studentId => $composableBuilder(
+      column: $table.studentId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get guardianId => $composableBuilder(
+      column: $table.guardianId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get relationship => $composableBuilder(
+      column: $table.relationship, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get isPrimary => $composableBuilder(
+      column: $table.isPrimary, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+      column: $table.deletedAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$StudentGuardiansTableOrderingComposer
+    extends Composer<_$LocalDatabase, $StudentGuardiansTable> {
+  $$StudentGuardiansTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get schoolId => $composableBuilder(
+      column: $table.schoolId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get studentId => $composableBuilder(
+      column: $table.studentId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get guardianId => $composableBuilder(
+      column: $table.guardianId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get relationship => $composableBuilder(
+      column: $table.relationship,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get isPrimary => $composableBuilder(
+      column: $table.isPrimary, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+      column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$StudentGuardiansTableAnnotationComposer
+    extends Composer<_$LocalDatabase, $StudentGuardiansTable> {
+  $$StudentGuardiansTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get schoolId =>
+      $composableBuilder(column: $table.schoolId, builder: (column) => column);
+
+  GeneratedColumn<String> get studentId =>
+      $composableBuilder(column: $table.studentId, builder: (column) => column);
+
+  GeneratedColumn<String> get guardianId => $composableBuilder(
+      column: $table.guardianId, builder: (column) => column);
+
+  GeneratedColumn<String> get relationship => $composableBuilder(
+      column: $table.relationship, builder: (column) => column);
+
+  GeneratedColumn<bool> get isPrimary =>
+      $composableBuilder(column: $table.isPrimary, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+}
+
+class $$StudentGuardiansTableTableManager extends RootTableManager<
+    _$LocalDatabase,
+    $StudentGuardiansTable,
+    StudentGuardian,
+    $$StudentGuardiansTableFilterComposer,
+    $$StudentGuardiansTableOrderingComposer,
+    $$StudentGuardiansTableAnnotationComposer,
+    $$StudentGuardiansTableCreateCompanionBuilder,
+    $$StudentGuardiansTableUpdateCompanionBuilder,
+    (
+      StudentGuardian,
+      BaseReferences<_$LocalDatabase, $StudentGuardiansTable, StudentGuardian>
+    ),
+    StudentGuardian,
+    PrefetchHooks Function()> {
+  $$StudentGuardiansTableTableManager(
+      _$LocalDatabase db, $StudentGuardiansTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StudentGuardiansTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StudentGuardiansTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$StudentGuardiansTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> schoolId = const Value.absent(),
+            Value<String> studentId = const Value.absent(),
+            Value<String> guardianId = const Value.absent(),
+            Value<String?> relationship = const Value.absent(),
+            Value<bool> isPrimary = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<DateTime?> deletedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              StudentGuardiansCompanion(
+            id: id,
+            schoolId: schoolId,
+            studentId: studentId,
+            guardianId: guardianId,
+            relationship: relationship,
+            isPrimary: isPrimary,
+            createdAt: createdAt,
+            deletedAt: deletedAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String schoolId,
+            required String studentId,
+            required String guardianId,
+            Value<String?> relationship = const Value.absent(),
+            Value<bool> isPrimary = const Value.absent(),
+            required DateTime createdAt,
+            Value<DateTime?> deletedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              StudentGuardiansCompanion.insert(
+            id: id,
+            schoolId: schoolId,
+            studentId: studentId,
+            guardianId: guardianId,
+            relationship: relationship,
+            isPrimary: isPrimary,
+            createdAt: createdAt,
+            deletedAt: deletedAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$StudentGuardiansTableProcessedTableManager = ProcessedTableManager<
+    _$LocalDatabase,
+    $StudentGuardiansTable,
+    StudentGuardian,
+    $$StudentGuardiansTableFilterComposer,
+    $$StudentGuardiansTableOrderingComposer,
+    $$StudentGuardiansTableAnnotationComposer,
+    $$StudentGuardiansTableCreateCompanionBuilder,
+    $$StudentGuardiansTableUpdateCompanionBuilder,
+    (
+      StudentGuardian,
+      BaseReferences<_$LocalDatabase, $StudentGuardiansTable, StudentGuardian>
+    ),
+    StudentGuardian,
+    PrefetchHooks Function()>;
 
 class $LocalDatabaseManager {
   final _$LocalDatabase _db;
@@ -3106,4 +4398,8 @@ class $LocalDatabaseManager {
       $$StudentsTableTableManager(_db, _db.students);
   $$PaymentsTableTableManager get payments =>
       $$PaymentsTableTableManager(_db, _db.payments);
+  $$GuardiansTableTableManager get guardians =>
+      $$GuardiansTableTableManager(_db, _db.guardians);
+  $$StudentGuardiansTableTableManager get studentGuardians =>
+      $$StudentGuardiansTableTableManager(_db, _db.studentGuardians);
 }

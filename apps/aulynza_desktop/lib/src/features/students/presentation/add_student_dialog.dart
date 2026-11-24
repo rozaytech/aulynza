@@ -4,10 +4,11 @@ import 'package:aulynza_local_db/aulynza_local_db.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import '../../../providers/database_provider.dart';
 import '../data/student_repository.dart';
+import '../../guardians/data/guardian_repository.dart';
 
 class AddStudentDialog extends ConsumerStatefulWidget {
   final String schoolId;
-  final Student? studentToEdit; // NOVO: Se for nulo, estamos a criar. Se tiver valor, estamos a editar.
+  final Student? studentToEdit;
 
   const AddStudentDialog({super.key, required this.schoolId, this.studentToEdit});
 
@@ -17,12 +18,11 @@ class AddStudentDialog extends ConsumerStatefulWidget {
 
 class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
   final _nameController = TextEditingController();
-  final _guardianController = TextEditingController();
-  final _phoneController = TextEditingController();
   final _yearController = TextEditingController();
   final _classController = TextEditingController();
   final _groupController = TextEditingController();
   
+  String? _selectedGuardianId;
   String _gender = 'M';
   DateTime? _birthDate;
   DateTime _enrollmentDate = DateTime.now();
@@ -36,8 +36,6 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
     if (isEditing) {
       final s = widget.studentToEdit!;
       _nameController.text = s.name;
-      _guardianController.text = s.guardianName ?? '';
-      _phoneController.text = s.guardianPhone ?? '';
       _yearController.text = s.academicYear;
       _classController.text = s.className ?? '';
       _groupController.text = s.classGroup ?? '';
@@ -47,17 +45,6 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
     } else {
       _yearController.text = DateTime.now().year.toString();
     }
-  }
-
-  @override
-  void dispose() {
-    _nameController.dispose();
-    _guardianController.dispose();
-    _phoneController.dispose();
-    _yearController.dispose();
-    _classController.dispose();
-    _groupController.dispose();
-    super.dispose();
   }
 
   Future<void> _save() async {
@@ -72,15 +59,15 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
       
       if (isEditing) {
         await repo.updateStudent(
+          schoolId: widget.schoolId,
           id: widget.studentToEdit!.id,
           name: name,
           birthDate: _birthDate,
           gender: _gender,
-          guardianName: _guardianController.text.trim(),
-          guardianPhone: _phoneController.text.trim(),
           academicYear: _yearController.text.trim(),
           className: _classController.text.trim(),
           classGroup: _groupController.text.trim(),
+          guardianId: _selectedGuardianId,
         );
       } else {
         await repo.addStudent(
@@ -88,12 +75,11 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
           name: name,
           birthDate: _birthDate,
           gender: _gender,
-          guardianName: _guardianController.text.trim(),
-          guardianPhone: _phoneController.text.trim(),
           academicYear: _yearController.text.trim(),
           className: _classController.text.trim(),
           classGroup: _groupController.text.trim(),
           enrollmentDate: _enrollmentDate,
+          guardianId: _selectedGuardianId,
         );
       }
       
@@ -110,8 +96,19 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
   }
 
   @override
+  void dispose() {
+    _nameController.dispose();
+    _yearController.dispose();
+    _classController.dispose();
+    _groupController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final db = ref.watch(databaseProvider);
+    final guardianRepo = GuardianRepository(db);
 
     return AlertDialog(
       title: Text(isEditing ? l10n.editStudent : l10n.addStudent),
@@ -145,7 +142,7 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
                   const SizedBox(width: 16),
                   Expanded(
                     child: DropdownButtonFormField<String>(
-                      value: _gender,
+                      initialValue: _gender,
                       decoration: InputDecoration(labelText: l10n.studentGender, border: const OutlineInputBorder()),
                       items: [
                         DropdownMenuItem(value: 'M', child: Text(l10n.genderMale)),
@@ -167,12 +164,20 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
                 ],
               ),
               const SizedBox(height: 16),
-              Row(
-                children: [
-                  Expanded(child: TextField(controller: _guardianController, decoration: InputDecoration(labelText: l10n.guardianName, border: const OutlineInputBorder()))),
-                  const SizedBox(width: 16),
-                  Expanded(child: TextField(controller: _phoneController, decoration: InputDecoration(labelText: l10n.guardianPhone, border: const OutlineInputBorder()))),
-                ],
+              StreamBuilder<List<Guardian>>(
+                stream: guardianRepo.watchAllGuardians(),
+                builder: (context, snapshot) {
+                  final guardians = snapshot.data ?? [];
+                  return DropdownButtonFormField<String>(
+                    initialValue: _selectedGuardianId,
+                    decoration: InputDecoration(labelText: l10n.selectGuardian, border: const OutlineInputBorder()),
+                    items: [
+                      const DropdownMenuItem(value: null, child: Text('- Nenhum -')),
+                      ...guardians.map((g) => DropdownMenuItem(value: g.id, child: Text(g.name))),
+                    ],
+                    onChanged: (v) => setState(() => _selectedGuardianId = v),
+                  );
+                },
               ),
             ],
           ),

@@ -99,7 +99,7 @@ class _AddPaymentDialogState extends ConsumerState<AddPaymentDialog> {
             ),
             const SizedBox(height: 16),
             DropdownButtonFormField<String>(
-              value: _method,
+              initialValue: _method,
               decoration: InputDecoration(labelText: l10n.paymentMethod, border: const OutlineInputBorder()),
               items: [
                 DropdownMenuItem(value: 'cash', child: Text(l10n.methodCash)),
@@ -107,7 +107,7 @@ class _AddPaymentDialogState extends ConsumerState<AddPaymentDialog> {
                 DropdownMenuItem(value: 'emola', child: Text(l10n.methodEmola)),
                 DropdownMenuItem(value: 'mkesh', child: Text(l10n.methodMkesh)),
                 DropdownMenuItem(value: 'transfer', child: Text(l10n.methodTransfer)),
-                DropdownMenuItem(value: 'card', child: Text(l10n.methodCard)), // NOVO
+                DropdownMenuItem(value: 'card', child: Text(l10n.methodCard)),
               ],
               onChanged: (v) => setState(() => _method = v!),
             ),

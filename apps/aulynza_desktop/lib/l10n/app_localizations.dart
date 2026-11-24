@@ -206,6 +206,12 @@ abstract class AppLocalizations {
   /// **'Configurações'**
   String get menuSettings;
 
+  /// No description provided for @menuGuardians.
+  ///
+  /// In pt, this message translates to:
+  /// **'Encarregados'**
+  String get menuGuardians;
+
   /// No description provided for @dashboardTotalStudents.
   ///
   /// In pt, this message translates to:
@@ -389,14 +395,14 @@ abstract class AppLocalizations {
   /// No description provided for @confirmDeleteTitle.
   ///
   /// In pt, this message translates to:
-  /// **'Eliminar Aluno'**
+  /// **'Eliminar'**
   String get confirmDeleteTitle;
 
   /// No description provided for @confirmDeleteMessage.
   ///
   /// In pt, this message translates to:
-  /// **'Tem a certeza que deseja eliminar o aluno {name}? Esta acção pode ser revertida apenas por administradores.'**
-  String confirmDeleteMessage(Object name);
+  /// **'Tem a certeza que deseja eliminar {name}? Esta acção pode ser revertida apenas por administradores.'**
+  String confirmDeleteMessage(String name);
 
   /// No description provided for @yes.
   ///
@@ -661,6 +667,60 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Nenhum pagamento registado no sistema.'**
   String get noPaymentsFound;
+
+  /// No description provided for @guardiansTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gestão de Encarregados'**
+  String get guardiansTitle;
+
+  /// No description provided for @addGuardian.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo Encarregado'**
+  String get addGuardian;
+
+  /// No description provided for @editGuardian.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Encarregado'**
+  String get editGuardian;
+
+  /// No description provided for @guardianProfession.
+  ///
+  /// In pt, this message translates to:
+  /// **'Profissão'**
+  String get guardianProfession;
+
+  /// No description provided for @guardianAddress.
+  ///
+  /// In pt, this message translates to:
+  /// **'Endereço'**
+  String get guardianAddress;
+
+  /// No description provided for @guardianEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Email'**
+  String get guardianEmail;
+
+  /// No description provided for @selectGuardian.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecionar Encarregado'**
+  String get selectGuardian;
+
+  /// No description provided for @relationship.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parentesco (Pai, Mãe, Tio...)'**
+  String get relationship;
+
+  /// No description provided for @noGuardiansFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum encarregado registado.'**
+  String get noGuardiansFound;
 }
 
 class _AppLocalizationsDelegate

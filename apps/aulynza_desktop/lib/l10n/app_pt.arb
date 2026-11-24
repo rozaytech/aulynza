@@ -18,6 +18,7 @@
   "menuEnrollments": "Matrículas",
   "menuFinance": "Financeiro",
   "menuSettings": "Configurações",
+  "menuGuardians": "Encarregados",
   "dashboardTotalStudents": "Total de Alunos",
   "dashboardTotalRevenue": "Receita Mensal",
   "dashboardPendingFees": "Propinas Pendentes",
@@ -48,8 +49,15 @@
   "colEnrollment": "Matrícula",
   "colGuardian": "Encarregado",
   "colActions": "Acções",
-  "confirmDeleteTitle": "Eliminar Aluno",
-  "confirmDeleteMessage": "Tem a certeza que deseja eliminar o aluno {name}? Esta acção pode ser revertida apenas por administradores.",
+  "confirmDeleteTitle": "Eliminar",
+  "confirmDeleteMessage": "Tem a certeza que deseja eliminar {name}? Esta acção pode ser revertida apenas por administradores.",
+  "@confirmDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "yes": "Sim",
   "no": "Não",
   "searchHint": "Pesquisar por nome ou encarregado...",
@@ -100,5 +108,14 @@
   "colMethod": "Método",
   "colAmount": "Valor",
   "totalCollected": "Total Recebido (Geral)",
-  "noPaymentsFound": "Nenhum pagamento registado no sistema."
+  "noPaymentsFound": "Nenhum pagamento registado no sistema.",
+  "guardiansTitle": "Gestão de Encarregados",
+  "addGuardian": "Novo Encarregado",
+  "editGuardian": "Editar Encarregado",
+  "guardianProfession": "Profissão",
+  "guardianAddress": "Endereço",
+  "guardianEmail": "Email",
+  "selectGuardian": "Selecionar Encarregado",
+  "relationship": "Parentesco (Pai, Mãe, Tio...)",
+  "noGuardiansFound": "Nenhum encarregado registado."
 }
