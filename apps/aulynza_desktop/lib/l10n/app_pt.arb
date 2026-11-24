@@ -117,5 +117,6 @@
   "guardianEmail": "Email",
   "selectGuardian": "Selecionar Encarregado",
   "relationship": "Parentesco (Pai, Mãe, Tio...)",
-  "noGuardiansFound": "Nenhum encarregado registado."
+  "noGuardiansFound": "Nenhum encarregado registado.",
+  "printReceipt": "Imprimir Recibo"
 }

@@ -103,5 +103,6 @@
   "guardianEmail": "Email",
   "selectGuardian": "Select Guardian",
   "relationship": "Relationship (Father, Mother...)",
-  "noGuardiansFound": "No guardians registered."
+  "noGuardiansFound": "No guardians registered.",
+  "printReceipt": "Print Receipt"
 }

@@ -721,6 +721,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Nenhum encarregado registado.'**
   String get noGuardiansFound;
+
+  /// No description provided for @printReceipt.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imprimir Recibo'**
+  String get printReceipt;
 }
 
 class _AppLocalizationsDelegate

@@ -328,4 +328,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noGuardiansFound => 'No guardians registered.';
+
+  @override
+  String get printReceipt => 'Print Receipt';
 }

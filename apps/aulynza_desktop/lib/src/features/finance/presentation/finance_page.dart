@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
+import 'package:aulynza_local_db/aulynza_local_db.dart';
 import '../../../providers/database_provider.dart';
+import '../../../providers/school_provider.dart';
 import '../data/payment_repository.dart';
+import '../services/receipt_pdf_service.dart';
 
 class FinancePage extends ConsumerWidget {
   const FinancePage({super.key});
@@ -18,6 +21,7 @@ class FinancePage extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final db = ref.watch(databaseProvider);
     final repo = PaymentRepository(db);
+    final schoolAsync = ref.watch(schoolProvider);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Padding(
@@ -93,6 +97,7 @@ class FinancePage extends ConsumerWidget {
                           DataColumn(label: Text(l10n.colDate)),
                           DataColumn(label: Text(l10n.colMethod)),
                           DataColumn(label: Text(l10n.colAmount)),
+                          DataColumn(label: Text(l10n.colActions)),
                         ],
                         rows: payments.map((record) {
                           final p = record.payment;
@@ -105,7 +110,7 @@ class FinancePage extends ConsumerWidget {
                           if (methodStr == 'emola') methodStr = l10n.methodEmola;
                           if (methodStr == 'mkesh') methodStr = l10n.methodMkesh;
                           if (methodStr == 'transfer') methodStr = l10n.methodTransfer;
-                          if (methodStr == 'card') methodStr = l10n.methodCard; // NOVO
+                          if (methodStr == 'card') methodStr = l10n.methodCard;
 
                           return DataRow(cells: [
                             DataCell(Text(p.receiptNumber, style: const TextStyle(fontWeight: FontWeight.w600))),
@@ -131,6 +136,26 @@ class FinancePage extends ConsumerWidget {
                               _formatAmount(p.amountCents, l10n.currencySymbol),
                               style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.accent),
                             )),
+                            DataCell(
+                              IconButton(
+                                icon: const Icon(Icons.print_outlined, size: 20, color: AppColors.primary),
+                                tooltip: l10n.printReceipt,
+                                onPressed: () async {
+                                  final school = await schoolAsync.when(
+                                    data: (s) => s,
+                                    loading: () => null,
+                                    error: (_, __) => null,
+                                  );
+                                  if (school == null) return;
+                                  final service = ReceiptPdfService();
+                                  await service.generateAndPrint(
+                                    school: school,
+                                    student: s,
+                                    payment: p,
+                                  );
+                                },
+                              ),
+                            ),
                           ]);
                         }).toList(),
                       ),

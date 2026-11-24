@@ -328,4 +328,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get noGuardiansFound => 'Nenhum encarregado registado.';
+
+  @override
+  String get printReceipt => 'Imprimir Recibo';
 }
