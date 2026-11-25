@@ -101,6 +101,7 @@ class FinancePage extends ConsumerWidget {
                         rows: payments.map((record) {
                           final p = record.payment;
                           final s = record.student;
+                          final e = record.enrollment;
                           final dateStr = "${p.paymentDate.day.toString().padLeft(2, '0')}/${p.paymentDate.month.toString().padLeft(2, '0')}/${p.paymentDate.year}";
                           
                           String methodStr = p.paymentMethod;
@@ -140,7 +141,6 @@ class FinancePage extends ConsumerWidget {
                                 icon: const Icon(Icons.print_outlined, size: 20, color: AppColors.primary),
                                 tooltip: l10n.printReceipt,
                                 onPressed: () async {
-                                  // Correção aqui: Lendo o valor do AsyncValue
                                   final school = schoolAsync.valueOrNull;
                                   if (school == null) return;
                                   final service = ReceiptPdfService();
@@ -148,6 +148,7 @@ class FinancePage extends ConsumerWidget {
                                     school: school,
                                     student: s,
                                     payment: p,
+                                    enrollment: e, // Passa a matrícula
                                   );
                                 },
                               ),

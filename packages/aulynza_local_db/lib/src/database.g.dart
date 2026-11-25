@@ -877,30 +877,6 @@ class $StudentsTable extends Students with TableInfo<$StudentsTable, Student> {
   late final GeneratedColumn<String> gender = GeneratedColumn<String>(
       'gender', aliasedName, true,
       type: DriftSqlType.string, requiredDuringInsert: false);
-  static const VerificationMeta _academicYearMeta =
-      const VerificationMeta('academicYear');
-  @override
-  late final GeneratedColumn<String> academicYear = GeneratedColumn<String>(
-      'academic_year', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
-  static const VerificationMeta _classNameMeta =
-      const VerificationMeta('className');
-  @override
-  late final GeneratedColumn<String> className = GeneratedColumn<String>(
-      'class_name', aliasedName, true,
-      type: DriftSqlType.string, requiredDuringInsert: false);
-  static const VerificationMeta _classGroupMeta =
-      const VerificationMeta('classGroup');
-  @override
-  late final GeneratedColumn<String> classGroup = GeneratedColumn<String>(
-      'class_group', aliasedName, true,
-      type: DriftSqlType.string, requiredDuringInsert: false);
-  static const VerificationMeta _enrollmentDateMeta =
-      const VerificationMeta('enrollmentDate');
-  @override
-  late final GeneratedColumn<DateTime> enrollmentDate =
-      GeneratedColumn<DateTime>('enrollment_date', aliasedName, false,
-          type: DriftSqlType.dateTime, requiredDuringInsert: true);
   static const VerificationMeta _statusMeta = const VerificationMeta('status');
   @override
   late final GeneratedColumn<String> status = GeneratedColumn<String>(
@@ -933,10 +909,6 @@ class $StudentsTable extends Students with TableInfo<$StudentsTable, Student> {
         name,
         birthDate,
         gender,
-        academicYear,
-        className,
-        classGroup,
-        enrollmentDate,
         status,
         createdAt,
         updatedAt,
@@ -977,32 +949,6 @@ class $StudentsTable extends Students with TableInfo<$StudentsTable, Student> {
       context.handle(_genderMeta,
           gender.isAcceptableOrUnknown(data['gender']!, _genderMeta));
     }
-    if (data.containsKey('academic_year')) {
-      context.handle(
-          _academicYearMeta,
-          academicYear.isAcceptableOrUnknown(
-              data['academic_year']!, _academicYearMeta));
-    } else if (isInserting) {
-      context.missing(_academicYearMeta);
-    }
-    if (data.containsKey('class_name')) {
-      context.handle(_classNameMeta,
-          className.isAcceptableOrUnknown(data['class_name']!, _classNameMeta));
-    }
-    if (data.containsKey('class_group')) {
-      context.handle(
-          _classGroupMeta,
-          classGroup.isAcceptableOrUnknown(
-              data['class_group']!, _classGroupMeta));
-    }
-    if (data.containsKey('enrollment_date')) {
-      context.handle(
-          _enrollmentDateMeta,
-          enrollmentDate.isAcceptableOrUnknown(
-              data['enrollment_date']!, _enrollmentDateMeta));
-    } else if (isInserting) {
-      context.missing(_enrollmentDateMeta);
-    }
     if (data.containsKey('status')) {
       context.handle(_statusMeta,
           status.isAcceptableOrUnknown(data['status']!, _statusMeta));
@@ -1042,14 +988,6 @@ class $StudentsTable extends Students with TableInfo<$StudentsTable, Student> {
           .read(DriftSqlType.dateTime, data['${effectivePrefix}birth_date']),
       gender: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}gender']),
-      academicYear: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}academic_year'])!,
-      className: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}class_name']),
-      classGroup: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}class_group']),
-      enrollmentDate: attachedDatabase.typeMapping.read(
-          DriftSqlType.dateTime, data['${effectivePrefix}enrollment_date'])!,
       status: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}status'])!,
       createdAt: attachedDatabase.typeMapping
@@ -1073,10 +1011,6 @@ class Student extends DataClass implements Insertable<Student> {
   final String name;
   final DateTime? birthDate;
   final String? gender;
-  final String academicYear;
-  final String? className;
-  final String? classGroup;
-  final DateTime enrollmentDate;
   final String status;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -1087,10 +1021,6 @@ class Student extends DataClass implements Insertable<Student> {
       required this.name,
       this.birthDate,
       this.gender,
-      required this.academicYear,
-      this.className,
-      this.classGroup,
-      required this.enrollmentDate,
       required this.status,
       required this.createdAt,
       required this.updatedAt,
@@ -1107,14 +1037,6 @@ class Student extends DataClass implements Insertable<Student> {
     if (!nullToAbsent || gender != null) {
       map['gender'] = Variable<String>(gender);
     }
-    map['academic_year'] = Variable<String>(academicYear);
-    if (!nullToAbsent || className != null) {
-      map['class_name'] = Variable<String>(className);
-    }
-    if (!nullToAbsent || classGroup != null) {
-      map['class_group'] = Variable<String>(classGroup);
-    }
-    map['enrollment_date'] = Variable<DateTime>(enrollmentDate);
     map['status'] = Variable<String>(status);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
@@ -1134,14 +1056,6 @@ class Student extends DataClass implements Insertable<Student> {
           : Value(birthDate),
       gender:
           gender == null && nullToAbsent ? const Value.absent() : Value(gender),
-      academicYear: Value(academicYear),
-      className: className == null && nullToAbsent
-          ? const Value.absent()
-          : Value(className),
-      classGroup: classGroup == null && nullToAbsent
-          ? const Value.absent()
-          : Value(classGroup),
-      enrollmentDate: Value(enrollmentDate),
       status: Value(status),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
@@ -1160,10 +1074,6 @@ class Student extends DataClass implements Insertable<Student> {
       name: serializer.fromJson<String>(json['name']),
       birthDate: serializer.fromJson<DateTime?>(json['birthDate']),
       gender: serializer.fromJson<String?>(json['gender']),
-      academicYear: serializer.fromJson<String>(json['academicYear']),
-      className: serializer.fromJson<String?>(json['className']),
-      classGroup: serializer.fromJson<String?>(json['classGroup']),
-      enrollmentDate: serializer.fromJson<DateTime>(json['enrollmentDate']),
       status: serializer.fromJson<String>(json['status']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
@@ -1179,10 +1089,6 @@ class Student extends DataClass implements Insertable<Student> {
       'name': serializer.toJson<String>(name),
       'birthDate': serializer.toJson<DateTime?>(birthDate),
       'gender': serializer.toJson<String?>(gender),
-      'academicYear': serializer.toJson<String>(academicYear),
-      'className': serializer.toJson<String?>(className),
-      'classGroup': serializer.toJson<String?>(classGroup),
-      'enrollmentDate': serializer.toJson<DateTime>(enrollmentDate),
       'status': serializer.toJson<String>(status),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
@@ -1196,10 +1102,6 @@ class Student extends DataClass implements Insertable<Student> {
           String? name,
           Value<DateTime?> birthDate = const Value.absent(),
           Value<String?> gender = const Value.absent(),
-          String? academicYear,
-          Value<String?> className = const Value.absent(),
-          Value<String?> classGroup = const Value.absent(),
-          DateTime? enrollmentDate,
           String? status,
           DateTime? createdAt,
           DateTime? updatedAt,
@@ -1210,10 +1112,6 @@ class Student extends DataClass implements Insertable<Student> {
         name: name ?? this.name,
         birthDate: birthDate.present ? birthDate.value : this.birthDate,
         gender: gender.present ? gender.value : this.gender,
-        academicYear: academicYear ?? this.academicYear,
-        className: className.present ? className.value : this.className,
-        classGroup: classGroup.present ? classGroup.value : this.classGroup,
-        enrollmentDate: enrollmentDate ?? this.enrollmentDate,
         status: status ?? this.status,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
@@ -1226,15 +1124,6 @@ class Student extends DataClass implements Insertable<Student> {
       name: data.name.present ? data.name.value : this.name,
       birthDate: data.birthDate.present ? data.birthDate.value : this.birthDate,
       gender: data.gender.present ? data.gender.value : this.gender,
-      academicYear: data.academicYear.present
-          ? data.academicYear.value
-          : this.academicYear,
-      className: data.className.present ? data.className.value : this.className,
-      classGroup:
-          data.classGroup.present ? data.classGroup.value : this.classGroup,
-      enrollmentDate: data.enrollmentDate.present
-          ? data.enrollmentDate.value
-          : this.enrollmentDate,
       status: data.status.present ? data.status.value : this.status,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
@@ -1250,10 +1139,6 @@ class Student extends DataClass implements Insertable<Student> {
           ..write('name: $name, ')
           ..write('birthDate: $birthDate, ')
           ..write('gender: $gender, ')
-          ..write('academicYear: $academicYear, ')
-          ..write('className: $className, ')
-          ..write('classGroup: $classGroup, ')
-          ..write('enrollmentDate: $enrollmentDate, ')
           ..write('status: $status, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -1263,20 +1148,8 @@ class Student extends DataClass implements Insertable<Student> {
   }
 
   @override
-  int get hashCode => Object.hash(
-      id,
-      schoolId,
-      name,
-      birthDate,
-      gender,
-      academicYear,
-      className,
-      classGroup,
-      enrollmentDate,
-      status,
-      createdAt,
-      updatedAt,
-      deletedAt);
+  int get hashCode => Object.hash(id, schoolId, name, birthDate, gender, status,
+      createdAt, updatedAt, deletedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1286,10 +1159,6 @@ class Student extends DataClass implements Insertable<Student> {
           other.name == this.name &&
           other.birthDate == this.birthDate &&
           other.gender == this.gender &&
-          other.academicYear == this.academicYear &&
-          other.className == this.className &&
-          other.classGroup == this.classGroup &&
-          other.enrollmentDate == this.enrollmentDate &&
           other.status == this.status &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
@@ -1302,10 +1171,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
   final Value<String> name;
   final Value<DateTime?> birthDate;
   final Value<String?> gender;
-  final Value<String> academicYear;
-  final Value<String?> className;
-  final Value<String?> classGroup;
-  final Value<DateTime> enrollmentDate;
   final Value<String> status;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
@@ -1317,10 +1182,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
     this.name = const Value.absent(),
     this.birthDate = const Value.absent(),
     this.gender = const Value.absent(),
-    this.academicYear = const Value.absent(),
-    this.className = const Value.absent(),
-    this.classGroup = const Value.absent(),
-    this.enrollmentDate = const Value.absent(),
     this.status = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -1333,10 +1194,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
     required String name,
     this.birthDate = const Value.absent(),
     this.gender = const Value.absent(),
-    required String academicYear,
-    this.className = const Value.absent(),
-    this.classGroup = const Value.absent(),
-    required DateTime enrollmentDate,
     this.status = const Value.absent(),
     required DateTime createdAt,
     required DateTime updatedAt,
@@ -1345,8 +1202,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
   })  : id = Value(id),
         schoolId = Value(schoolId),
         name = Value(name),
-        academicYear = Value(academicYear),
-        enrollmentDate = Value(enrollmentDate),
         createdAt = Value(createdAt),
         updatedAt = Value(updatedAt);
   static Insertable<Student> custom({
@@ -1355,10 +1210,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
     Expression<String>? name,
     Expression<DateTime>? birthDate,
     Expression<String>? gender,
-    Expression<String>? academicYear,
-    Expression<String>? className,
-    Expression<String>? classGroup,
-    Expression<DateTime>? enrollmentDate,
     Expression<String>? status,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
@@ -1371,10 +1222,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
       if (name != null) 'name': name,
       if (birthDate != null) 'birth_date': birthDate,
       if (gender != null) 'gender': gender,
-      if (academicYear != null) 'academic_year': academicYear,
-      if (className != null) 'class_name': className,
-      if (classGroup != null) 'class_group': classGroup,
-      if (enrollmentDate != null) 'enrollment_date': enrollmentDate,
       if (status != null) 'status': status,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
@@ -1389,10 +1236,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
       Value<String>? name,
       Value<DateTime?>? birthDate,
       Value<String?>? gender,
-      Value<String>? academicYear,
-      Value<String?>? className,
-      Value<String?>? classGroup,
-      Value<DateTime>? enrollmentDate,
       Value<String>? status,
       Value<DateTime>? createdAt,
       Value<DateTime>? updatedAt,
@@ -1404,10 +1247,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
       name: name ?? this.name,
       birthDate: birthDate ?? this.birthDate,
       gender: gender ?? this.gender,
-      academicYear: academicYear ?? this.academicYear,
-      className: className ?? this.className,
-      classGroup: classGroup ?? this.classGroup,
-      enrollmentDate: enrollmentDate ?? this.enrollmentDate,
       status: status ?? this.status,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -1433,18 +1272,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
     }
     if (gender.present) {
       map['gender'] = Variable<String>(gender.value);
-    }
-    if (academicYear.present) {
-      map['academic_year'] = Variable<String>(academicYear.value);
-    }
-    if (className.present) {
-      map['class_name'] = Variable<String>(className.value);
-    }
-    if (classGroup.present) {
-      map['class_group'] = Variable<String>(classGroup.value);
-    }
-    if (enrollmentDate.present) {
-      map['enrollment_date'] = Variable<DateTime>(enrollmentDate.value);
     }
     if (status.present) {
       map['status'] = Variable<String>(status.value);
@@ -1472,10 +1299,6 @@ class StudentsCompanion extends UpdateCompanion<Student> {
           ..write('name: $name, ')
           ..write('birthDate: $birthDate, ')
           ..write('gender: $gender, ')
-          ..write('academicYear: $academicYear, ')
-          ..write('className: $className, ')
-          ..write('classGroup: $classGroup, ')
-          ..write('enrollmentDate: $enrollmentDate, ')
           ..write('status: $status, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -2966,6 +2789,574 @@ class StudentGuardiansCompanion extends UpdateCompanion<StudentGuardian> {
   }
 }
 
+class $EnrollmentsTable extends Enrollments
+    with TableInfo<$EnrollmentsTable, Enrollment> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EnrollmentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _schoolIdMeta =
+      const VerificationMeta('schoolId');
+  @override
+  late final GeneratedColumn<String> schoolId = GeneratedColumn<String>(
+      'school_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _studentIdMeta =
+      const VerificationMeta('studentId');
+  @override
+  late final GeneratedColumn<String> studentId = GeneratedColumn<String>(
+      'student_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _enrollmentNumberMeta =
+      const VerificationMeta('enrollmentNumber');
+  @override
+  late final GeneratedColumn<String> enrollmentNumber = GeneratedColumn<String>(
+      'enrollment_number', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _academicYearMeta =
+      const VerificationMeta('academicYear');
+  @override
+  late final GeneratedColumn<String> academicYear = GeneratedColumn<String>(
+      'academic_year', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _classNameMeta =
+      const VerificationMeta('className');
+  @override
+  late final GeneratedColumn<String> className = GeneratedColumn<String>(
+      'class_name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _classGroupMeta =
+      const VerificationMeta('classGroup');
+  @override
+  late final GeneratedColumn<String> classGroup = GeneratedColumn<String>(
+      'class_group', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _enrollmentDateMeta =
+      const VerificationMeta('enrollmentDate');
+  @override
+  late final GeneratedColumn<DateTime> enrollmentDate =
+      GeneratedColumn<DateTime>('enrollment_date', aliasedName, false,
+          type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+      'status', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('active'));
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        schoolId,
+        studentId,
+        enrollmentNumber,
+        academicYear,
+        className,
+        classGroup,
+        enrollmentDate,
+        status,
+        createdAt,
+        deletedAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'enrollments';
+  @override
+  VerificationContext validateIntegrity(Insertable<Enrollment> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('school_id')) {
+      context.handle(_schoolIdMeta,
+          schoolId.isAcceptableOrUnknown(data['school_id']!, _schoolIdMeta));
+    } else if (isInserting) {
+      context.missing(_schoolIdMeta);
+    }
+    if (data.containsKey('student_id')) {
+      context.handle(_studentIdMeta,
+          studentId.isAcceptableOrUnknown(data['student_id']!, _studentIdMeta));
+    } else if (isInserting) {
+      context.missing(_studentIdMeta);
+    }
+    if (data.containsKey('enrollment_number')) {
+      context.handle(
+          _enrollmentNumberMeta,
+          enrollmentNumber.isAcceptableOrUnknown(
+              data['enrollment_number']!, _enrollmentNumberMeta));
+    } else if (isInserting) {
+      context.missing(_enrollmentNumberMeta);
+    }
+    if (data.containsKey('academic_year')) {
+      context.handle(
+          _academicYearMeta,
+          academicYear.isAcceptableOrUnknown(
+              data['academic_year']!, _academicYearMeta));
+    } else if (isInserting) {
+      context.missing(_academicYearMeta);
+    }
+    if (data.containsKey('class_name')) {
+      context.handle(_classNameMeta,
+          className.isAcceptableOrUnknown(data['class_name']!, _classNameMeta));
+    } else if (isInserting) {
+      context.missing(_classNameMeta);
+    }
+    if (data.containsKey('class_group')) {
+      context.handle(
+          _classGroupMeta,
+          classGroup.isAcceptableOrUnknown(
+              data['class_group']!, _classGroupMeta));
+    }
+    if (data.containsKey('enrollment_date')) {
+      context.handle(
+          _enrollmentDateMeta,
+          enrollmentDate.isAcceptableOrUnknown(
+              data['enrollment_date']!, _enrollmentDateMeta));
+    } else if (isInserting) {
+      context.missing(_enrollmentDateMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(_statusMeta,
+          status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Enrollment map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Enrollment(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      schoolId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}school_id'])!,
+      studentId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}student_id'])!,
+      enrollmentNumber: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}enrollment_number'])!,
+      academicYear: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}academic_year'])!,
+      className: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}class_name'])!,
+      classGroup: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}class_group']),
+      enrollmentDate: attachedDatabase.typeMapping.read(
+          DriftSqlType.dateTime, data['${effectivePrefix}enrollment_date'])!,
+      status: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}status'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
+    );
+  }
+
+  @override
+  $EnrollmentsTable createAlias(String alias) {
+    return $EnrollmentsTable(attachedDatabase, alias);
+  }
+}
+
+class Enrollment extends DataClass implements Insertable<Enrollment> {
+  final String id;
+  final String schoolId;
+  final String studentId;
+  final String enrollmentNumber;
+  final String academicYear;
+  final String className;
+  final String? classGroup;
+  final DateTime enrollmentDate;
+  final String status;
+  final DateTime createdAt;
+  final DateTime? deletedAt;
+  const Enrollment(
+      {required this.id,
+      required this.schoolId,
+      required this.studentId,
+      required this.enrollmentNumber,
+      required this.academicYear,
+      required this.className,
+      this.classGroup,
+      required this.enrollmentDate,
+      required this.status,
+      required this.createdAt,
+      this.deletedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['school_id'] = Variable<String>(schoolId);
+    map['student_id'] = Variable<String>(studentId);
+    map['enrollment_number'] = Variable<String>(enrollmentNumber);
+    map['academic_year'] = Variable<String>(academicYear);
+    map['class_name'] = Variable<String>(className);
+    if (!nullToAbsent || classGroup != null) {
+      map['class_group'] = Variable<String>(classGroup);
+    }
+    map['enrollment_date'] = Variable<DateTime>(enrollmentDate);
+    map['status'] = Variable<String>(status);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    return map;
+  }
+
+  EnrollmentsCompanion toCompanion(bool nullToAbsent) {
+    return EnrollmentsCompanion(
+      id: Value(id),
+      schoolId: Value(schoolId),
+      studentId: Value(studentId),
+      enrollmentNumber: Value(enrollmentNumber),
+      academicYear: Value(academicYear),
+      className: Value(className),
+      classGroup: classGroup == null && nullToAbsent
+          ? const Value.absent()
+          : Value(classGroup),
+      enrollmentDate: Value(enrollmentDate),
+      status: Value(status),
+      createdAt: Value(createdAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory Enrollment.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Enrollment(
+      id: serializer.fromJson<String>(json['id']),
+      schoolId: serializer.fromJson<String>(json['schoolId']),
+      studentId: serializer.fromJson<String>(json['studentId']),
+      enrollmentNumber: serializer.fromJson<String>(json['enrollmentNumber']),
+      academicYear: serializer.fromJson<String>(json['academicYear']),
+      className: serializer.fromJson<String>(json['className']),
+      classGroup: serializer.fromJson<String?>(json['classGroup']),
+      enrollmentDate: serializer.fromJson<DateTime>(json['enrollmentDate']),
+      status: serializer.fromJson<String>(json['status']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'schoolId': serializer.toJson<String>(schoolId),
+      'studentId': serializer.toJson<String>(studentId),
+      'enrollmentNumber': serializer.toJson<String>(enrollmentNumber),
+      'academicYear': serializer.toJson<String>(academicYear),
+      'className': serializer.toJson<String>(className),
+      'classGroup': serializer.toJson<String?>(classGroup),
+      'enrollmentDate': serializer.toJson<DateTime>(enrollmentDate),
+      'status': serializer.toJson<String>(status),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+    };
+  }
+
+  Enrollment copyWith(
+          {String? id,
+          String? schoolId,
+          String? studentId,
+          String? enrollmentNumber,
+          String? academicYear,
+          String? className,
+          Value<String?> classGroup = const Value.absent(),
+          DateTime? enrollmentDate,
+          String? status,
+          DateTime? createdAt,
+          Value<DateTime?> deletedAt = const Value.absent()}) =>
+      Enrollment(
+        id: id ?? this.id,
+        schoolId: schoolId ?? this.schoolId,
+        studentId: studentId ?? this.studentId,
+        enrollmentNumber: enrollmentNumber ?? this.enrollmentNumber,
+        academicYear: academicYear ?? this.academicYear,
+        className: className ?? this.className,
+        classGroup: classGroup.present ? classGroup.value : this.classGroup,
+        enrollmentDate: enrollmentDate ?? this.enrollmentDate,
+        status: status ?? this.status,
+        createdAt: createdAt ?? this.createdAt,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+      );
+  Enrollment copyWithCompanion(EnrollmentsCompanion data) {
+    return Enrollment(
+      id: data.id.present ? data.id.value : this.id,
+      schoolId: data.schoolId.present ? data.schoolId.value : this.schoolId,
+      studentId: data.studentId.present ? data.studentId.value : this.studentId,
+      enrollmentNumber: data.enrollmentNumber.present
+          ? data.enrollmentNumber.value
+          : this.enrollmentNumber,
+      academicYear: data.academicYear.present
+          ? data.academicYear.value
+          : this.academicYear,
+      className: data.className.present ? data.className.value : this.className,
+      classGroup:
+          data.classGroup.present ? data.classGroup.value : this.classGroup,
+      enrollmentDate: data.enrollmentDate.present
+          ? data.enrollmentDate.value
+          : this.enrollmentDate,
+      status: data.status.present ? data.status.value : this.status,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Enrollment(')
+          ..write('id: $id, ')
+          ..write('schoolId: $schoolId, ')
+          ..write('studentId: $studentId, ')
+          ..write('enrollmentNumber: $enrollmentNumber, ')
+          ..write('academicYear: $academicYear, ')
+          ..write('className: $className, ')
+          ..write('classGroup: $classGroup, ')
+          ..write('enrollmentDate: $enrollmentDate, ')
+          ..write('status: $status, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      schoolId,
+      studentId,
+      enrollmentNumber,
+      academicYear,
+      className,
+      classGroup,
+      enrollmentDate,
+      status,
+      createdAt,
+      deletedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Enrollment &&
+          other.id == this.id &&
+          other.schoolId == this.schoolId &&
+          other.studentId == this.studentId &&
+          other.enrollmentNumber == this.enrollmentNumber &&
+          other.academicYear == this.academicYear &&
+          other.className == this.className &&
+          other.classGroup == this.classGroup &&
+          other.enrollmentDate == this.enrollmentDate &&
+          other.status == this.status &&
+          other.createdAt == this.createdAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class EnrollmentsCompanion extends UpdateCompanion<Enrollment> {
+  final Value<String> id;
+  final Value<String> schoolId;
+  final Value<String> studentId;
+  final Value<String> enrollmentNumber;
+  final Value<String> academicYear;
+  final Value<String> className;
+  final Value<String?> classGroup;
+  final Value<DateTime> enrollmentDate;
+  final Value<String> status;
+  final Value<DateTime> createdAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> rowid;
+  const EnrollmentsCompanion({
+    this.id = const Value.absent(),
+    this.schoolId = const Value.absent(),
+    this.studentId = const Value.absent(),
+    this.enrollmentNumber = const Value.absent(),
+    this.academicYear = const Value.absent(),
+    this.className = const Value.absent(),
+    this.classGroup = const Value.absent(),
+    this.enrollmentDate = const Value.absent(),
+    this.status = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  EnrollmentsCompanion.insert({
+    required String id,
+    required String schoolId,
+    required String studentId,
+    required String enrollmentNumber,
+    required String academicYear,
+    required String className,
+    this.classGroup = const Value.absent(),
+    required DateTime enrollmentDate,
+    this.status = const Value.absent(),
+    required DateTime createdAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        schoolId = Value(schoolId),
+        studentId = Value(studentId),
+        enrollmentNumber = Value(enrollmentNumber),
+        academicYear = Value(academicYear),
+        className = Value(className),
+        enrollmentDate = Value(enrollmentDate),
+        createdAt = Value(createdAt);
+  static Insertable<Enrollment> custom({
+    Expression<String>? id,
+    Expression<String>? schoolId,
+    Expression<String>? studentId,
+    Expression<String>? enrollmentNumber,
+    Expression<String>? academicYear,
+    Expression<String>? className,
+    Expression<String>? classGroup,
+    Expression<DateTime>? enrollmentDate,
+    Expression<String>? status,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (schoolId != null) 'school_id': schoolId,
+      if (studentId != null) 'student_id': studentId,
+      if (enrollmentNumber != null) 'enrollment_number': enrollmentNumber,
+      if (academicYear != null) 'academic_year': academicYear,
+      if (className != null) 'class_name': className,
+      if (classGroup != null) 'class_group': classGroup,
+      if (enrollmentDate != null) 'enrollment_date': enrollmentDate,
+      if (status != null) 'status': status,
+      if (createdAt != null) 'created_at': createdAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  EnrollmentsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? schoolId,
+      Value<String>? studentId,
+      Value<String>? enrollmentNumber,
+      Value<String>? academicYear,
+      Value<String>? className,
+      Value<String?>? classGroup,
+      Value<DateTime>? enrollmentDate,
+      Value<String>? status,
+      Value<DateTime>? createdAt,
+      Value<DateTime?>? deletedAt,
+      Value<int>? rowid}) {
+    return EnrollmentsCompanion(
+      id: id ?? this.id,
+      schoolId: schoolId ?? this.schoolId,
+      studentId: studentId ?? this.studentId,
+      enrollmentNumber: enrollmentNumber ?? this.enrollmentNumber,
+      academicYear: academicYear ?? this.academicYear,
+      className: className ?? this.className,
+      classGroup: classGroup ?? this.classGroup,
+      enrollmentDate: enrollmentDate ?? this.enrollmentDate,
+      status: status ?? this.status,
+      createdAt: createdAt ?? this.createdAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (schoolId.present) {
+      map['school_id'] = Variable<String>(schoolId.value);
+    }
+    if (studentId.present) {
+      map['student_id'] = Variable<String>(studentId.value);
+    }
+    if (enrollmentNumber.present) {
+      map['enrollment_number'] = Variable<String>(enrollmentNumber.value);
+    }
+    if (academicYear.present) {
+      map['academic_year'] = Variable<String>(academicYear.value);
+    }
+    if (className.present) {
+      map['class_name'] = Variable<String>(className.value);
+    }
+    if (classGroup.present) {
+      map['class_group'] = Variable<String>(classGroup.value);
+    }
+    if (enrollmentDate.present) {
+      map['enrollment_date'] = Variable<DateTime>(enrollmentDate.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EnrollmentsCompanion(')
+          ..write('id: $id, ')
+          ..write('schoolId: $schoolId, ')
+          ..write('studentId: $studentId, ')
+          ..write('enrollmentNumber: $enrollmentNumber, ')
+          ..write('academicYear: $academicYear, ')
+          ..write('className: $className, ')
+          ..write('classGroup: $classGroup, ')
+          ..write('enrollmentDate: $enrollmentDate, ')
+          ..write('status: $status, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$LocalDatabase extends GeneratedDatabase {
   _$LocalDatabase(QueryExecutor e) : super(e);
   $LocalDatabaseManager get managers => $LocalDatabaseManager(this);
@@ -2976,12 +3367,20 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
   late final $GuardiansTable guardians = $GuardiansTable(this);
   late final $StudentGuardiansTable studentGuardians =
       $StudentGuardiansTable(this);
+  late final $EnrollmentsTable enrollments = $EnrollmentsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities =>
-      [appMeta, schools, students, payments, guardians, studentGuardians];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+        appMeta,
+        schools,
+        students,
+        payments,
+        guardians,
+        studentGuardians,
+        enrollments
+      ];
   @override
   DriftDatabaseOptions get options =>
       const DriftDatabaseOptions(storeDateTimeAsText: true);
@@ -3402,10 +3801,6 @@ typedef $$StudentsTableCreateCompanionBuilder = StudentsCompanion Function({
   required String name,
   Value<DateTime?> birthDate,
   Value<String?> gender,
-  required String academicYear,
-  Value<String?> className,
-  Value<String?> classGroup,
-  required DateTime enrollmentDate,
   Value<String> status,
   required DateTime createdAt,
   required DateTime updatedAt,
@@ -3418,10 +3813,6 @@ typedef $$StudentsTableUpdateCompanionBuilder = StudentsCompanion Function({
   Value<String> name,
   Value<DateTime?> birthDate,
   Value<String?> gender,
-  Value<String> academicYear,
-  Value<String?> className,
-  Value<String?> classGroup,
-  Value<DateTime> enrollmentDate,
   Value<String> status,
   Value<DateTime> createdAt,
   Value<DateTime> updatedAt,
@@ -3452,19 +3843,6 @@ class $$StudentsTableFilterComposer
 
   ColumnFilters<String> get gender => $composableBuilder(
       column: $table.gender, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<String> get academicYear => $composableBuilder(
-      column: $table.academicYear, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<String> get className => $composableBuilder(
-      column: $table.className, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<String> get classGroup => $composableBuilder(
-      column: $table.classGroup, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<DateTime> get enrollmentDate => $composableBuilder(
-      column: $table.enrollmentDate,
-      builder: (column) => ColumnFilters(column));
 
   ColumnFilters<String> get status => $composableBuilder(
       column: $table.status, builder: (column) => ColumnFilters(column));
@@ -3503,20 +3881,6 @@ class $$StudentsTableOrderingComposer
   ColumnOrderings<String> get gender => $composableBuilder(
       column: $table.gender, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get academicYear => $composableBuilder(
-      column: $table.academicYear,
-      builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<String> get className => $composableBuilder(
-      column: $table.className, builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<String> get classGroup => $composableBuilder(
-      column: $table.classGroup, builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<DateTime> get enrollmentDate => $composableBuilder(
-      column: $table.enrollmentDate,
-      builder: (column) => ColumnOrderings(column));
-
   ColumnOrderings<String> get status => $composableBuilder(
       column: $table.status, builder: (column) => ColumnOrderings(column));
 
@@ -3553,18 +3917,6 @@ class $$StudentsTableAnnotationComposer
 
   GeneratedColumn<String> get gender =>
       $composableBuilder(column: $table.gender, builder: (column) => column);
-
-  GeneratedColumn<String> get academicYear => $composableBuilder(
-      column: $table.academicYear, builder: (column) => column);
-
-  GeneratedColumn<String> get className =>
-      $composableBuilder(column: $table.className, builder: (column) => column);
-
-  GeneratedColumn<String> get classGroup => $composableBuilder(
-      column: $table.classGroup, builder: (column) => column);
-
-  GeneratedColumn<DateTime> get enrollmentDate => $composableBuilder(
-      column: $table.enrollmentDate, builder: (column) => column);
 
   GeneratedColumn<String> get status =>
       $composableBuilder(column: $table.status, builder: (column) => column);
@@ -3607,10 +3959,6 @@ class $$StudentsTableTableManager extends RootTableManager<
             Value<String> name = const Value.absent(),
             Value<DateTime?> birthDate = const Value.absent(),
             Value<String?> gender = const Value.absent(),
-            Value<String> academicYear = const Value.absent(),
-            Value<String?> className = const Value.absent(),
-            Value<String?> classGroup = const Value.absent(),
-            Value<DateTime> enrollmentDate = const Value.absent(),
             Value<String> status = const Value.absent(),
             Value<DateTime> createdAt = const Value.absent(),
             Value<DateTime> updatedAt = const Value.absent(),
@@ -3623,10 +3971,6 @@ class $$StudentsTableTableManager extends RootTableManager<
             name: name,
             birthDate: birthDate,
             gender: gender,
-            academicYear: academicYear,
-            className: className,
-            classGroup: classGroup,
-            enrollmentDate: enrollmentDate,
             status: status,
             createdAt: createdAt,
             updatedAt: updatedAt,
@@ -3639,10 +3983,6 @@ class $$StudentsTableTableManager extends RootTableManager<
             required String name,
             Value<DateTime?> birthDate = const Value.absent(),
             Value<String?> gender = const Value.absent(),
-            required String academicYear,
-            Value<String?> className = const Value.absent(),
-            Value<String?> classGroup = const Value.absent(),
-            required DateTime enrollmentDate,
             Value<String> status = const Value.absent(),
             required DateTime createdAt,
             required DateTime updatedAt,
@@ -3655,10 +3995,6 @@ class $$StudentsTableTableManager extends RootTableManager<
             name: name,
             birthDate: birthDate,
             gender: gender,
-            academicYear: academicYear,
-            className: className,
-            classGroup: classGroup,
-            enrollmentDate: enrollmentDate,
             status: status,
             createdAt: createdAt,
             updatedAt: updatedAt,
@@ -4386,6 +4722,274 @@ typedef $$StudentGuardiansTableProcessedTableManager = ProcessedTableManager<
     ),
     StudentGuardian,
     PrefetchHooks Function()>;
+typedef $$EnrollmentsTableCreateCompanionBuilder = EnrollmentsCompanion
+    Function({
+  required String id,
+  required String schoolId,
+  required String studentId,
+  required String enrollmentNumber,
+  required String academicYear,
+  required String className,
+  Value<String?> classGroup,
+  required DateTime enrollmentDate,
+  Value<String> status,
+  required DateTime createdAt,
+  Value<DateTime?> deletedAt,
+  Value<int> rowid,
+});
+typedef $$EnrollmentsTableUpdateCompanionBuilder = EnrollmentsCompanion
+    Function({
+  Value<String> id,
+  Value<String> schoolId,
+  Value<String> studentId,
+  Value<String> enrollmentNumber,
+  Value<String> academicYear,
+  Value<String> className,
+  Value<String?> classGroup,
+  Value<DateTime> enrollmentDate,
+  Value<String> status,
+  Value<DateTime> createdAt,
+  Value<DateTime?> deletedAt,
+  Value<int> rowid,
+});
+
+class $$EnrollmentsTableFilterComposer
+    extends Composer<_$LocalDatabase, $EnrollmentsTable> {
+  $$EnrollmentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get schoolId => $composableBuilder(
+      column: $table.schoolId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get studentId => $composableBuilder(
+      column: $table.studentId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get enrollmentNumber => $composableBuilder(
+      column: $table.enrollmentNumber,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get academicYear => $composableBuilder(
+      column: $table.academicYear, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get className => $composableBuilder(
+      column: $table.className, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get classGroup => $composableBuilder(
+      column: $table.classGroup, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get enrollmentDate => $composableBuilder(
+      column: $table.enrollmentDate,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get status => $composableBuilder(
+      column: $table.status, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+      column: $table.deletedAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$EnrollmentsTableOrderingComposer
+    extends Composer<_$LocalDatabase, $EnrollmentsTable> {
+  $$EnrollmentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get schoolId => $composableBuilder(
+      column: $table.schoolId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get studentId => $composableBuilder(
+      column: $table.studentId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get enrollmentNumber => $composableBuilder(
+      column: $table.enrollmentNumber,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get academicYear => $composableBuilder(
+      column: $table.academicYear,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get className => $composableBuilder(
+      column: $table.className, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get classGroup => $composableBuilder(
+      column: $table.classGroup, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get enrollmentDate => $composableBuilder(
+      column: $table.enrollmentDate,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get status => $composableBuilder(
+      column: $table.status, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+      column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$EnrollmentsTableAnnotationComposer
+    extends Composer<_$LocalDatabase, $EnrollmentsTable> {
+  $$EnrollmentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get schoolId =>
+      $composableBuilder(column: $table.schoolId, builder: (column) => column);
+
+  GeneratedColumn<String> get studentId =>
+      $composableBuilder(column: $table.studentId, builder: (column) => column);
+
+  GeneratedColumn<String> get enrollmentNumber => $composableBuilder(
+      column: $table.enrollmentNumber, builder: (column) => column);
+
+  GeneratedColumn<String> get academicYear => $composableBuilder(
+      column: $table.academicYear, builder: (column) => column);
+
+  GeneratedColumn<String> get className =>
+      $composableBuilder(column: $table.className, builder: (column) => column);
+
+  GeneratedColumn<String> get classGroup => $composableBuilder(
+      column: $table.classGroup, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get enrollmentDate => $composableBuilder(
+      column: $table.enrollmentDate, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+}
+
+class $$EnrollmentsTableTableManager extends RootTableManager<
+    _$LocalDatabase,
+    $EnrollmentsTable,
+    Enrollment,
+    $$EnrollmentsTableFilterComposer,
+    $$EnrollmentsTableOrderingComposer,
+    $$EnrollmentsTableAnnotationComposer,
+    $$EnrollmentsTableCreateCompanionBuilder,
+    $$EnrollmentsTableUpdateCompanionBuilder,
+    (
+      Enrollment,
+      BaseReferences<_$LocalDatabase, $EnrollmentsTable, Enrollment>
+    ),
+    Enrollment,
+    PrefetchHooks Function()> {
+  $$EnrollmentsTableTableManager(_$LocalDatabase db, $EnrollmentsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EnrollmentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$EnrollmentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$EnrollmentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> schoolId = const Value.absent(),
+            Value<String> studentId = const Value.absent(),
+            Value<String> enrollmentNumber = const Value.absent(),
+            Value<String> academicYear = const Value.absent(),
+            Value<String> className = const Value.absent(),
+            Value<String?> classGroup = const Value.absent(),
+            Value<DateTime> enrollmentDate = const Value.absent(),
+            Value<String> status = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<DateTime?> deletedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              EnrollmentsCompanion(
+            id: id,
+            schoolId: schoolId,
+            studentId: studentId,
+            enrollmentNumber: enrollmentNumber,
+            academicYear: academicYear,
+            className: className,
+            classGroup: classGroup,
+            enrollmentDate: enrollmentDate,
+            status: status,
+            createdAt: createdAt,
+            deletedAt: deletedAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String schoolId,
+            required String studentId,
+            required String enrollmentNumber,
+            required String academicYear,
+            required String className,
+            Value<String?> classGroup = const Value.absent(),
+            required DateTime enrollmentDate,
+            Value<String> status = const Value.absent(),
+            required DateTime createdAt,
+            Value<DateTime?> deletedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              EnrollmentsCompanion.insert(
+            id: id,
+            schoolId: schoolId,
+            studentId: studentId,
+            enrollmentNumber: enrollmentNumber,
+            academicYear: academicYear,
+            className: className,
+            classGroup: classGroup,
+            enrollmentDate: enrollmentDate,
+            status: status,
+            createdAt: createdAt,
+            deletedAt: deletedAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$EnrollmentsTableProcessedTableManager = ProcessedTableManager<
+    _$LocalDatabase,
+    $EnrollmentsTable,
+    Enrollment,
+    $$EnrollmentsTableFilterComposer,
+    $$EnrollmentsTableOrderingComposer,
+    $$EnrollmentsTableAnnotationComposer,
+    $$EnrollmentsTableCreateCompanionBuilder,
+    $$EnrollmentsTableUpdateCompanionBuilder,
+    (
+      Enrollment,
+      BaseReferences<_$LocalDatabase, $EnrollmentsTable, Enrollment>
+    ),
+    Enrollment,
+    PrefetchHooks Function()>;
 
 class $LocalDatabaseManager {
   final _$LocalDatabase _db;
@@ -4402,4 +5006,6 @@ class $LocalDatabaseManager {
       $$GuardiansTableTableManager(_db, _db.guardians);
   $$StudentGuardiansTableTableManager get studentGuardians =>
       $$StudentGuardiansTableTableManager(_db, _db.studentGuardians);
+  $$EnrollmentsTableTableManager get enrollments =>
+      $$EnrollmentsTableTableManager(_db, _db.enrollments);
 }

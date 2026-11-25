@@ -7,11 +7,6 @@ class Students extends Table {
   DateTimeColumn get birthDate => dateTime().nullable()();
   TextColumn get gender => text().nullable()();
   
-  TextColumn get academicYear => text()();
-  TextColumn get className => text().nullable()();
-  TextColumn get classGroup => text().nullable()();
-  DateTimeColumn get enrollmentDate => dateTime()();
-  
   TextColumn get status => text().withDefault(const Constant('active'))();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();

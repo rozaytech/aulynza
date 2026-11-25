@@ -164,7 +164,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String confirmDeleteMessage(String name) {
-    return 'Tem a certeza que deseja eliminar $name? Esta acção pode ser revertida apenas por administradores.';
+    return 'Tem a certeza que deseja eliminar $name?';
   }
 
   @override
@@ -331,4 +331,19 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get printReceipt => 'Imprimir Recibo';
+
+  @override
+  String get newEnrollment => 'Nova Matrícula';
+
+  @override
+  String get selectStudent => 'Selecionar Aluno';
+
+  @override
+  String get colMatricula => 'Nº Matrícula';
+
+  @override
+  String get printDocument => 'Imprimir Documento';
+
+  @override
+  String get noEnrollmentsFound => 'Nenhuma matrícula registada.';
 }

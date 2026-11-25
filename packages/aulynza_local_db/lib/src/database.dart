@@ -9,15 +9,16 @@ import 'tables/students_table.dart';
 import 'tables/payments_table.dart';
 import 'tables/guardians_table.dart';
 import 'tables/student_guardians_table.dart';
+import 'tables/enrollments_table.dart';
 
 part 'database.g.dart';
 
-@DriftDatabase(tables: [AppMeta, Schools, Students, Payments, Guardians, StudentGuardians])
+@DriftDatabase(tables: [AppMeta, Schools, Students, Payments, Guardians, StudentGuardians, Enrollments])
 class LocalDatabase extends _$LocalDatabase {
   LocalDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(

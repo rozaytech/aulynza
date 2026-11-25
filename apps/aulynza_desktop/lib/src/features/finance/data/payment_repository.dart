@@ -55,10 +55,13 @@ class PaymentRepository {
     });
   }
 
-  // NOVO: Stream de todos os pagamentos com o nome do Aluno
-  Stream<List<({Payment payment, Student student})>> watchAllPaymentsWithStudent() {
+  Stream<List<({Payment payment, Student student, Enrollment? enrollment})>> watchAllPaymentsWithStudent() {
     final query = db.select(db.payments).join([
-      innerJoin(db.students, db.students.id.equalsExp(db.payments.studentId))
+      innerJoin(db.students, db.students.id.equalsExp(db.payments.studentId)),
+      leftOuterJoin(
+        db.enrollments,
+        db.enrollments.studentId.equalsExp(db.students.id) & db.enrollments.deletedAt.isNull(),
+      ),
     ])
       ..where(db.payments.deletedAt.isNull())
       ..orderBy([OrderingTerm.desc(db.payments.paymentDate)]);
@@ -68,12 +71,12 @@ class PaymentRepository {
         return (
           payment: row.readTable(db.payments),
           student: row.readTable(db.students),
+          enrollment: row.readTableOrNull(db.enrollments),
         );
       }).toList();
     });
   }
 
-  // NOVO: Stream do total geral recebido
   Stream<int> watchTotalRevenue() {
     final query = db.select(db.payments)
       ..where((t) => t.deletedAt.isNull());

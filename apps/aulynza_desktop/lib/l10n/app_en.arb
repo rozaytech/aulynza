@@ -50,7 +50,7 @@
   "colGuardian": "Guardian",
   "colActions": "Actions",
   "confirmDeleteTitle": "Delete",
-  "confirmDeleteMessage": "Are you sure you want to delete {name}? This action can only be undone by administrators.",
+  "confirmDeleteMessage": "Are you sure you want to delete {name}?",
   "yes": "Yes",
   "no": "No",
   "searchHint": "Search by name or guardian...",
@@ -104,5 +104,10 @@
   "selectGuardian": "Select Guardian",
   "relationship": "Relationship (Father, Mother...)",
   "noGuardiansFound": "No guardians registered.",
-  "printReceipt": "Print Receipt"
+  "printReceipt": "Print Receipt",
+  "newEnrollment": "New Enrollment",
+  "selectStudent": "Select Student",
+  "colMatricula": "Enrollment No.",
+  "printDocument": "Print Document",
+  "noEnrollmentsFound": "No enrollments registered."
 }

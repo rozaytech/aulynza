@@ -12,6 +12,7 @@ class ReceiptPdfService {
     required School school,
     required Student student,
     required Payment payment,
+    Enrollment? enrollment,
   }) async {
     final pdf = pw.Document();
 
@@ -27,12 +28,9 @@ class ReceiptPdfService {
     final dateFormat = DateFormat('dd/MM/yyyy HH:mm');
     final amountFormat = NumberFormat.currency(locale: 'pt_MZ', symbol: 'MT', decimalDigits: 2);
     final amount = payment.amountCents / 100;
-    
-    // Capturar o operador atual do sistema Windows para auditoria offline
     final operatorName = Platform.environment['USERNAME'] ?? 'Sistema';
 
-    // Cores corporativas formais
-    const primaryColor = PdfColor.fromInt(0xFF1E3A8A); // Azul Escuro
+    const primaryColor = PdfColor.fromInt(0xFF1E3A8A);
     const greyText = PdfColor.fromInt(0xFF64748B);
     const lightGrey = PdfColor.fromInt(0xFFF1F5F9);
     const darkText = PdfColor.fromInt(0xFF1E293B);
@@ -45,7 +43,6 @@ class ReceiptPdfService {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              // Cabeçalho: Logo e Dados da Escola
               pw.Row(
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
@@ -60,17 +57,12 @@ class ReceiptPdfService {
                     child: pw.Column(
                       crossAxisAlignment: pw.CrossAxisAlignment.start,
                       children: [
-                        pw.Text(
-                          school.name,
-                          style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold, color: primaryColor),
-                        ),
+                        pw.Text(school.name, style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold, color: primaryColor)),
                         pw.SizedBox(height: 4),
                         if (school.address != null && school.address!.isNotEmpty)
                           pw.Text(school.address!, style: pw.TextStyle(fontSize: 9, color: greyText)),
                         if (school.phone != null && school.phone!.isNotEmpty)
                           pw.Text('Tel: ${school.phone}', style: pw.TextStyle(fontSize: 9, color: greyText)),
-                        if (school.email != null && school.email!.isNotEmpty)
-                          pw.Text(school.email!, style: pw.TextStyle(fontSize: 9, color: greyText)),
                         if (school.nuit != null && school.nuit!.isNotEmpty)
                           pw.Text('NUIT: ${school.nuit}', style: pw.TextStyle(fontSize: 9, color: greyText)),
                       ],
@@ -78,28 +70,20 @@ class ReceiptPdfService {
                   ),
                 ],
               ),
-              
               pw.SizedBox(height: 16),
               pw.Container(height: 2, color: primaryColor),
               pw.SizedBox(height: 24),
 
-              // Título e Número do Recibo
               pw.Row(
                 mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: pw.CrossAxisAlignment.end,
                 children: [
-                  pw.Text(
-                    'RECIBO DE PAGAMENTO',
-                    style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold, color: darkText, letterSpacing: 1.2),
-                  ),
+                  pw.Text('RECIBO DE PAGAMENTO', style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold, color: darkText, letterSpacing: 1.2)),
                   pw.Column(
                     crossAxisAlignment: pw.CrossAxisAlignment.end,
                     children: [
                       pw.Text('Nº DOCUMENTO', style: pw.TextStyle(fontSize: 8, color: greyText)),
-                      pw.Text(
-                        payment.receiptNumber,
-                        style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold, color: darkText),
-                      ),
+                      pw.Text(payment.receiptNumber, style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold, color: darkText)),
                     ],
                   ),
                 ],
@@ -107,25 +91,30 @@ class ReceiptPdfService {
               
               pw.SizedBox(height: 24),
 
-              // Informação do Aluno em Grid
               pw.Container(
                 padding: const pw.EdgeInsets.all(12),
-                decoration: pw.BoxDecoration(
-                  color: lightGrey,
-                  borderRadius: const pw.BorderRadius.all(pw.Radius.circular(4)),
-                ),
+                decoration: pw.BoxDecoration(color: lightGrey, borderRadius: const pw.BorderRadius.all(pw.Radius.circular(4))),
                 child: pw.Column(
                   children: [
-                    _buildGridRow('Aluno', student.name, 'Classe / Turma', '${student.className ?? "-"} ${student.classGroup ?? ""}'.trim()),
+                    _buildGridRow(
+                      'Aluno', 
+                      student.name, 
+                      'Classe / Turma', 
+                      enrollment != null ? '${enrollment.className} ${enrollment.classGroup ?? ""}'.trim() : '-'
+                    ),
                     pw.SizedBox(height: 8),
-                    _buildGridRow('Ano Lectivo', student.academicYear, 'Data do Pagamento', dateFormat.format(payment.paymentDate)),
+                    _buildGridRow(
+                      'Ano Lectivo', 
+                      enrollment?.academicYear ?? '-', 
+                      'Data do Pagamento', 
+                      dateFormat.format(payment.paymentDate)
+                    ),
                   ],
                 ),
               ),
 
               pw.SizedBox(height: 24),
 
-              // Tabela de Detalhes do Pagamento
               pw.Text('DETALHES DO PAGAMENTO', style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold, color: greyText)),
               pw.SizedBox(height: 8),
               pw.Table(
@@ -133,22 +122,13 @@ class ReceiptPdfService {
                   bottom: pw.BorderSide(color: PdfColors.grey300, width: 1),
                   horizontalInside: pw.BorderSide(color: PdfColors.grey200, width: 1),
                 ),
-                columnWidths: {
-                  0: const pw.FlexColumnWidth(3),
-                  1: const pw.FlexColumnWidth(1),
-                },
+                columnWidths: {0: const pw.FlexColumnWidth(3), 1: const pw.FlexColumnWidth(1)},
                 children: [
                   pw.TableRow(
                     decoration: const pw.BoxDecoration(color: lightGrey),
                     children: [
-                      pw.Padding(
-                        padding: const pw.EdgeInsets.all(8),
-                        child: pw.Text('Descrição', style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold, color: darkText)),
-                      ),
-                      pw.Padding(
-                        padding: const pw.EdgeInsets.all(8),
-                        child: pw.Text('Valor', textAlign: pw.TextAlign.right, style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold, color: darkText)),
-                      ),
+                      pw.Padding(padding: const pw.EdgeInsets.all(8), child: pw.Text('Descrição', style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold, color: darkText))),
+                      pw.Padding(padding: const pw.EdgeInsets.all(8), child: pw.Text('Valor', textAlign: pw.TextAlign.right, style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold, color: darkText))),
                     ],
                   ),
                   pw.TableRow(
@@ -166,10 +146,7 @@ class ReceiptPdfService {
                           ],
                         ),
                       ),
-                      pw.Padding(
-                        padding: const pw.EdgeInsets.all(8),
-                        child: pw.Text(amountFormat.format(amount), textAlign: pw.TextAlign.right, style: pw.TextStyle(fontSize: 10, color: darkText)),
-                      ),
+                      pw.Padding(padding: const pw.EdgeInsets.all(8), child: pw.Text(amountFormat.format(amount), textAlign: pw.TextAlign.right, style: pw.TextStyle(fontSize: 10, color: darkText))),
                     ],
                   ),
                 ],
@@ -177,16 +154,12 @@ class ReceiptPdfService {
 
               pw.SizedBox(height: 16),
 
-              // Totalizador
               pw.Row(
                 mainAxisAlignment: pw.MainAxisAlignment.end,
                 children: [
                   pw.Container(
                     padding: const pw.EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-                    decoration: pw.BoxDecoration(
-                      color: primaryColor,
-                      borderRadius: const pw.BorderRadius.all(pw.Radius.circular(4)),
-                    ),
+                    decoration: pw.BoxDecoration(color: primaryColor, borderRadius: const pw.BorderRadius.all(pw.Radius.circular(4))),
                     child: pw.Row(
                       children: [
                         pw.Text('TOTAL PAGO', style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold, color: PdfColors.white)),
@@ -200,7 +173,6 @@ class ReceiptPdfService {
 
               pw.Spacer(),
 
-              // Rodapé: Data de emissão e Assinatura
               pw.Row(
                 mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: pw.CrossAxisAlignment.end,

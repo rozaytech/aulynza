@@ -18,14 +18,9 @@ class AddStudentDialog extends ConsumerStatefulWidget {
 
 class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
   final _nameController = TextEditingController();
-  final _yearController = TextEditingController();
-  final _classController = TextEditingController();
-  final _groupController = TextEditingController();
-  
   String? _selectedGuardianId;
   String _gender = 'M';
   DateTime? _birthDate;
-  DateTime _enrollmentDate = DateTime.now();
   bool _isLoading = false;
 
   bool get isEditing => widget.studentToEdit != null;
@@ -36,14 +31,8 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
     if (isEditing) {
       final s = widget.studentToEdit!;
       _nameController.text = s.name;
-      _yearController.text = s.academicYear;
-      _classController.text = s.className ?? '';
-      _groupController.text = s.classGroup ?? '';
       _gender = s.gender ?? 'M';
       _birthDate = s.birthDate;
-      _enrollmentDate = s.enrollmentDate;
-    } else {
-      _yearController.text = DateTime.now().year.toString();
     }
   }
 
@@ -64,9 +53,6 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
           name: name,
           birthDate: _birthDate,
           gender: _gender,
-          academicYear: _yearController.text.trim(),
-          className: _classController.text.trim(),
-          classGroup: _groupController.text.trim(),
           guardianId: _selectedGuardianId,
         );
       } else {
@@ -75,10 +61,6 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
           name: name,
           birthDate: _birthDate,
           gender: _gender,
-          academicYear: _yearController.text.trim(),
-          className: _classController.text.trim(),
-          classGroup: _groupController.text.trim(),
-          enrollmentDate: _enrollmentDate,
           guardianId: _selectedGuardianId,
         );
       }
@@ -86,9 +68,7 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
       if (mounted) Navigator.of(context).pop();
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Erro ao guardar: $e')),
-        );
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Erro ao guardar: $e')));
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -98,9 +78,6 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
   @override
   void dispose() {
     _nameController.dispose();
-    _yearController.dispose();
-    _classController.dispose();
-    _groupController.dispose();
     super.dispose();
   }
 
@@ -113,7 +90,7 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
     return AlertDialog(
       title: Text(isEditing ? l10n.editStudent : l10n.addStudent),
       content: SizedBox(
-        width: 600,
+        width: 500,
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -151,16 +128,6 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
                       onChanged: (v) => setState(() => _gender = v!),
                     ),
                   ),
-                ],
-              ),
-              const SizedBox(height: 24),
-              Row(
-                children: [
-                  Expanded(child: TextField(controller: _yearController, decoration: InputDecoration(labelText: l10n.academicYear, border: const OutlineInputBorder()))),
-                  const SizedBox(width: 16),
-                  Expanded(child: TextField(controller: _classController, decoration: InputDecoration(labelText: l10n.className, border: const OutlineInputBorder()))),
-                  const SizedBox(width: 16),
-                  Expanded(child: TextField(controller: _groupController, decoration: InputDecoration(labelText: l10n.classGroup, border: const OutlineInputBorder()))),
                 ],
               ),
               const SizedBox(height: 16),

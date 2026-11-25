@@ -7,3 +7,4 @@ export 'src/tables/students_table.dart';
 export 'src/tables/payments_table.dart';
 export 'src/tables/guardians_table.dart';
 export 'src/tables/student_guardians_table.dart';
+export 'src/tables/enrollments_table.dart';

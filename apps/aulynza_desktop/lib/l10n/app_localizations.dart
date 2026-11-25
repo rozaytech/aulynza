@@ -401,7 +401,7 @@ abstract class AppLocalizations {
   /// No description provided for @confirmDeleteMessage.
   ///
   /// In pt, this message translates to:
-  /// **'Tem a certeza que deseja eliminar {name}? Esta acção pode ser revertida apenas por administradores.'**
+  /// **'Tem a certeza que deseja eliminar {name}?'**
   String confirmDeleteMessage(String name);
 
   /// No description provided for @yes.
@@ -727,6 +727,36 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Imprimir Recibo'**
   String get printReceipt;
+
+  /// No description provided for @newEnrollment.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova Matrícula'**
+  String get newEnrollment;
+
+  /// No description provided for @selectStudent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecionar Aluno'**
+  String get selectStudent;
+
+  /// No description provided for @colMatricula.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nº Matrícula'**
+  String get colMatricula;
+
+  /// No description provided for @printDocument.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imprimir Documento'**
+  String get printDocument;
+
+  /// No description provided for @noEnrollmentsFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma matrícula registada.'**
+  String get noEnrollmentsFound;
 }
 
 class _AppLocalizationsDelegate

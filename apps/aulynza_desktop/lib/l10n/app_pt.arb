@@ -50,7 +50,7 @@
   "colGuardian": "Encarregado",
   "colActions": "Acções",
   "confirmDeleteTitle": "Eliminar",
-  "confirmDeleteMessage": "Tem a certeza que deseja eliminar {name}? Esta acção pode ser revertida apenas por administradores.",
+  "confirmDeleteMessage": "Tem a certeza que deseja eliminar {name}?",
   "@confirmDeleteMessage": {
     "placeholders": {
       "name": {
@@ -118,5 +118,10 @@
   "selectGuardian": "Selecionar Encarregado",
   "relationship": "Parentesco (Pai, Mãe, Tio...)",
   "noGuardiansFound": "Nenhum encarregado registado.",
-  "printReceipt": "Imprimir Recibo"
+  "printReceipt": "Imprimir Recibo",
+  "newEnrollment": "Nova Matrícula",
+  "selectStudent": "Selecionar Aluno",
+  "colMatricula": "Nº Matrícula",
+  "printDocument": "Imprimir Documento",
+  "noEnrollmentsFound": "Nenhuma matrícula registada."
 }
