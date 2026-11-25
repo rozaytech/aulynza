@@ -1,6 +1,7 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart'; // Import necessário
+import 'package:go_router/go_router.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
 import '../data/school_repository.dart';
 import '../../../providers/database_provider.dart';
@@ -17,6 +18,23 @@ class _SetupPageState extends ConsumerState<SetupPage> {
   final _nameController = TextEditingController();
   final _codeController = TextEditingController();
   bool _isLoading = false;
+  String _quote = '';
+
+  final List<String> _quotes = [
+    "A educação é a arma mais poderosa que você pode usar para mudar o mundo. - Nelson Mandela",
+    "Educar é semear com sabedoria e colher com paciência. - Augusto Cury",
+    "O sucesso escolar não é apenas sobre notas, é sobre preparar a próxima geração para o futuro.",
+    "Investir na educação é construir uma nação próspera.",
+    "Cada criança que aprende é um passo em direção a um futuro melhor.",
+    "A verdadeira educação consiste em pôr a descoberto o melhor de cada um.",
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    final random = Random();
+    _quote = _quotes[random.nextInt(_quotes.length)];
+  }
 
   @override
   void dispose() {
@@ -44,7 +62,7 @@ class _SetupPageState extends ConsumerState<SetupPage> {
       await repo.createSchool(name, code);
       
       ref.invalidate(hasSchoolProvider);
-      if (mounted) context.go('/dashboard'); // Redirecionamento forçado
+      if (mounted) context.go('/dashboard');
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -58,13 +76,15 @@ class _SetupPageState extends ConsumerState<SetupPage> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
       body: Center(
         child: Container(
           width: 500,
           padding: const EdgeInsets.all(32),
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: isDark ? const Color(0xFF1E293B) : AppColors.surface,
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
@@ -119,6 +139,17 @@ class _SetupPageState extends ConsumerState<SetupPage> {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Text('Concluir Configuração'),
+              ),
+              const SizedBox(height: 32),
+              // Frase Motivacional
+              Text(
+                _quote,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: AppColors.secondary,
+                  fontStyle: FontStyle.italic,
+                  fontSize: 13,
+                ),
               ),
             ],
           ),

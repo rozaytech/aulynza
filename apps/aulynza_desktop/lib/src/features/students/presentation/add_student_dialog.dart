@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:aulynza_ui/aulynza_ui.dart'; // IMPORT ADICIONADO
 import 'package:aulynza_local_db/aulynza_local_db.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import '../../../providers/database_provider.dart';
@@ -18,6 +19,8 @@ class AddStudentDialog extends ConsumerStatefulWidget {
 
 class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
   final _nameController = TextEditingController();
+  final _guardianController = TextEditingController();
+  
   String? _selectedGuardianId;
   String _gender = 'M';
   DateTime? _birthDate;
@@ -75,9 +78,87 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
     }
   }
 
+  void _showGuardianSearchDialog(List<Guardian> guardians) {
+    final searchController = TextEditingController();
+    
+    showDialog(
+      context: context,
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (context, setSearchState) {
+            final filteredGuardians = guardians
+                .where((g) => g.name.toLowerCase().contains(searchController.text.toLowerCase()))
+                .toList();
+
+            return AlertDialog(
+              title: Text(AppLocalizations.of(context)!.selectGuardian),
+              content: SizedBox(
+                width: 400,
+                height: 400,
+                child: Column(
+                  children: [
+                    TextField(
+                      controller: searchController,
+                      autofocus: true,
+                      decoration: InputDecoration(
+                        hintText: AppLocalizations.of(context)!.searchHint,
+                        prefixIcon: const Icon(Icons.search),
+                        border: const OutlineInputBorder(),
+                        isDense: true,
+                      ),
+                      onChanged: (val) => setSearchState(() {}),
+                    ),
+                    const SizedBox(height: 16),
+                    Expanded(
+                      child: ListView.builder(
+                        itemCount: filteredGuardians.length + 1,
+                        itemBuilder: (context, index) {
+                          if (index == 0) {
+                            return ListTile(
+                              leading: const Icon(Icons.person_off),
+                              title: const Text('- Nenhum -'),
+                              onTap: () {
+                                setState(() {
+                                  _selectedGuardianId = null;
+                                  _guardianController.text = '';
+                                });
+                                Navigator.pop(ctx);
+                              },
+                            );
+                          }
+                          final g = filteredGuardians[index - 1];
+                          return ListTile(
+                            leading: CircleAvatar(
+                              backgroundColor: AppColors.primary.withValues(alpha: 0.1),
+                              child: Text(g.name.substring(0, 1).toUpperCase(), style: const TextStyle(fontSize: 12, color: AppColors.primary)),
+                            ),
+                            title: Text(g.name),
+                            subtitle: Text(g.phone ?? 'Sem contacto'),
+                            onTap: () {
+                              setState(() {
+                                _selectedGuardianId = g.id;
+                                _guardianController.text = g.name;
+                              });
+                              Navigator.pop(ctx);
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
   @override
   void dispose() {
     _nameController.dispose();
+    _guardianController.dispose();
     super.dispose();
   }
 
@@ -135,14 +216,24 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
                 stream: guardianRepo.watchAllGuardians(),
                 builder: (context, snapshot) {
                   final guardians = snapshot.data ?? [];
-                  return DropdownButtonFormField<String>(
-                    initialValue: _selectedGuardianId,
-                    decoration: InputDecoration(labelText: l10n.selectGuardian, border: const OutlineInputBorder()),
-                    items: [
-                      const DropdownMenuItem(value: null, child: Text('- Nenhum -')),
-                      ...guardians.map((g) => DropdownMenuItem(value: g.id, child: Text(g.name))),
-                    ],
-                    onChanged: (v) => setState(() => _selectedGuardianId = v),
+                  
+                  // Preenche o controlador se estiver a editar e o aluno já tiver encarregado
+                  if (isEditing && _selectedGuardianId == null && guardians.isNotEmpty) {
+                    final studentGuardian = guardians.where((g) => g.id == _selectedGuardianId).firstOrNull;
+                    if (studentGuardian != null) {
+                      _guardianController.text = studentGuardian.name;
+                    }
+                  }
+
+                  return TextFormField(
+                    controller: _guardianController,
+                    readOnly: true,
+                    decoration: InputDecoration(
+                      labelText: l10n.selectGuardian,
+                      border: const OutlineInputBorder(),
+                      suffixIcon: const Icon(Icons.search),
+                    ),
+                    onTap: () => _showGuardianSearchDialog(guardians),
                   );
                 },
               ),
