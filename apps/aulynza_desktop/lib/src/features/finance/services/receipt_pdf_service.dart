@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -37,7 +36,6 @@ class ReceiptPdfService {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              // Cabeçalho com logotipo e dados da escola
               pw.Row(
                 children: [
                   if (logoImage != null)
@@ -123,7 +121,6 @@ class ReceiptPdfService {
       ),
     );
 
-    // Salvar na pasta Aulynza Docs/Recibos
     final docsDir = await getApplicationDocumentsDirectory();
     final aulynzaDocsDir = Directory(p.join(docsDir.path, 'Aulynza Docs'));
     final receiptsDir = Directory(p.join(aulynzaDocsDir.path, 'Recibos'));
@@ -138,7 +135,6 @@ class ReceiptPdfService {
     
     await file.writeAsBytes(await pdf.save());
 
-    // Abrir diálogo de impressão
     await Printing.layoutPdf(
       onLayout: (format) async => pdf.save(),
       name: 'Recibo ${payment.receiptNumber}',

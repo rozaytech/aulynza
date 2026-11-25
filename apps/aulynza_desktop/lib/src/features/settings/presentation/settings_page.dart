@@ -67,13 +67,12 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   Future<void> _pickLogo() async {
     if (_school == null) return;
 
-    FilePickerResult? result = await FilePicker.platform.pickFiles(
+    final PlatformFile? file = await FilePicker.pickFile(
       type: FileType.image,
-      allowMultiple: false,
     );
 
-    if (result != null && result.files.single.path != null) {
-      final sourceFile = File(result.files.single.path!);
+    if (file != null && file.path != null) {
+      final sourceFile = File(file.path!);
       final appDir = await getApplicationDocumentsDirectory();
       final fileName = 'logo_${DateTime.now().millisecondsSinceEpoch}${p.extension(sourceFile.path)}';
       final destFile = File(p.join(appDir.path, fileName));
@@ -197,7 +196,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           key: _formKey,
           child: TabBarView(
             children: [
-              // TAB 1: DADOS GERAIS
               SingleChildScrollView(
                 padding: const EdgeInsets.all(32),
                 child: Column(
@@ -206,7 +204,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // LOGOTIPO
                         InkWell(
                           onTap: _pickLogo,
                           borderRadius: BorderRadius.circular(16),
@@ -321,8 +318,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   ],
                 ),
               ),
-
-              // TAB 2: ACADÉMICO
               SingleChildScrollView(
                 padding: const EdgeInsets.all(32),
                 child: Column(
@@ -350,8 +345,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   ],
                 ),
               ),
-
-              // TAB 3: FINANCEIRO
               SingleChildScrollView(
                 padding: const EdgeInsets.all(32),
                 child: Column(

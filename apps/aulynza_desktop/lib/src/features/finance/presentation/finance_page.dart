@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
-import 'package:aulynza_local_db/aulynza_local_db.dart';
 import '../../../providers/database_provider.dart';
 import '../../../providers/school_provider.dart';
 import '../data/payment_repository.dart';
@@ -141,11 +140,8 @@ class FinancePage extends ConsumerWidget {
                                 icon: const Icon(Icons.print_outlined, size: 20, color: AppColors.primary),
                                 tooltip: l10n.printReceipt,
                                 onPressed: () async {
-                                  final school = await schoolAsync.when(
-                                    data: (s) => s,
-                                    loading: () => null,
-                                    error: (_, __) => null,
-                                  );
+                                  // Correção aqui: Lendo o valor do AsyncValue
+                                  final school = schoolAsync.valueOrNull;
                                   if (school == null) return;
                                   final service = ReceiptPdfService();
                                   await service.generateAndPrint(
