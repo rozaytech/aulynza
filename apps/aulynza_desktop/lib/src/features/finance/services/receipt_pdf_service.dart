@@ -27,6 +27,9 @@ class ReceiptPdfService {
     final dateFormat = DateFormat('dd/MM/yyyy HH:mm');
     final amountFormat = NumberFormat.currency(locale: 'pt_MZ', symbol: 'MT', decimalDigits: 2);
     final amount = payment.amountCents / 100;
+    
+    // Capturar o operador atual do sistema Windows para auditoria offline
+    final operatorName = Platform.environment['USERNAME'] ?? 'Sistema';
 
     // Cores corporativas formais
     const primaryColor = PdfColor.fromInt(0xFF1E3A8A); // Azul Escuro
@@ -215,6 +218,8 @@ class ReceiptPdfService {
                       pw.Container(width: 140, height: 1, color: PdfColors.grey400),
                       pw.SizedBox(height: 4),
                       pw.Text('Assinatura do Responsável', style: pw.TextStyle(fontSize: 8, color: greyText)),
+                      pw.SizedBox(height: 2),
+                      pw.Text('Operador: $operatorName', style: pw.TextStyle(fontSize: 7, color: PdfColors.grey500)),
                     ],
                   ),
                 ],
@@ -225,7 +230,6 @@ class ReceiptPdfService {
       ),
     );
 
-    // Salvar na pasta Aulynza Docs/Recibos
     final docsDir = await getApplicationDocumentsDirectory();
     final aulynzaDocsDir = Directory(p.join(docsDir.path, 'Aulynza Docs'));
     final receiptsDir = Directory(p.join(aulynzaDocsDir.path, 'Recibos'));
@@ -240,7 +244,6 @@ class ReceiptPdfService {
     
     await file.writeAsBytes(await pdf.save());
 
-    // Abrir diálogo de impressão
     await Printing.layoutPdf(
       onLayout: (format) async => pdf.save(),
       name: 'Recibo ${payment.receiptNumber}',
