@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:aulynza_ui/aulynza_ui.dart'; // IMPORT ADICIONADO
 import 'package:aulynza_local_db/aulynza_local_db.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import '../../../providers/database_provider.dart';
@@ -19,11 +18,14 @@ class AddStudentDialog extends ConsumerStatefulWidget {
 
 class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
   final _nameController = TextEditingController();
-  final _guardianController = TextEditingController();
+  final _yearController = TextEditingController();
+  final _classController = TextEditingController();
+  final _groupController = TextEditingController();
   
   String? _selectedGuardianId;
   String _gender = 'M';
   DateTime? _birthDate;
+  DateTime _enrollmentDate = DateTime.now();
   bool _isLoading = false;
 
   bool get isEditing => widget.studentToEdit != null;
@@ -34,8 +36,14 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
     if (isEditing) {
       final s = widget.studentToEdit!;
       _nameController.text = s.name;
+      _yearController.text = s.academicYear;
+      _classController.text = s.className ?? '';
+      _groupController.text = s.classGroup ?? '';
       _gender = s.gender ?? 'M';
       _birthDate = s.birthDate;
+      _enrollmentDate = s.enrollmentDate;
+    } else {
+      _yearController.text = DateTime.now().year.toString();
     }
   }
 
@@ -56,6 +64,9 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
           name: name,
           birthDate: _birthDate,
           gender: _gender,
+          academicYear: _yearController.text.trim(), // Passado corretamente
+          className: _classController.text.trim(),
+          classGroup: _groupController.text.trim(),
           guardianId: _selectedGuardianId,
         );
       } else {
@@ -64,6 +75,10 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
           name: name,
           birthDate: _birthDate,
           gender: _gender,
+          academicYear: _yearController.text.trim(),
+          className: _classController.text.trim(),
+          classGroup: _groupController.text.trim(),
+          enrollmentDate: _enrollmentDate,
           guardianId: _selectedGuardianId,
         );
       }
@@ -71,94 +86,21 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
       if (mounted) Navigator.of(context).pop();
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Erro ao guardar: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Erro ao guardar: $e')),
+        );
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
   }
 
-  void _showGuardianSearchDialog(List<Guardian> guardians) {
-    final searchController = TextEditingController();
-    
-    showDialog(
-      context: context,
-      builder: (ctx) {
-        return StatefulBuilder(
-          builder: (context, setSearchState) {
-            final filteredGuardians = guardians
-                .where((g) => g.name.toLowerCase().contains(searchController.text.toLowerCase()))
-                .toList();
-
-            return AlertDialog(
-              title: Text(AppLocalizations.of(context)!.selectGuardian),
-              content: SizedBox(
-                width: 400,
-                height: 400,
-                child: Column(
-                  children: [
-                    TextField(
-                      controller: searchController,
-                      autofocus: true,
-                      decoration: InputDecoration(
-                        hintText: AppLocalizations.of(context)!.searchHint,
-                        prefixIcon: const Icon(Icons.search),
-                        border: const OutlineInputBorder(),
-                        isDense: true,
-                      ),
-                      onChanged: (val) => setSearchState(() {}),
-                    ),
-                    const SizedBox(height: 16),
-                    Expanded(
-                      child: ListView.builder(
-                        itemCount: filteredGuardians.length + 1,
-                        itemBuilder: (context, index) {
-                          if (index == 0) {
-                            return ListTile(
-                              leading: const Icon(Icons.person_off),
-                              title: const Text('- Nenhum -'),
-                              onTap: () {
-                                setState(() {
-                                  _selectedGuardianId = null;
-                                  _guardianController.text = '';
-                                });
-                                Navigator.pop(ctx);
-                              },
-                            );
-                          }
-                          final g = filteredGuardians[index - 1];
-                          return ListTile(
-                            leading: CircleAvatar(
-                              backgroundColor: AppColors.primary.withValues(alpha: 0.1),
-                              child: Text(g.name.substring(0, 1).toUpperCase(), style: const TextStyle(fontSize: 12, color: AppColors.primary)),
-                            ),
-                            title: Text(g.name),
-                            subtitle: Text(g.phone ?? 'Sem contacto'),
-                            onTap: () {
-                              setState(() {
-                                _selectedGuardianId = g.id;
-                                _guardianController.text = g.name;
-                              });
-                              Navigator.pop(ctx);
-                            },
-                          );
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        );
-      },
-    );
-  }
-
   @override
   void dispose() {
     _nameController.dispose();
-    _guardianController.dispose();
+    _yearController.dispose();
+    _classController.dispose();
+    _groupController.dispose();
     super.dispose();
   }
 
@@ -171,7 +113,7 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
     return AlertDialog(
       title: Text(isEditing ? l10n.editStudent : l10n.addStudent),
       content: SizedBox(
-        width: 500,
+        width: 600,
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -211,29 +153,29 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
                   ),
                 ],
               ),
+              const SizedBox(height: 24),
+              Row(
+                children: [
+                  Expanded(child: TextField(controller: _yearController, decoration: InputDecoration(labelText: l10n.academicYear, border: const OutlineInputBorder()))),
+                  const SizedBox(width: 16),
+                  Expanded(child: TextField(controller: _classController, decoration: InputDecoration(labelText: l10n.className, border: const OutlineInputBorder()))),
+                  const SizedBox(width: 16),
+                  Expanded(child: TextField(controller: _groupController, decoration: InputDecoration(labelText: l10n.classGroup, border: const OutlineInputBorder()))),
+                ],
+              ),
               const SizedBox(height: 16),
               StreamBuilder<List<Guardian>>(
                 stream: guardianRepo.watchAllGuardians(),
                 builder: (context, snapshot) {
                   final guardians = snapshot.data ?? [];
-                  
-                  // Preenche o controlador se estiver a editar e o aluno já tiver encarregado
-                  if (isEditing && _selectedGuardianId == null && guardians.isNotEmpty) {
-                    final studentGuardian = guardians.where((g) => g.id == _selectedGuardianId).firstOrNull;
-                    if (studentGuardian != null) {
-                      _guardianController.text = studentGuardian.name;
-                    }
-                  }
-
-                  return TextFormField(
-                    controller: _guardianController,
-                    readOnly: true,
-                    decoration: InputDecoration(
-                      labelText: l10n.selectGuardian,
-                      border: const OutlineInputBorder(),
-                      suffixIcon: const Icon(Icons.search),
-                    ),
-                    onTap: () => _showGuardianSearchDialog(guardians),
+                  return DropdownButtonFormField<String>(
+                    initialValue: _selectedGuardianId,
+                    decoration: InputDecoration(labelText: l10n.selectGuardian, border: const OutlineInputBorder()),
+                    items: [
+                      const DropdownMenuItem(value: null, child: Text('- Nenhum -')),
+                      ...guardians.map((g) => DropdownMenuItem(value: g.id, child: Text(g.name))),
+                    ],
+                    onChanged: (v) => setState(() => _selectedGuardianId = v),
                   );
                 },
               ),

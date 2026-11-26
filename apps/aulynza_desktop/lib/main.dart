@@ -9,8 +9,8 @@ import 'src/features/setup/presentation/setup_page.dart';
 import 'src/features/setup/setup_provider.dart';
 import 'src/features/dashboard/presentation/dashboard_page.dart';
 import 'src/features/students/presentation/students_page.dart';
+import 'src/features/enrollments/presentation/enrollments_page.dart'; // Import restaurado
 import 'src/features/guardians/presentation/guardians_page.dart';
-import 'src/features/enrollments/presentation/enrollments_page.dart';
 import 'src/features/finance/presentation/finance_page.dart';
 import 'src/features/settings/presentation/settings_page.dart';
 import 'src/shared/layouts/main_layout.dart';
@@ -48,46 +48,19 @@ class AulynzaDesktopApp extends ConsumerWidget {
             path: '/',
             redirect: (context, state) {
               final hasSchool = hasSchoolAsync.valueOrNull ?? false;
-              if (!hasSchool) return '/setup';
-              return '/dashboard';
+              return !hasSchool ? '/setup' : '/dashboard';
             },
           ),
-          GoRoute(
-            path: '/setup',
-            builder: (context, state) => const SetupPage(),
-          ),
+          GoRoute(path: '/setup', builder: (context, state) => const SetupPage()),
           ShellRoute(
-            builder: (context, state, child) {
-              return MainLayout(
-                location: state.uri.path,
-                child: child,
-              );
-            },
+            builder: (context, state, child) => MainLayout(location: state.uri.path, child: child),
             routes: [
-              GoRoute(
-                path: '/dashboard',
-                builder: (context, state) => const DashboardPage(),
-              ),
-              GoRoute(
-                path: '/students',
-                builder: (context, state) => const StudentsPage(),
-              ),
-              GoRoute(
-                path: '/guardians',
-                builder: (context, state) => const GuardiansPage(),
-              ),
-              GoRoute(
-                path: '/enrollments',
-                builder: (context, state) => const EnrollmentsPage(), // ROTA CORRIGIDA AQUI
-              ),
-              GoRoute(
-                path: '/finance',
-                builder: (context, state) => const FinancePage(),
-              ),
-              GoRoute(
-                path: '/settings',
-                builder: (context, state) => const SettingsPage(),
-              ),
+              GoRoute(path: '/dashboard', builder: (context, state) => const DashboardPage()),
+              GoRoute(path: '/students', builder: (context, state) => const StudentsPage()),
+              GoRoute(path: '/enrollments', builder: (context, state) => const EnrollmentsPage()), // Rota restaurada
+              GoRoute(path: '/guardians', builder: (context, state) => const GuardiansPage()),
+              GoRoute(path: '/finance', builder: (context, state) => const FinancePage()),
+              GoRoute(path: '/settings', builder: (context, state) => const SettingsPage()),
             ],
           ),
         ],

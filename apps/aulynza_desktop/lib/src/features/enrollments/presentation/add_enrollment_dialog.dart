@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import 'package:aulynza_local_db/aulynza_local_db.dart';
+import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import '../../../providers/database_provider.dart';
 import '../../students/data/student_repository.dart';
 import '../data/enrollment_repository.dart';
@@ -16,10 +16,10 @@ class AddEnrollmentDialog extends ConsumerStatefulWidget {
 }
 
 class _AddEnrollmentDialogState extends ConsumerState<AddEnrollmentDialog> {
+  String? _selectedStudentId;
   final _yearController = TextEditingController();
   final _classController = TextEditingController();
   final _groupController = TextEditingController();
-  String? _selectedStudentId;
   bool _isLoading = false;
 
   @override
@@ -28,10 +28,18 @@ class _AddEnrollmentDialogState extends ConsumerState<AddEnrollmentDialog> {
     _yearController.text = DateTime.now().year.toString();
   }
 
+  @override
+  void dispose() {
+    _yearController.dispose();
+    _classController.dispose();
+    _groupController.dispose();
+    super.dispose();
+  }
+
   Future<void> _save() async {
     if (_selectedStudentId == null || _classController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Selecione um aluno e indique a classe.')),
+        const SnackBar(content: Text('Selecione o aluno e indique a classe.')),
       );
       return;
     }
@@ -41,31 +49,22 @@ class _AddEnrollmentDialogState extends ConsumerState<AddEnrollmentDialog> {
     try {
       final db = ref.read(databaseProvider);
       final repo = EnrollmentRepository(db);
-      
-      await repo.createEnrollment(
+      await repo.addEnrollment(
         schoolId: widget.schoolId,
         studentId: _selectedStudentId!,
         academicYear: _yearController.text.trim(),
         className: _classController.text.trim(),
         classGroup: _groupController.text.trim(),
+        enrollmentDate: DateTime.now(),
       );
-      
       if (mounted) Navigator.of(context).pop();
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Erro: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Erro ao guardar: $e')));
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
-  }
-
-  @override
-  void dispose() {
-    _yearController.dispose();
-    _classController.dispose();
-    _groupController.dispose();
-    super.dispose();
   }
 
   @override
@@ -78,34 +77,32 @@ class _AddEnrollmentDialogState extends ConsumerState<AddEnrollmentDialog> {
       title: Text(l10n.newEnrollment),
       content: SizedBox(
         width: 500,
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              StreamBuilder<List<Student>>(
-                stream: studentRepo.watchAllStudents(),
-                builder: (context, snapshot) {
-                  final students = snapshot.data ?? [];
-                  return DropdownButtonFormField<String>(
-                    initialValue: _selectedStudentId,
-                    decoration: InputDecoration(labelText: l10n.selectStudent, border: const OutlineInputBorder()),
-                    items: students.map((s) => DropdownMenuItem(value: s.id, child: Text(s.name))).toList(),
-                    onChanged: (v) => setState(() => _selectedStudentId = v),
-                  );
-                },
-              ),
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  Expanded(child: TextField(controller: _yearController, decoration: InputDecoration(labelText: l10n.academicYear, border: const OutlineInputBorder()))),
-                  const SizedBox(width: 16),
-                  Expanded(child: TextField(controller: _classController, decoration: InputDecoration(labelText: l10n.className, border: const OutlineInputBorder()))),
-                  const SizedBox(width: 16),
-                  Expanded(child: TextField(controller: _groupController, decoration: InputDecoration(labelText: l10n.classGroup, border: const OutlineInputBorder()))),
-                ],
-              ),
-            ],
-          ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            StreamBuilder<List<({Student student, Guardian? guardian})>>(
+              stream: studentRepo.watchAllStudentsWithGuardians(),
+              builder: (context, snapshot) {
+                final records = snapshot.data ?? [];
+                return DropdownButtonFormField<String>(
+                  initialValue: _selectedStudentId,
+                  decoration: InputDecoration(labelText: l10n.selectStudent, border: const OutlineInputBorder()),
+                  items: records.map((r) => DropdownMenuItem(value: r.student.id, child: Text(r.student.name))).toList(),
+                  onChanged: (v) => setState(() => _selectedStudentId = v),
+                );
+              },
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(child: TextField(controller: _yearController, decoration: InputDecoration(labelText: l10n.academicYear, border: const OutlineInputBorder()))),
+                const SizedBox(width: 16),
+                Expanded(child: TextField(controller: _classController, decoration: InputDecoration(labelText: l10n.className, border: const OutlineInputBorder()))),
+                const SizedBox(width: 16),
+                Expanded(child: TextField(controller: _groupController, decoration: InputDecoration(labelText: l10n.classGroup, border: const OutlineInputBorder()))),
+              ],
+            ),
+          ],
         ),
       ),
       actions: [

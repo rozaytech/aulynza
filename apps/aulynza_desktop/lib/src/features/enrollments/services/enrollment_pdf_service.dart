@@ -11,134 +11,97 @@ class EnrollmentPdfService {
   Future<void> generateAndPrint({
     required School school,
     required Student student,
+    Guardian? guardian,
     required Enrollment enrollment,
   }) async {
     final pdf = pw.Document();
+
+    final font = await PdfGoogleFonts.openSansRegular();
+    final fontBold = await PdfGoogleFonts.openSansBold();
+    final theme = pw.ThemeData.withFont(base: font, bold: fontBold);
 
     pw.MemoryImage? logoImage;
     if (school.logoPath != null && school.logoPath!.isNotEmpty) {
       final logoFile = File(school.logoPath!);
       if (await logoFile.exists()) {
-        logoImage = pw.MemoryImage(await logoFile.readAsBytes());
+        final logoBytes = await logoFile.readAsBytes();
+        logoImage = pw.MemoryImage(logoBytes);
       }
     }
 
-    final dateFormat = DateFormat('dd/MM/yyyy');
-    final operatorName = Platform.environment['USERNAME'] ?? 'Sistema';
-
-    const primaryColor = PdfColor.fromInt(0xFF1E3A8A);
-    const greyText = PdfColor.fromInt(0xFF64748B);
-    const lightGrey = PdfColor.fromInt(0xFFF1F5F9);
-    const darkText = PdfColor.fromInt(0xFF1E293B);
+    final dateFormat = DateFormat('dd/MM/yyyy HH:mm');
+    final birthDateStr = student.birthDate != null ? DateFormat('dd/MM/yyyy').format(student.birthDate!) : 'Não informada';
 
     pdf.addPage(
       pw.Page(
         pageFormat: PdfPageFormat.a4,
-        margin: const pw.EdgeInsets.all(48),
+        margin: const pw.EdgeInsets.all(32),
+        theme: theme,
         build: (context) {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
               pw.Row(
-                crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
                   if (logoImage != null)
                     pw.Container(
-                      width: 70,
-                      height: 70,
-                      margin: const pw.EdgeInsets.only(right: 20),
+                      width: 64,
+                      height: 64,
+                      margin: const pw.EdgeInsets.only(right: 16),
                       child: pw.Image(logoImage, fit: pw.BoxFit.contain),
                     ),
                   pw.Expanded(
                     child: pw.Column(
                       crossAxisAlignment: pw.CrossAxisAlignment.start,
                       children: [
-                        pw.Text(school.name, style: pw.TextStyle(fontSize: 20, fontWeight: pw.FontWeight.bold, color: primaryColor)),
-                        pw.SizedBox(height: 4),
+                        pw.Text(school.name, style: pw.TextStyle(font: fontBold, fontSize: 18)),
+                        if (school.code != null && school.code!.isNotEmpty)
+                          pw.Text('Código: ${school.code}', style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700)),
                         if (school.address != null && school.address!.isNotEmpty)
-                          pw.Text(school.address!, style: pw.TextStyle(fontSize: 10, color: greyText)),
+                          pw.Text(school.address!, style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700)),
                         if (school.phone != null && school.phone!.isNotEmpty)
-                          pw.Text('Tel: ${school.phone}', style: pw.TextStyle(fontSize: 10, color: greyText)),
+                          pw.Text('Tel: ${school.phone}', style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700)),
                         if (school.nuit != null && school.nuit!.isNotEmpty)
-                          pw.Text('NUIT: ${school.nuit}', style: pw.TextStyle(fontSize: 10, color: greyText)),
+                          pw.Text('NUIT: ${school.nuit}', style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700)),
                       ],
                     ),
                   ),
                 ],
               ),
-              pw.SizedBox(height: 24),
-              pw.Container(height: 2, color: primaryColor),
-              pw.SizedBox(height: 40),
-              
+              pw.Divider(height: 32, thickness: 1.5, color: PdfColors.grey400),
               pw.Center(
-                child: pw.Text('COMPROVATIVO DE MATRÍCULA', style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold, color: darkText, letterSpacing: 1.5)),
+                child: pw.Text('COMPROVATIVO DE MATRÍCULA', style: pw.TextStyle(font: fontBold, fontSize: 18)),
               ),
-              pw.SizedBox(height: 8),
+              pw.SizedBox(height: 4),
               pw.Center(
-                child: pw.Text('Nº ${enrollment.enrollmentNumber}', style: pw.TextStyle(fontSize: 12, color: greyText, fontWeight: pw.FontWeight.bold)),
+                child: pw.Text('Nº ${enrollment.enrollmentNumber}', style: const pw.TextStyle(fontSize: 12, color: PdfColors.grey700)),
               ),
-              
-              pw.SizedBox(height: 40),
-              
-              pw.Text('Informação do Aluno', style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold, color: primaryColor)),
-              pw.SizedBox(height: 12),
-              pw.Container(
-                padding: const pw.EdgeInsets.all(16),
-                decoration: pw.BoxDecoration(color: lightGrey, borderRadius: const pw.BorderRadius.all(pw.Radius.circular(6))),
-                child: pw.Column(
-                  children: [
-                    _buildRow('Nome Completo', student.name),
-                    pw.SizedBox(height: 8),
-                    _buildRow('Data de Nascimento', student.birthDate != null ? dateFormat.format(student.birthDate!) : 'Não registada'),
-                    pw.SizedBox(height: 8),
-                    _buildRow('Género', student.gender == 'M' ? 'Masculino' : (student.gender == 'F' ? 'Feminino' : 'Não definido')),
-                  ],
-                ),
-              ),
-              
               pw.SizedBox(height: 24),
-              
-              pw.Text('Detalhes da Matrícula', style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold, color: primaryColor)),
-              pw.SizedBox(height: 12),
-              pw.Container(
-                padding: const pw.EdgeInsets.all(16),
-                decoration: pw.BoxDecoration(color: lightGrey, borderRadius: const pw.BorderRadius.all(pw.Radius.circular(6))),
-                child: pw.Column(
-                  children: [
-                    _buildRow('Ano Lectivo', enrollment.academicYear),
-                    pw.SizedBox(height: 8),
-                    _buildRow('Classe', enrollment.className),
-                    pw.SizedBox(height: 8),
-                    _buildRow('Turma', enrollment.classGroup ?? 'Única'),
-                    pw.SizedBox(height: 8),
-                    _buildRow('Data de Matrícula', dateFormat.format(enrollment.enrollmentDate)),
-                  ],
-                ),
-              ),
-
+              pw.Text('INFORMAÇÃO DO ALUNO', style: pw.TextStyle(font: fontBold, fontSize: 12)),
+              pw.Divider(height: 8, thickness: 0.5),
+              _buildField('Nome Completo', student.name),
+              _buildField('Data de Nascimento', birthDateStr),
+              _buildField('Género', _genderLabel(student.gender)),
+              pw.SizedBox(height: 20),
+              pw.Text('DETALHES DA MATRÍCULA', style: pw.TextStyle(font: fontBold, fontSize: 12)),
+              pw.Divider(height: 8, thickness: 0.5),
+              _buildField('Ano Lectivo', enrollment.academicYear),
+              _buildField('Classe', enrollment.className),
+              _buildField('Turma', enrollment.classGroup ?? 'Não atribuída'),
+              _buildField('Data de Matrícula', DateFormat('dd/MM/yyyy').format(enrollment.enrollmentDate)),
+              pw.SizedBox(height: 20),
+              pw.Text('DADOS DO ENCARREGADO', style: pw.TextStyle(font: fontBold, fontSize: 12)),
+              pw.Divider(height: 8, thickness: 0.5),
+              _buildField('Nome', guardian?.name ?? 'Não associado'),
+              _buildField('Contacto', guardian?.phone ?? 'Não informado'),
               pw.Spacer(),
-              
+              pw.Divider(height: 1, thickness: 1, color: PdfColors.grey400),
+              pw.SizedBox(height: 12),
               pw.Row(
                 mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: pw.CrossAxisAlignment.end,
                 children: [
-                  pw.Column(
-                    crossAxisAlignment: pw.CrossAxisAlignment.start,
-                    children: [
-                      pw.Text('Documento processado por computador.', style: pw.TextStyle(fontSize: 8, color: greyText)),
-                      pw.SizedBox(height: 2),
-                      pw.Text('Emitido em: ${dateFormat.format(DateTime.now())}', style: pw.TextStyle(fontSize: 9, color: greyText)),
-                    ],
-                  ),
-                  pw.Column(
-                    children: [
-                      pw.Container(width: 180, height: 1, color: PdfColors.grey400),
-                      pw.SizedBox(height: 4),
-                      pw.Text('Assinatura da Direcção', style: pw.TextStyle(fontSize: 9, color: greyText)),
-                      pw.SizedBox(height: 2),
-                      pw.Text('Operador: $operatorName', style: pw.TextStyle(fontSize: 8, color: PdfColors.grey500)),
-                    ],
-                  ),
+                  pw.Text('Emitido em ${dateFormat.format(DateTime.now())}', style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700)),
+                  pw.Text('Assinatura da Direcção: _________________________', style: const pw.TextStyle(fontSize: 10)),
                 ],
               ),
             ],
@@ -149,30 +112,40 @@ class EnrollmentPdfService {
 
     final docsDir = await getApplicationDocumentsDirectory();
     final aulynzaDocsDir = Directory(p.join(docsDir.path, 'Aulynza Docs'));
-    final enrollmentsDir = Directory(p.join(aulynzaDocsDir.path, 'Matriculas'));
-    
+    final enrollmentsDir = Directory(p.join(aulynzaDocsDir.path, 'Matrículas'));
+
     if (!await enrollmentsDir.exists()) {
       await enrollmentsDir.create(recursive: true);
     }
 
-    final safeNumber = enrollment.enrollmentNumber.replaceAll(RegExp(r'[\\/:*?"<>|]'), '_');
-    final fileName = 'Matricula_${student.name.replaceAll(" ", "_")}_$safeNumber.pdf';
+    final safeName = student.name.replaceAll(RegExp(r'[\\/:*?"<>|]'), '_');
+    final fileName = 'Matricula_${safeName}_${enrollment.enrollmentNumber}.pdf';
     final file = File(p.join(enrollmentsDir.path, fileName));
-    
+
     await file.writeAsBytes(await pdf.save());
 
     await Printing.layoutPdf(
       onLayout: (format) async => pdf.save(),
-      name: 'Matrícula ${enrollment.enrollmentNumber}',
+      name: 'Comprovativo de Matrícula - ${student.name}',
     );
   }
 
-  pw.Widget _buildRow(String label, String value) {
-    return pw.Row(
-      children: [
-        pw.SizedBox(width: 140, child: pw.Text(label, style: pw.TextStyle(fontSize: 10, color: PdfColors.grey700))),
-        pw.Expanded(child: pw.Text(value, style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold, color: PdfColors.grey900))),
-      ],
+  pw.Widget _buildField(String label, String value) {
+    return pw.Padding(
+      padding: const pw.EdgeInsets.only(bottom: 8),
+      child: pw.Row(
+        crossAxisAlignment: pw.CrossAxisAlignment.start,
+        children: [
+          pw.SizedBox(width: 140, child: pw.Text(label, style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700))),
+          pw.Expanded(child: pw.Text(value, style: const pw.TextStyle(fontSize: 10))),
+        ],
+      ),
     );
+  }
+
+  String _genderLabel(String? gender) {
+    if (gender == 'M') return 'Masculino';
+    if (gender == 'F') return 'Feminino';
+    return 'Não informado';
   }
 }

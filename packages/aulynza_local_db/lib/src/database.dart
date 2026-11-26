@@ -18,7 +18,7 @@ class LocalDatabase extends _$LocalDatabase {
   LocalDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8; // Versão atualizada para 8
 
   @override
   MigrationStrategy get migration => MigrationStrategy(

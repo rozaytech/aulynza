@@ -164,7 +164,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String confirmDeleteMessage(String name) {
-    return 'Are you sure you want to delete $name?';
+    return 'Are you sure you want to delete $name? This action can only be undone by administrators.';
   }
 
   @override
@@ -333,10 +333,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get printReceipt => 'Print Receipt';
 
   @override
+  String get printEnrollmentProof => 'Print Enrollment Proof';
+
+  @override
   String get newEnrollment => 'New Enrollment';
 
   @override
-  String get selectStudent => 'Select Student';
+  String get noEnrollmentsFound => 'No enrollments registered.';
 
   @override
   String get colMatricula => 'Enrollment No.';
@@ -345,5 +348,5 @@ class AppLocalizationsEn extends AppLocalizations {
   String get printDocument => 'Print Document';
 
   @override
-  String get noEnrollmentsFound => 'No enrollments registered.';
+  String get selectStudent => 'Select Student';
 }

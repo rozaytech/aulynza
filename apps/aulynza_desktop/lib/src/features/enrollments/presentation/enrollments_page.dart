@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
+import 'package:aulynza_local_db/aulynza_local_db.dart';
 import '../../../providers/database_provider.dart';
 import '../../../providers/school_provider.dart';
 import '../../setup/data/school_repository.dart';
@@ -44,14 +45,13 @@ class EnrollmentsPage extends ConsumerWidget {
           ),
           const SizedBox(height: 24),
           Expanded(
-            child: StreamBuilder(
-              stream: repo.watchAllEnrollmentsWithStudent(),
+            child: StreamBuilder<List<({Enrollment enrollment, Student student})>>(
+              stream: repo.watchAllEnrollments(),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(child: CircularProgressIndicator());
                 }
                 final records = snapshot.data ?? [];
-
                 if (records.isEmpty) {
                   return Center(child: Text(l10n.noEnrollmentsFound, style: const TextStyle(color: AppColors.secondary, fontSize: 16)));
                 }
@@ -78,33 +78,25 @@ class EnrollmentsPage extends ConsumerWidget {
                         rows: records.map((record) {
                           final e = record.enrollment;
                           final s = record.student;
-                          
                           return DataRow(cells: [
                             DataCell(Text(e.enrollmentNumber, style: const TextStyle(fontWeight: FontWeight.w600))),
                             DataCell(Text(s.name)),
-                            DataCell(Text('${e.className} ${e.classGroup ?? ''}'.trim())),
+                            DataCell(Text("${e.className} ${e.classGroup ?? ''}".trim())),
                             DataCell(Text(e.academicYear)),
                             DataCell(
-                              Row(
-                                children: [
-                                  IconButton(
-                                    icon: const Icon(Icons.print_outlined, size: 20, color: AppColors.primary),
-                                    tooltip: l10n.printDocument,
-                                    onPressed: () async {
-                                      final school = schoolAsync.valueOrNull;
-                                      if (school == null) return;
-                                      final service = EnrollmentPdfService();
-                                      await service.generateAndPrint(school: school, student: s, enrollment: e);
-                                    },
-                                  ),
-                                  IconButton(
-                                    icon: const Icon(Icons.delete_outline, size: 20, color: AppColors.error),
-                                    tooltip: l10n.delete,
-                                    onPressed: () async {
-                                      await repo.deleteEnrollment(e.id);
-                                    },
-                                  ),
-                                ],
+                              IconButton(
+                                icon: const Icon(Icons.print_outlined, size: 20, color: AppColors.primary),
+                                tooltip: l10n.printDocument,
+                                onPressed: () async {
+                                  final school = schoolAsync.valueOrNull;
+                                  if (school == null) return;
+                                  final service = EnrollmentPdfService();
+                                  await service.generateAndPrint(
+                                    school: school,
+                                    student: s,
+                                    enrollment: e,
+                                  );
+                                },
                               ),
                             ),
                           ]);
