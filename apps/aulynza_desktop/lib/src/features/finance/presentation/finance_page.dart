@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
+import 'package:aulynza_local_db/aulynza_local_db.dart';
 import '../../../providers/database_provider.dart';
 import '../../../providers/school_provider.dart';
 import '../data/payment_repository.dart';
@@ -28,8 +29,11 @@ class FinancePage extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            spacing: 16,
+            runSpacing: 16,
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(l10n.financeTitle, style: Theme.of(context).textTheme.headlineMedium),
               StreamBuilder<int>(
@@ -44,6 +48,7 @@ class FinancePage extends ConsumerWidget {
                       border: Border.all(color: AppColors.accent.withValues(alpha: 0.3)),
                     ),
                     child: Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         const Icon(Icons.account_balance_wallet, color: AppColors.accent),
                         const SizedBox(width: 12),
@@ -85,76 +90,60 @@ class FinancePage extends ConsumerWidget {
                     border: Border.all(color: isDark ? Colors.white12 : Colors.black12),
                   ),
                   child: SingleChildScrollView(
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: DataTable(
-                        headingTextStyle: TextStyle(fontWeight: FontWeight.bold, color: isDark ? Colors.white70 : AppColors.secondary),
-                        dataTextStyle: TextStyle(color: isDark ? Colors.white : AppColors.text),
-                        columns: [
-                          DataColumn(label: Text(l10n.colReceipt)),
-                          DataColumn(label: Text(l10n.colStudent)),
-                          DataColumn(label: Text(l10n.colDate)),
-                          DataColumn(label: Text(l10n.colMethod)),
-                          DataColumn(label: Text(l10n.colAmount)),
-                          DataColumn(label: Text(l10n.colActions)),
-                        ],
-                        rows: payments.map((record) {
-                          final p = record.payment;
-                          final s = record.student;
-                          final e = record.enrollment;
-                          final dateStr = "${p.paymentDate.day.toString().padLeft(2, '0')}/${p.paymentDate.month.toString().padLeft(2, '0')}/${p.paymentDate.year}";
-                          
-                          String methodStr = p.paymentMethod;
-                          if (methodStr == 'cash') methodStr = l10n.methodCash;
-                          if (methodStr == 'mpesa') methodStr = l10n.methodMpesa;
-                          if (methodStr == 'emola') methodStr = l10n.methodEmola;
-                          if (methodStr == 'mkesh') methodStr = l10n.methodMkesh;
-                          if (methodStr == 'transfer') methodStr = l10n.methodTransfer;
-                          if (methodStr == 'card') methodStr = l10n.methodCard;
+                    scrollDirection: Axis.vertical,
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: SizedBox(
+                        width: 900,
+                        child: DataTable(
+                          headingTextStyle: TextStyle(fontWeight: FontWeight.bold, color: isDark ? Colors.white70 : AppColors.secondary),
+                          dataTextStyle: TextStyle(color: isDark ? Colors.white : AppColors.text),
+                          columns: [
+                            DataColumn(label: Text(l10n.colReceipt)),
+                            DataColumn(label: Text(l10n.colStudent)),
+                            DataColumn(label: Text(l10n.colDate)),
+                            DataColumn(label: Text(l10n.colMethod)),
+                            DataColumn(label: Text(l10n.colAmount)),
+                            DataColumn(label: Text(l10n.colActions)),
+                          ],
+                          rows: payments.map((record) {
+                            final p = record.payment;
+                            final s = record.student;
+                            final dateStr = "${p.paymentDate.day.toString().padLeft(2, '0')}/${p.paymentDate.month.toString().padLeft(2, '0')}/${p.paymentDate.year}";
+                            
+                            String methodStr = p.paymentMethod;
+                            if (methodStr == 'cash') methodStr = l10n.methodCash;
+                            if (methodStr == 'mpesa') methodStr = l10n.methodMpesa;
+                            if (methodStr == 'emola') methodStr = l10n.methodEmola;
+                            if (methodStr == 'mkesh') methodStr = l10n.methodMkesh;
+                            if (methodStr == 'transfer') methodStr = l10n.methodTransfer;
+                            if (methodStr == 'card') methodStr = l10n.methodCard;
 
-                          return DataRow(cells: [
-                            DataCell(Text(p.receiptNumber, style: const TextStyle(fontWeight: FontWeight.w600))),
-                            DataCell(
-                              Row(
-                                children: [
-                                  CircleAvatar(
-                                    radius: 12,
-                                    backgroundColor: AppColors.primary.withValues(alpha: 0.1),
-                                    child: Text(
-                                      s.name.substring(0, 1).toUpperCase(),
-                                      style: const TextStyle(fontSize: 10, color: AppColors.primary, fontWeight: FontWeight.bold),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(s.name),
-                                ],
+                            return DataRow(cells: [
+                              DataCell(Text(p.receiptNumber, style: const TextStyle(fontWeight: FontWeight.w600))),
+                              DataCell(Row(children: [
+                                CircleAvatar(radius: 12, backgroundColor: AppColors.primary.withValues(alpha: 0.1), child: Text(s.name.substring(0, 1).toUpperCase(), style: const TextStyle(fontSize: 10, color: AppColors.primary, fontWeight: FontWeight.bold))),
+                                const SizedBox(width: 8),
+                                Text(s.name),
+                              ])),
+                              DataCell(Text(dateStr)),
+                              DataCell(Text(methodStr)),
+                              DataCell(Text(_formatAmount(p.amountCents, l10n.currencySymbol), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.accent))),
+                              DataCell(
+                                IconButton(
+                                  icon: const Icon(Icons.print_outlined, size: 20, color: AppColors.primary),
+                                  tooltip: l10n.printReceipt,
+                                  onPressed: () async {
+                                    final school = schoolAsync.valueOrNull;
+                                    if (school == null) return;
+                                    final service = ReceiptPdfService();
+                                    await service.generateAndPrint(school: school, student: s, payment: p);
+                                  },
+                                ),
                               ),
-                            ),
-                            DataCell(Text(dateStr)),
-                            DataCell(Text(methodStr)),
-                            DataCell(Text(
-                              _formatAmount(p.amountCents, l10n.currencySymbol),
-                              style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.accent),
-                            )),
-                            DataCell(
-                              IconButton(
-                                icon: const Icon(Icons.print_outlined, size: 20, color: AppColors.primary),
-                                tooltip: l10n.printReceipt,
-                                onPressed: () async {
-                                  final school = schoolAsync.valueOrNull;
-                                  if (school == null) return;
-                                  final service = ReceiptPdfService();
-                                  await service.generateAndPrint(
-                                    school: school,
-                                    student: s,
-                                    payment: p,
-                                    enrollment: e, // Passa a matrícula
-                                  );
-                                },
-                              ),
-                            ),
-                          ]);
-                        }).toList(),
+                            ]);
+                          }).toList(),
+                        ),
                       ),
                     ),
                   ),

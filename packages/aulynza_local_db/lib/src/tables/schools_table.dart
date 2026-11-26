@@ -9,13 +9,11 @@ class Schools extends Table {
   TextColumn get phone => text().nullable()();
   TextColumn get email => text().nullable()();
   TextColumn get logoPath => text().nullable()();
+  TextColumn get schoolType => text().nullable()(); // Novo campo
   
-  // Parâmetros Académicos
   TextColumn get currentAcademicYear => text().nullable()();
-  TextColumn get currentTerm => text().nullable()(); // Ex: "1º Trimestre", "2º Semestre"
-
-  // Parâmetros Financeiros
-  IntColumn get defaultTuitionCents => integer().withDefault(const Constant(0))(); // Guardado em centavos
+  TextColumn get currentTerm => text().nullable()();
+  IntColumn get defaultTuitionCents => integer().withDefault(const Constant(0))();
 
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();

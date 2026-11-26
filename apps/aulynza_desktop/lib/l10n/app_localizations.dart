@@ -763,6 +763,42 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Selecionar Aluno'**
   String get selectStudent;
+
+  /// No description provided for @schoolType.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tipo de Instituição'**
+  String get schoolType;
+
+  /// No description provided for @typeKinder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Centro Infantil'**
+  String get typeKinder;
+
+  /// No description provided for @typePrimary.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ensino Primário'**
+  String get typePrimary;
+
+  /// No description provided for @typeSecondary.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ensino Secundário (8ª - 12ª)'**
+  String get typeSecondary;
+
+  /// No description provided for @typeAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Primário e Secundário (1ª - 12ª)'**
+  String get typeAll;
+
+  /// No description provided for @searchGuardianHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pesquisar encarregado...'**
+  String get searchGuardianHint;
 }
 
 class _AppLocalizationsDelegate

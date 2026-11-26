@@ -34,6 +34,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   final _yearController = TextEditingController();
   final _termController = TextEditingController();
   final _tuitionController = TextEditingController();
+  
+  String? _schoolType;
 
   bool _isLoading = true;
   School? _school;
@@ -60,6 +62,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       _yearController.text = school.currentAcademicYear ?? DateTime.now().year.toString();
       _termController.text = school.currentTerm ?? '1º Trimestre';
       _tuitionController.text = (school.defaultTuitionCents / 100).toStringAsFixed(2);
+      _schoolType = school.schoolType ?? 'all';
     }
     if (mounted) setState(() => _isLoading = false);
   }
@@ -67,12 +70,10 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   Future<void> _pickLogo() async {
     if (_school == null) return;
 
-    final PlatformFile? file = await FilePicker.pickFile(
-      type: FileType.image,
-    );
+    FilePickerResult? result = await FilePicker.platform.pickFiles(type: FileType.image, allowMultiple: false);
 
-    if (file != null && file.path != null) {
-      final sourceFile = File(file.path!);
+    if (result != null && result.files.single.path != null) {
+      final sourceFile = File(result.files.single.path!);
       final appDir = await getApplicationDocumentsDirectory();
       final fileName = 'logo_${DateTime.now().millisecondsSinceEpoch}${p.extension(sourceFile.path)}';
       final destFile = File(p.join(appDir.path, fileName));
@@ -110,6 +111,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       id: _school!.id,
       name: _nameController.text.trim(),
       code: _codeController.text.trim(),
+      schoolType: _schoolType,
       nuit: _nuitController.text.trim(),
       address: _addressController.text.trim(),
       phone: _phoneController.text.trim(),
@@ -130,15 +132,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
 
   @override
   void dispose() {
-    _nameController.dispose();
-    _codeController.dispose();
-    _nuitController.dispose();
-    _addressController.dispose();
-    _phoneController.dispose();
-    _emailController.dispose();
-    _yearController.dispose();
-    _termController.dispose();
-    _tuitionController.dispose();
+    _nameController.dispose(); _codeController.dispose(); _nuitController.dispose(); _addressController.dispose(); _phoneController.dispose(); _emailController.dispose(); _yearController.dispose(); _termController.dispose(); _tuitionController.dispose();
     super.dispose();
   }
 
@@ -149,9 +143,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     final locale = ref.watch(localeProvider);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    if (_isLoading) {
-      return const Center(child: CircularProgressIndicator());
-    }
+    if (_isLoading) return const Center(child: CircularProgressIndicator());
 
     return DefaultTabController(
       length: 3,
@@ -163,10 +155,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           automaticallyImplyLeading: false,
           title: Row(
             children: [
-              IconButton(
-                icon: const Icon(Icons.arrow_back),
-                onPressed: () => context.go('/dashboard'),
-              ),
+              IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/dashboard')),
               const SizedBox(width: 8),
               Text(l10n.settingsTitle, style: Theme.of(context).textTheme.headlineMedium),
             ],
@@ -196,50 +185,38 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           key: _formKey,
           child: TabBarView(
             children: [
+              // TAB 1: DADOS GERAIS
               SingleChildScrollView(
                 padding: const EdgeInsets.all(32),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    Wrap( // Usando Wrap para não estourar
+                      spacing: 32,
+                      runSpacing: 24,
+                      crossAxisAlignment: WrapCrossAlignment.start,
                       children: [
                         InkWell(
                           onTap: _pickLogo,
                           borderRadius: BorderRadius.circular(16),
                           child: Container(
-                            width: 150,
-                            height: 150,
+                            width: 150, height: 150,
                             decoration: BoxDecoration(
                               color: isDark ? const Color(0xFF1E293B) : AppColors.surface,
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(color: isDark ? Colors.white12 : Colors.black12),
                             ),
                             child: _school?.logoPath != null && _school!.logoPath!.isNotEmpty
-                                ? ClipRRect(
-                                    borderRadius: BorderRadius.circular(16),
-                                    child: Image.file(
-                                      File(_school!.logoPath!),
-                                      fit: BoxFit.cover,
-                                      errorBuilder: (context, error, stackTrace) => const Icon(Icons.broken_image, size: 48, color: AppColors.secondary),
-                                    ),
-                                  )
-                                : Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      const Icon(Icons.image_outlined, size: 48, color: AppColors.secondary),
-                                      const SizedBox(height: 8),
-                                      Text(
-                                        l10n.logoUpload,
-                                        textAlign: TextAlign.center,
-                                        style: const TextStyle(fontSize: 12, color: AppColors.secondary),
-                                      ),
-                                    ],
-                                  ),
+                                ? ClipRRect(borderRadius: BorderRadius.circular(16), child: Image.file(File(_school!.logoPath!), fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.broken_image, size: 48, color: AppColors.secondary)))
+                                : Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                                    const Icon(Icons.image_outlined, size: 48, color: AppColors.secondary),
+                                    const SizedBox(height: 8),
+                                    Text(l10n.logoUpload, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: AppColors.secondary)),
+                                  ]),
                           ),
                         ),
-                        const SizedBox(width: 32),
-                        Expanded(
+                        SizedBox(
+                          width: 600, // Largura fixa para os campos ao lado do logo
                           child: Column(
                             children: [
                               TextFormField(
@@ -254,6 +231,18 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                                   const SizedBox(width: 16),
                                   Expanded(child: TextFormField(controller: _nuitController, decoration: InputDecoration(labelText: l10n.schoolNuit, border: const OutlineInputBorder()))),
                                 ],
+                              ),
+                              const SizedBox(height: 16),
+                              DropdownButtonFormField<String>(
+                                initialValue: _schoolType,
+                                decoration: InputDecoration(labelText: l10n.schoolType, border: const OutlineInputBorder()),
+                                items: [
+                                  DropdownMenuItem(value: 'kinder', child: Text(l10n.typeKinder)),
+                                  DropdownMenuItem(value: 'primary', child: Text(l10n.typePrimary)),
+                                  DropdownMenuItem(value: 'secondary', child: Text(l10n.typeSecondary)),
+                                  DropdownMenuItem(value: 'all', child: Text(l10n.typeAll)),
+                                ],
+                                onChanged: (val) => setState(() => _schoolType = val),
                               ),
                             ],
                           ),
@@ -275,9 +264,12 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     const SizedBox(height: 24),
                     Text(l10n.regionLangSection, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 16),
-                    Row(
+                    Wrap(
+                      spacing: 16,
+                      runSpacing: 16,
                       children: [
-                        Expanded(
+                        SizedBox(
+                          width: 350,
                           child: Card(
                             child: ListTile(
                               leading: const Icon(Icons.color_lens),
@@ -295,8 +287,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 16),
-                        Expanded(
+                        SizedBox(
+                          width: 350,
                           child: Card(
                             child: ListTile(
                               leading: const Icon(Icons.language),
@@ -318,6 +310,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   ],
                 ),
               ),
+
+              // TAB 2: ACADÉMICO
               SingleChildScrollView(
                 padding: const EdgeInsets.all(32),
                 child: Column(
@@ -327,24 +321,16 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     const SizedBox(height: 16),
                     Row(
                       children: [
-                        Expanded(
-                          child: TextFormField(
-                            controller: _yearController,
-                            decoration: InputDecoration(labelText: l10n.currentAcademicYear, border: const OutlineInputBorder()),
-                          ),
-                        ),
+                        Expanded(child: TextFormField(controller: _yearController, decoration: InputDecoration(labelText: l10n.currentAcademicYear, border: const OutlineInputBorder()))),
                         const SizedBox(width: 16),
-                        Expanded(
-                          child: TextFormField(
-                            controller: _termController,
-                            decoration: InputDecoration(labelText: l10n.currentTerm, border: const OutlineInputBorder()),
-                          ),
-                        ),
+                        Expanded(child: TextFormField(controller: _termController, decoration: InputDecoration(labelText: l10n.currentTerm, border: const OutlineInputBorder()))),
                       ],
                     ),
                   ],
                 ),
               ),
+
+              // TAB 3: FINANCEIRO
               SingleChildScrollView(
                 padding: const EdgeInsets.all(32),
                 child: Column(
@@ -354,11 +340,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     const SizedBox(height: 16),
                     TextFormField(
                       controller: _tuitionController,
-                      decoration: InputDecoration(
-                        labelText: l10n.defaultTuition,
-                        border: const OutlineInputBorder(),
-                        prefixIcon: const Icon(Icons.monetization_on_outlined),
-                      ),
+                      decoration: InputDecoration(labelText: l10n.defaultTuition, border: const OutlineInputBorder(), prefixIcon: const Icon(Icons.monetization_on_outlined)),
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     ),
                   ],

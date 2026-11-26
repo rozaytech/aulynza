@@ -13,13 +13,14 @@ class SchoolRepository {
     return school != null;
   }
 
-  Future<void> createSchool(String name, String code) async {
+  Future<void> createSchool(String name, String code, String schoolType) async {
     final now = DateTime.now();
     await db.into(db.schools).insert(
       SchoolsCompanion.insert(
         id: _uuid.v4(),
         name: name,
         code: Value(code),
+        schoolType: Value(schoolType),
         createdAt: now,
         updatedAt: now,
         currentAcademicYear: Value(DateTime.now().year.toString()),
@@ -37,6 +38,7 @@ class SchoolRepository {
     required String id,
     required String name,
     String? code,
+    String? schoolType,
     String? nuit,
     String? address,
     String? phone,
@@ -49,6 +51,7 @@ class SchoolRepository {
       SchoolsCompanion(
         name: Value(name),
         code: Value(code),
+        schoolType: Value(schoolType),
         nuit: Value(nuit),
         address: Value(address),
         phone: Value(phone),

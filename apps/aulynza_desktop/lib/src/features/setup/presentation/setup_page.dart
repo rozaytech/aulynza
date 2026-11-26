@@ -1,8 +1,8 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
+import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import '../data/school_repository.dart';
 import '../../../providers/database_provider.dart';
 import '../setup_provider.dart';
@@ -17,24 +17,8 @@ class SetupPage extends ConsumerStatefulWidget {
 class _SetupPageState extends ConsumerState<SetupPage> {
   final _nameController = TextEditingController();
   final _codeController = TextEditingController();
+  String _schoolType = 'all';
   bool _isLoading = false;
-  String _quote = '';
-
-  final List<String> _quotes = [
-    "A educação é a arma mais poderosa que você pode usar para mudar o mundo. - Nelson Mandela",
-    "Educar é semear com sabedoria e colher com paciência. - Augusto Cury",
-    "O sucesso escolar não é apenas sobre notas, é sobre preparar a próxima geração para o futuro.",
-    "Investir na educação é construir uma nação próspera.",
-    "Cada criança que aprende é um passo em direção a um futuro melhor.",
-    "A verdadeira educação consiste em pôr a descoberto o melhor de cada um.",
-  ];
-
-  @override
-  void initState() {
-    super.initState();
-    final random = Random();
-    _quote = _quotes[random.nextInt(_quotes.length)];
-  }
 
   @override
   void dispose() {
@@ -59,7 +43,7 @@ class _SetupPageState extends ConsumerState<SetupPage> {
     try {
       final db = ref.read(databaseProvider);
       final repo = SchoolRepository(db);
-      await repo.createSchool(name, code);
+      await repo.createSchool(name, code, _schoolType);
       
       ref.invalidate(hasSchoolProvider);
       if (mounted) context.go('/dashboard');
@@ -76,84 +60,119 @@ class _SetupPageState extends ConsumerState<SetupPage> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
     
     return Scaffold(
-      body: Center(
-        child: Container(
-          width: 500,
-          padding: const EdgeInsets.all(32),
-          decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF1E293B) : AppColors.surface,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.05),
-                blurRadius: 20,
-                offset: const Offset(0, 10),
+      body: Row(
+        children: [
+          // Lado Esquerdo (Design)
+          Expanded(
+            flex: 4,
+            child: Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [AppColors.primary, AppColors.primaryDark],
+                ),
               ),
-            ],
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.school, size: 100, color: Colors.white),
+                    const SizedBox(height: 24),
+                    const Text(
+                      'Aulynza',
+                      style: TextStyle(color: Colors.white, fontSize: 48, fontWeight: FontWeight.bold, letterSpacing: 2),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Sistema de Gestão Escolar',
+                      style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 18),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Icon(Icons.school, size: 64, color: AppColors.primary),
-              const SizedBox(height: 24),
-              Text(
-                'Configuração Inicial',
-                style: Theme.of(context).textTheme.headlineMedium,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                'Introduza os dados da sua instituição para começar.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: AppColors.secondary),
-              ),
-              const SizedBox(height: 32),
-              TextField(
-                controller: _nameController,
-                decoration: const InputDecoration(
-                  labelText: 'Nome da Instituição',
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.business),
+          // Lado Direito (Formulário)
+          Expanded(
+            flex: 5,
+            child: Container(
+              color: AppColors.surface,
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(48),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 450),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'Configuração Inicial',
+                          style: Theme.of(context).textTheme.headlineMedium,
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 8),
+                        const Text(
+                          'Introduza os dados da sua instituição para começar.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(color: AppColors.secondary),
+                        ),
+                        const SizedBox(height: 40),
+                        TextField(
+                          controller: _nameController,
+                          decoration: const InputDecoration(
+                            labelText: 'Nome da Instituição',
+                            border: OutlineInputBorder(),
+                            prefixIcon: Icon(Icons.business),
+                          ),
+                        ),
+                        const SizedBox(height: 24),
+                        TextField(
+                          controller: _codeController,
+                          decoration: const InputDecoration(
+                            labelText: 'Código ou Sigla (Opcional)',
+                            border: OutlineInputBorder(),
+                            prefixIcon: Icon(Icons.tag),
+                          ),
+                        ),
+                        const SizedBox(height: 24),
+                        DropdownButtonFormField<String>(
+                          initialValue: _schoolType,
+                          decoration: const InputDecoration(
+                            labelText: 'Tipo de Instituição',
+                            border: OutlineInputBorder(),
+                            prefixIcon: Icon(Icons.category),
+                          ),
+                          items: [
+                            DropdownMenuItem(value: 'kinder', child: Text(l10n.typeKinder)),
+                            DropdownMenuItem(value: 'primary', child: Text(l10n.typePrimary)),
+                            DropdownMenuItem(value: 'secondary', child: Text(l10n.typeSecondary)),
+                            DropdownMenuItem(value: 'all', child: Text(l10n.typeAll)),
+                          ],
+                          onChanged: (val) => setState(() => _schoolType = val!),
+                        ),
+                        const SizedBox(height: 40),
+                        ElevatedButton(
+                          onPressed: _isLoading ? null : _submit,
+                          style: ElevatedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(vertical: 20),
+                          ),
+                          child: _isLoading
+                              ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                              : const Text('Concluir Configuração'),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
-              const SizedBox(height: 16),
-              TextField(
-                controller: _codeController,
-                decoration: const InputDecoration(
-                  labelText: 'Código ou Sigla (Opcional)',
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.tag),
-                ),
-              ),
-              const SizedBox(height: 32),
-              ElevatedButton(
-                onPressed: _isLoading ? null : _submit,
-                child: _isLoading
-                    ? const SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Text('Concluir Configuração'),
-              ),
-              const SizedBox(height: 32),
-              // Frase Motivacional
-              Text(
-                _quote,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: AppColors.secondary,
-                  fontStyle: FontStyle.italic,
-                  fontSize: 13,
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

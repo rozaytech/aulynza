@@ -124,5 +124,11 @@
   "noEnrollmentsFound": "Nenhuma matrícula registada.",
   "colMatricula": "Nº Matrícula",
   "printDocument": "Imprimir Documento",
-  "selectStudent": "Selecionar Aluno"
+  "selectStudent": "Selecionar Aluno",
+  "schoolType": "Tipo de Instituição",
+  "typeKinder": "Centro Infantil",
+  "typePrimary": "Ensino Primário",
+  "typeSecondary": "Ensino Secundário (8ª - 12ª)",
+  "typeAll": "Primário e Secundário (1ª - 12ª)",
+  "searchGuardianHint": "Pesquisar encarregado..."
 }

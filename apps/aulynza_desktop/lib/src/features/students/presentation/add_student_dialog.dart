@@ -64,7 +64,7 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
           name: name,
           birthDate: _birthDate,
           gender: _gender,
-          academicYear: _yearController.text.trim(), // Passado corretamente
+          academicYear: _yearController.text.trim(),
           className: _classController.text.trim(),
           classGroup: _groupController.text.trim(),
           guardianId: _selectedGuardianId,
@@ -164,18 +164,23 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
                 ],
               ),
               const SizedBox(height: 16),
+              // DROPDOWN DE PESQUISA DE ENCARREGADO
               StreamBuilder<List<Guardian>>(
                 stream: guardianRepo.watchAllGuardians(),
                 builder: (context, snapshot) {
                   final guardians = snapshot.data ?? [];
-                  return DropdownButtonFormField<String>(
-                    initialValue: _selectedGuardianId,
-                    decoration: InputDecoration(labelText: l10n.selectGuardian, border: const OutlineInputBorder()),
-                    items: [
-                      const DropdownMenuItem(value: null, child: Text('- Nenhum -')),
-                      ...guardians.map((g) => DropdownMenuItem(value: g.id, child: Text(g.name))),
-                    ],
-                    onChanged: (v) => setState(() => _selectedGuardianId = v),
+                  return DropdownMenu<String>(
+                    initialSelection: _selectedGuardianId,
+                    enableFilter: true,
+                    requestFocusOnTap: true,
+                    label: Text(l10n.selectGuardian),
+                    hintText: l10n.searchGuardianHint,
+                    expandedInsets: EdgeInsets.zero,
+                    inputDecorationTheme: const InputDecorationTheme(
+                      border: OutlineInputBorder(),
+                    ),
+                    dropdownMenuEntries: guardians.map((g) => DropdownMenuEntry(value: g.id, label: g.name)).toList(),
+                    onSelected: (v) => setState(() => _selectedGuardianId = v),
                   );
                 },
               ),

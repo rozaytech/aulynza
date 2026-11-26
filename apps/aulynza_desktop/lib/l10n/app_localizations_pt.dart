@@ -349,4 +349,22 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get selectStudent => 'Selecionar Aluno';
+
+  @override
+  String get schoolType => 'Tipo de Instituição';
+
+  @override
+  String get typeKinder => 'Centro Infantil';
+
+  @override
+  String get typePrimary => 'Ensino Primário';
+
+  @override
+  String get typeSecondary => 'Ensino Secundário (8ª - 12ª)';
+
+  @override
+  String get typeAll => 'Primário e Secundário (1ª - 12ª)';
+
+  @override
+  String get searchGuardianHint => 'Pesquisar encarregado...';
 }

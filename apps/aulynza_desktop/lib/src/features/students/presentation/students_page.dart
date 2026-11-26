@@ -1,3 +1,4 @@
+// ... imports mantêm-se iguais
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
@@ -44,11 +45,16 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          // WRAP PARA EVITAR OVERFLOW NO TOPO
+          Wrap(
+            spacing: 16,
+            runSpacing: 16,
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(l10n.studentsTitle, style: Theme.of(context).textTheme.headlineMedium),
-              Row(
+              Wrap(
+                spacing: 16,
                 children: [
                   OutlinedButton.icon(
                     onPressed: () {
@@ -64,7 +70,6 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                     ),
                   ),
-                  const SizedBox(width: 16),
                   ElevatedButton.icon(
                     onPressed: () async {
                       final school = await schoolRepo.getSchool();
@@ -199,106 +204,79 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                       ? Center(child: Text(l10n.noStudentsFound, style: const TextStyle(color: AppColors.secondary, fontSize: 16)))
                       : SingleChildScrollView(
                           scrollDirection: Axis.vertical,
-                          child: SizedBox(
-                            width: double.infinity,
-                            child: DataTable(
-                              headingTextStyle: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: isDark ? Colors.white70 : AppColors.secondary,
-                              ),
-                              dataTextStyle: TextStyle(
-                                color: isDark ? Colors.white : AppColors.text,
-                              ),
-                              columns: [
-                                DataColumn(label: Text(l10n.colName)),
-                                DataColumn(label: Text(l10n.colClass)),
-                                DataColumn(label: Text(l10n.colYear)),
-                                DataColumn(label: Text(l10n.colGuardian)),
-                                DataColumn(label: Text(l10n.colActions)),
-                              ],
-                              rows: filteredRecords.map((record) {
-                                final student = record.student;
-                                final guardian = record.guardian;
-                                final classStr = "${student.className ?? '-'} ${student.classGroup ?? ''}".trim();
+                          child: SingleChildScrollView( // SCROLL HORIZONTAL AQUI
+                            scrollDirection: Axis.horizontal,
+                            child: SizedBox(
+                              width: 1000, // Largura mínima para a tabela
+                              child: DataTable(
+                                headingTextStyle: TextStyle(fontWeight: FontWeight.bold, color: isDark ? Colors.white70 : AppColors.secondary),
+                                dataTextStyle: TextStyle(color: isDark ? Colors.white : AppColors.text),
+                                columns: [
+                                  DataColumn(label: Text(l10n.colName)),
+                                  DataColumn(label: Text(l10n.colClass)),
+                                  DataColumn(label: Text(l10n.colYear)),
+                                  DataColumn(label: Text(l10n.colGuardian)),
+                                  DataColumn(label: Text(l10n.colActions)),
+                                ],
+                                rows: filteredRecords.map((record) {
+                                  final student = record.student;
+                                  final guardian = record.guardian;
+                                  final classStr = "${student.className ?? '-'} ${student.classGroup ?? ''}".trim();
 
-                                return DataRow(cells: [
-                                  DataCell(
-                                    Row(
-                                      children: [
-                                        CircleAvatar(
-                                          radius: 16,
-                                          backgroundColor: AppColors.primary.withValues(alpha: 0.1),
-                                          child: Text(
-                                            student.name.substring(0, 1).toUpperCase(),
-                                            style: const TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.bold),
-                                          ),
-                                        ),
-                                        const SizedBox(width: 12),
-                                        Text(student.name, style: const TextStyle(fontWeight: FontWeight.w600)),
-                                      ],
-                                    ),
-                                  ),
-                                  DataCell(Text(classStr)),
-                                  DataCell(Text(student.academicYear)),
-                                  DataCell(Text(guardian?.name ?? '-')),
-                                  DataCell(
-                                    Row(
-                                      children: [
-                                        IconButton(
-                                          icon: const Icon(Icons.payments_outlined, size: 20, color: AppColors.primary),
-                                          tooltip: l10n.payFee,
-                                          onPressed: () async {
-                                            final school = await schoolRepo.getSchool();
-                                            if (school != null && context.mounted) {
-                                              showDialog(
-                                                context: context, 
-                                                builder: (_) => AddPaymentDialog(schoolId: school.id, student: student),
-                                              );
-                                            }
-                                          },
-                                        ),
-                                        IconButton(
-                                          icon: const Icon(Icons.edit_outlined, size: 20, color: AppColors.primary),
-                                          tooltip: l10n.editStudent,
-                                          onPressed: () async {
-                                            final school = await schoolRepo.getSchool();
-                                            if (school != null && context.mounted) {
-                                              showDialog(
-                                                context: context, 
-                                                builder: (_) => AddStudentDialog(schoolId: school.id, studentToEdit: student),
-                                              );
-                                            }
-                                          },
-                                        ),
-                                        IconButton(
-                                          icon: const Icon(Icons.delete_outline, size: 20, color: AppColors.error),
-                                          tooltip: l10n.delete,
-                                          onPressed: () {
-                                            showDialog(
-                                              context: context,
-                                              builder: (ctx) => AlertDialog(
-                                                title: Text(l10n.confirmDeleteTitle),
-                                                content: Text(l10n.confirmDeleteMessage(student.name)),
-                                                actions: [
-                                                  TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(l10n.no)),
-                                                  ElevatedButton(
-                                                    style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
-                                                    onPressed: () async {
-                                                      await studentRepo.deleteStudent(student.id);
-                                                      if (ctx.mounted) Navigator.of(ctx).pop();
-                                                    },
-                                                    child: Text(l10n.yes),
-                                                  ),
-                                                ],
-                                              ),
-                                            );
-                                          },
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ]);
-                              }).toList(),
+                                  return DataRow(cells: [
+                                    DataCell(Row(children: [
+                                      CircleAvatar(radius: 16, backgroundColor: AppColors.primary.withValues(alpha: 0.1), child: Text(student.name.substring(0, 1).toUpperCase(), style: const TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.bold))),
+                                      const SizedBox(width: 12),
+                                      Text(student.name, style: const TextStyle(fontWeight: FontWeight.w600)),
+                                    ])),
+                                    DataCell(Text(classStr)),
+                                    DataCell(Text(student.academicYear)),
+                                    DataCell(Text(guardian?.name ?? '-')),
+                                    DataCell(Row(children: [
+                                      IconButton(
+                                        icon: const Icon(Icons.payments_outlined, size: 20, color: AppColors.primary),
+                                        tooltip: l10n.payFee,
+                                        onPressed: () async {
+                                          final school = await schoolRepo.getSchool();
+                                          if (school != null && context.mounted) {
+                                            showDialog(context: context, builder: (_) => AddPaymentDialog(schoolId: school.id, student: student));
+                                          }
+                                        },
+                                      ),
+                                      IconButton(
+                                        icon: const Icon(Icons.edit_outlined, size: 20, color: AppColors.primary),
+                                        tooltip: l10n.editStudent,
+                                        onPressed: () async {
+                                          final school = await schoolRepo.getSchool();
+                                          if (school != null && context.mounted) {
+                                            showDialog(context: context, builder: (_) => AddStudentDialog(schoolId: school.id, studentToEdit: student));
+                                          }
+                                        },
+                                      ),
+                                      IconButton(
+                                        icon: const Icon(Icons.delete_outline, size: 20, color: AppColors.error),
+                                        tooltip: l10n.delete,
+                                        onPressed: () {
+                                          showDialog(
+                                            context: context,
+                                            builder: (ctx) => AlertDialog(
+                                              title: Text(l10n.confirmDeleteTitle),
+                                              content: Text(l10n.confirmDeleteMessage(student.name)),
+                                              actions: [
+                                                TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(l10n.no)),
+                                                ElevatedButton(style: ElevatedButton.styleFrom(backgroundColor: AppColors.error), onPressed: () async {
+                                                  await studentRepo.deleteStudent(student.id);
+                                                  if (ctx.mounted) Navigator.of(ctx).pop();
+                                                }, child: Text(l10n.yes)),
+                                              ],
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    ])),
+                                  ]);
+                                }).toList(),
+                              ),
                             ),
                           ),
                         ),

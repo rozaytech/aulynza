@@ -245,6 +245,12 @@ class $SchoolsTable extends Schools with TableInfo<$SchoolsTable, School> {
   late final GeneratedColumn<String> logoPath = GeneratedColumn<String>(
       'logo_path', aliasedName, true,
       type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _schoolTypeMeta =
+      const VerificationMeta('schoolType');
+  @override
+  late final GeneratedColumn<String> schoolType = GeneratedColumn<String>(
+      'school_type', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   static const VerificationMeta _currentAcademicYearMeta =
       const VerificationMeta('currentAcademicYear');
   @override
@@ -287,6 +293,7 @@ class $SchoolsTable extends Schools with TableInfo<$SchoolsTable, School> {
         phone,
         email,
         logoPath,
+        schoolType,
         currentAcademicYear,
         currentTerm,
         defaultTuitionCents,
@@ -337,6 +344,12 @@ class $SchoolsTable extends Schools with TableInfo<$SchoolsTable, School> {
     if (data.containsKey('logo_path')) {
       context.handle(_logoPathMeta,
           logoPath.isAcceptableOrUnknown(data['logo_path']!, _logoPathMeta));
+    }
+    if (data.containsKey('school_type')) {
+      context.handle(
+          _schoolTypeMeta,
+          schoolType.isAcceptableOrUnknown(
+              data['school_type']!, _schoolTypeMeta));
     }
     if (data.containsKey('current_academic_year')) {
       context.handle(
@@ -393,6 +406,8 @@ class $SchoolsTable extends Schools with TableInfo<$SchoolsTable, School> {
           .read(DriftSqlType.string, data['${effectivePrefix}email']),
       logoPath: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}logo_path']),
+      schoolType: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}school_type']),
       currentAcademicYear: attachedDatabase.typeMapping.read(
           DriftSqlType.string, data['${effectivePrefix}current_academic_year']),
       currentTerm: attachedDatabase.typeMapping
@@ -421,6 +436,7 @@ class School extends DataClass implements Insertable<School> {
   final String? phone;
   final String? email;
   final String? logoPath;
+  final String? schoolType;
   final String? currentAcademicYear;
   final String? currentTerm;
   final int defaultTuitionCents;
@@ -435,6 +451,7 @@ class School extends DataClass implements Insertable<School> {
       this.phone,
       this.email,
       this.logoPath,
+      this.schoolType,
       this.currentAcademicYear,
       this.currentTerm,
       required this.defaultTuitionCents,
@@ -462,6 +479,9 @@ class School extends DataClass implements Insertable<School> {
     }
     if (!nullToAbsent || logoPath != null) {
       map['logo_path'] = Variable<String>(logoPath);
+    }
+    if (!nullToAbsent || schoolType != null) {
+      map['school_type'] = Variable<String>(schoolType);
     }
     if (!nullToAbsent || currentAcademicYear != null) {
       map['current_academic_year'] = Variable<String>(currentAcademicYear);
@@ -491,6 +511,9 @@ class School extends DataClass implements Insertable<School> {
       logoPath: logoPath == null && nullToAbsent
           ? const Value.absent()
           : Value(logoPath),
+      schoolType: schoolType == null && nullToAbsent
+          ? const Value.absent()
+          : Value(schoolType),
       currentAcademicYear: currentAcademicYear == null && nullToAbsent
           ? const Value.absent()
           : Value(currentAcademicYear),
@@ -515,6 +538,7 @@ class School extends DataClass implements Insertable<School> {
       phone: serializer.fromJson<String?>(json['phone']),
       email: serializer.fromJson<String?>(json['email']),
       logoPath: serializer.fromJson<String?>(json['logoPath']),
+      schoolType: serializer.fromJson<String?>(json['schoolType']),
       currentAcademicYear:
           serializer.fromJson<String?>(json['currentAcademicYear']),
       currentTerm: serializer.fromJson<String?>(json['currentTerm']),
@@ -536,6 +560,7 @@ class School extends DataClass implements Insertable<School> {
       'phone': serializer.toJson<String?>(phone),
       'email': serializer.toJson<String?>(email),
       'logoPath': serializer.toJson<String?>(logoPath),
+      'schoolType': serializer.toJson<String?>(schoolType),
       'currentAcademicYear': serializer.toJson<String?>(currentAcademicYear),
       'currentTerm': serializer.toJson<String?>(currentTerm),
       'defaultTuitionCents': serializer.toJson<int>(defaultTuitionCents),
@@ -553,6 +578,7 @@ class School extends DataClass implements Insertable<School> {
           Value<String?> phone = const Value.absent(),
           Value<String?> email = const Value.absent(),
           Value<String?> logoPath = const Value.absent(),
+          Value<String?> schoolType = const Value.absent(),
           Value<String?> currentAcademicYear = const Value.absent(),
           Value<String?> currentTerm = const Value.absent(),
           int? defaultTuitionCents,
@@ -567,6 +593,7 @@ class School extends DataClass implements Insertable<School> {
         phone: phone.present ? phone.value : this.phone,
         email: email.present ? email.value : this.email,
         logoPath: logoPath.present ? logoPath.value : this.logoPath,
+        schoolType: schoolType.present ? schoolType.value : this.schoolType,
         currentAcademicYear: currentAcademicYear.present
             ? currentAcademicYear.value
             : this.currentAcademicYear,
@@ -585,6 +612,8 @@ class School extends DataClass implements Insertable<School> {
       phone: data.phone.present ? data.phone.value : this.phone,
       email: data.email.present ? data.email.value : this.email,
       logoPath: data.logoPath.present ? data.logoPath.value : this.logoPath,
+      schoolType:
+          data.schoolType.present ? data.schoolType.value : this.schoolType,
       currentAcademicYear: data.currentAcademicYear.present
           ? data.currentAcademicYear.value
           : this.currentAcademicYear,
@@ -609,6 +638,7 @@ class School extends DataClass implements Insertable<School> {
           ..write('phone: $phone, ')
           ..write('email: $email, ')
           ..write('logoPath: $logoPath, ')
+          ..write('schoolType: $schoolType, ')
           ..write('currentAcademicYear: $currentAcademicYear, ')
           ..write('currentTerm: $currentTerm, ')
           ..write('defaultTuitionCents: $defaultTuitionCents, ')
@@ -628,6 +658,7 @@ class School extends DataClass implements Insertable<School> {
       phone,
       email,
       logoPath,
+      schoolType,
       currentAcademicYear,
       currentTerm,
       defaultTuitionCents,
@@ -645,6 +676,7 @@ class School extends DataClass implements Insertable<School> {
           other.phone == this.phone &&
           other.email == this.email &&
           other.logoPath == this.logoPath &&
+          other.schoolType == this.schoolType &&
           other.currentAcademicYear == this.currentAcademicYear &&
           other.currentTerm == this.currentTerm &&
           other.defaultTuitionCents == this.defaultTuitionCents &&
@@ -661,6 +693,7 @@ class SchoolsCompanion extends UpdateCompanion<School> {
   final Value<String?> phone;
   final Value<String?> email;
   final Value<String?> logoPath;
+  final Value<String?> schoolType;
   final Value<String?> currentAcademicYear;
   final Value<String?> currentTerm;
   final Value<int> defaultTuitionCents;
@@ -676,6 +709,7 @@ class SchoolsCompanion extends UpdateCompanion<School> {
     this.phone = const Value.absent(),
     this.email = const Value.absent(),
     this.logoPath = const Value.absent(),
+    this.schoolType = const Value.absent(),
     this.currentAcademicYear = const Value.absent(),
     this.currentTerm = const Value.absent(),
     this.defaultTuitionCents = const Value.absent(),
@@ -692,6 +726,7 @@ class SchoolsCompanion extends UpdateCompanion<School> {
     this.phone = const Value.absent(),
     this.email = const Value.absent(),
     this.logoPath = const Value.absent(),
+    this.schoolType = const Value.absent(),
     this.currentAcademicYear = const Value.absent(),
     this.currentTerm = const Value.absent(),
     this.defaultTuitionCents = const Value.absent(),
@@ -711,6 +746,7 @@ class SchoolsCompanion extends UpdateCompanion<School> {
     Expression<String>? phone,
     Expression<String>? email,
     Expression<String>? logoPath,
+    Expression<String>? schoolType,
     Expression<String>? currentAcademicYear,
     Expression<String>? currentTerm,
     Expression<int>? defaultTuitionCents,
@@ -727,6 +763,7 @@ class SchoolsCompanion extends UpdateCompanion<School> {
       if (phone != null) 'phone': phone,
       if (email != null) 'email': email,
       if (logoPath != null) 'logo_path': logoPath,
+      if (schoolType != null) 'school_type': schoolType,
       if (currentAcademicYear != null)
         'current_academic_year': currentAcademicYear,
       if (currentTerm != null) 'current_term': currentTerm,
@@ -747,6 +784,7 @@ class SchoolsCompanion extends UpdateCompanion<School> {
       Value<String?>? phone,
       Value<String?>? email,
       Value<String?>? logoPath,
+      Value<String?>? schoolType,
       Value<String?>? currentAcademicYear,
       Value<String?>? currentTerm,
       Value<int>? defaultTuitionCents,
@@ -762,6 +800,7 @@ class SchoolsCompanion extends UpdateCompanion<School> {
       phone: phone ?? this.phone,
       email: email ?? this.email,
       logoPath: logoPath ?? this.logoPath,
+      schoolType: schoolType ?? this.schoolType,
       currentAcademicYear: currentAcademicYear ?? this.currentAcademicYear,
       currentTerm: currentTerm ?? this.currentTerm,
       defaultTuitionCents: defaultTuitionCents ?? this.defaultTuitionCents,
@@ -798,6 +837,9 @@ class SchoolsCompanion extends UpdateCompanion<School> {
     if (logoPath.present) {
       map['logo_path'] = Variable<String>(logoPath.value);
     }
+    if (schoolType.present) {
+      map['school_type'] = Variable<String>(schoolType.value);
+    }
     if (currentAcademicYear.present) {
       map['current_academic_year'] =
           Variable<String>(currentAcademicYear.value);
@@ -831,6 +873,7 @@ class SchoolsCompanion extends UpdateCompanion<School> {
           ..write('phone: $phone, ')
           ..write('email: $email, ')
           ..write('logoPath: $logoPath, ')
+          ..write('schoolType: $schoolType, ')
           ..write('currentAcademicYear: $currentAcademicYear, ')
           ..write('currentTerm: $currentTerm, ')
           ..write('defaultTuitionCents: $defaultTuitionCents, ')
@@ -3692,6 +3735,7 @@ typedef $$SchoolsTableCreateCompanionBuilder = SchoolsCompanion Function({
   Value<String?> phone,
   Value<String?> email,
   Value<String?> logoPath,
+  Value<String?> schoolType,
   Value<String?> currentAcademicYear,
   Value<String?> currentTerm,
   Value<int> defaultTuitionCents,
@@ -3708,6 +3752,7 @@ typedef $$SchoolsTableUpdateCompanionBuilder = SchoolsCompanion Function({
   Value<String?> phone,
   Value<String?> email,
   Value<String?> logoPath,
+  Value<String?> schoolType,
   Value<String?> currentAcademicYear,
   Value<String?> currentTerm,
   Value<int> defaultTuitionCents,
@@ -3748,6 +3793,9 @@ class $$SchoolsTableFilterComposer
 
   ColumnFilters<String> get logoPath => $composableBuilder(
       column: $table.logoPath, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get schoolType => $composableBuilder(
+      column: $table.schoolType, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<String> get currentAcademicYear => $composableBuilder(
       column: $table.currentAcademicYear,
@@ -3800,6 +3848,9 @@ class $$SchoolsTableOrderingComposer
   ColumnOrderings<String> get logoPath => $composableBuilder(
       column: $table.logoPath, builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<String> get schoolType => $composableBuilder(
+      column: $table.schoolType, builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<String> get currentAcademicYear => $composableBuilder(
       column: $table.currentAcademicYear,
       builder: (column) => ColumnOrderings(column));
@@ -3851,6 +3902,9 @@ class $$SchoolsTableAnnotationComposer
   GeneratedColumn<String> get logoPath =>
       $composableBuilder(column: $table.logoPath, builder: (column) => column);
 
+  GeneratedColumn<String> get schoolType => $composableBuilder(
+      column: $table.schoolType, builder: (column) => column);
+
   GeneratedColumn<String> get currentAcademicYear => $composableBuilder(
       column: $table.currentAcademicYear, builder: (column) => column);
 
@@ -3898,6 +3952,7 @@ class $$SchoolsTableTableManager extends RootTableManager<
             Value<String?> phone = const Value.absent(),
             Value<String?> email = const Value.absent(),
             Value<String?> logoPath = const Value.absent(),
+            Value<String?> schoolType = const Value.absent(),
             Value<String?> currentAcademicYear = const Value.absent(),
             Value<String?> currentTerm = const Value.absent(),
             Value<int> defaultTuitionCents = const Value.absent(),
@@ -3914,6 +3969,7 @@ class $$SchoolsTableTableManager extends RootTableManager<
             phone: phone,
             email: email,
             logoPath: logoPath,
+            schoolType: schoolType,
             currentAcademicYear: currentAcademicYear,
             currentTerm: currentTerm,
             defaultTuitionCents: defaultTuitionCents,
@@ -3930,6 +3986,7 @@ class $$SchoolsTableTableManager extends RootTableManager<
             Value<String?> phone = const Value.absent(),
             Value<String?> email = const Value.absent(),
             Value<String?> logoPath = const Value.absent(),
+            Value<String?> schoolType = const Value.absent(),
             Value<String?> currentAcademicYear = const Value.absent(),
             Value<String?> currentTerm = const Value.absent(),
             Value<int> defaultTuitionCents = const Value.absent(),
@@ -3946,6 +4003,7 @@ class $$SchoolsTableTableManager extends RootTableManager<
             phone: phone,
             email: email,
             logoPath: logoPath,
+            schoolType: schoolType,
             currentAcademicYear: currentAcademicYear,
             currentTerm: currentTerm,
             defaultTuitionCents: defaultTuitionCents,

@@ -27,8 +27,11 @@ class EnrollmentsPage extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            spacing: 16,
+            runSpacing: 16,
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(l10n.menuEnrollments, style: Theme.of(context).textTheme.headlineMedium),
               ElevatedButton.icon(
@@ -63,44 +66,44 @@ class EnrollmentsPage extends ConsumerWidget {
                     border: Border.all(color: isDark ? Colors.white12 : Colors.black12),
                   ),
                   child: SingleChildScrollView(
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: DataTable(
-                        headingTextStyle: TextStyle(fontWeight: FontWeight.bold, color: isDark ? Colors.white70 : AppColors.secondary),
-                        dataTextStyle: TextStyle(color: isDark ? Colors.white : AppColors.text),
-                        columns: [
-                          DataColumn(label: Text(l10n.colMatricula)),
-                          DataColumn(label: Text(l10n.colStudent)),
-                          DataColumn(label: Text(l10n.colClass)),
-                          DataColumn(label: Text(l10n.colYear)),
-                          DataColumn(label: Text(l10n.colActions)),
-                        ],
-                        rows: records.map((record) {
-                          final e = record.enrollment;
-                          final s = record.student;
-                          return DataRow(cells: [
-                            DataCell(Text(e.enrollmentNumber, style: const TextStyle(fontWeight: FontWeight.w600))),
-                            DataCell(Text(s.name)),
-                            DataCell(Text("${e.className} ${e.classGroup ?? ''}".trim())),
-                            DataCell(Text(e.academicYear)),
-                            DataCell(
-                              IconButton(
-                                icon: const Icon(Icons.print_outlined, size: 20, color: AppColors.primary),
-                                tooltip: l10n.printDocument,
-                                onPressed: () async {
-                                  final school = schoolAsync.valueOrNull;
-                                  if (school == null) return;
-                                  final service = EnrollmentPdfService();
-                                  await service.generateAndPrint(
-                                    school: school,
-                                    student: s,
-                                    enrollment: e,
-                                  );
-                                },
+                    scrollDirection: Axis.vertical,
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: SizedBox(
+                        width: 900,
+                        child: DataTable(
+                          headingTextStyle: TextStyle(fontWeight: FontWeight.bold, color: isDark ? Colors.white70 : AppColors.secondary),
+                          dataTextStyle: TextStyle(color: isDark ? Colors.white : AppColors.text),
+                          columns: [
+                            DataColumn(label: Text(l10n.colMatricula)),
+                            DataColumn(label: Text(l10n.colStudent)),
+                            DataColumn(label: Text(l10n.colClass)),
+                            DataColumn(label: Text(l10n.colYear)),
+                            DataColumn(label: Text(l10n.colActions)),
+                          ],
+                          rows: records.map((record) {
+                            final e = record.enrollment;
+                            final s = record.student;
+                            return DataRow(cells: [
+                              DataCell(Text(e.enrollmentNumber, style: const TextStyle(fontWeight: FontWeight.w600))),
+                              DataCell(Text(s.name)),
+                              DataCell(Text("${e.className} ${e.classGroup ?? ''}".trim())),
+                              DataCell(Text(e.academicYear)),
+                              DataCell(
+                                IconButton(
+                                  icon: const Icon(Icons.print_outlined, size: 20, color: AppColors.primary),
+                                  tooltip: l10n.printDocument,
+                                  onPressed: () async {
+                                    final school = schoolAsync.valueOrNull;
+                                    if (school == null) return;
+                                    final service = EnrollmentPdfService();
+                                    await service.generateAndPrint(school: school, student: s, enrollment: e);
+                                  },
+                                ),
                               ),
-                            ),
-                          ]);
-                        }).toList(),
+                            ]);
+                          }).toList(),
+                        ),
                       ),
                     ),
                   ),

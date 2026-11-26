@@ -110,5 +110,11 @@
   "noEnrollmentsFound": "No enrollments registered.",
   "colMatricula": "Enrollment No.",
   "printDocument": "Print Document",
-  "selectStudent": "Select Student"
+  "selectStudent": "Select Student",
+  "schoolType": "Institution Type",
+  "typeKinder": "Kindergarten",
+  "typePrimary": "Primary School",
+  "typeSecondary": "Secondary School (8th - 12th)",
+  "typeAll": "Primary and Secondary (1st - 12th)",
+  "searchGuardianHint": "Search guardian..."
 }
