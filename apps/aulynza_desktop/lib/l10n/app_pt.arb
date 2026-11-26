@@ -19,6 +19,8 @@
   "menuFinance": "Financeiro",
   "menuSettings": "Configurações",
   "menuGuardians": "Encarregados",
+  "menuTeachers": "Professores",
+  "menuClasses": "Turmas",
   "dashboardTotalStudents": "Total de Alunos",
   "dashboardTotalRevenue": "Receita Mensal",
   "dashboardPendingFees": "Propinas Pendentes",
@@ -130,5 +132,18 @@
   "typePrimary": "Ensino Primário",
   "typeSecondary": "Ensino Secundário (8ª - 12ª)",
   "typeAll": "Primário e Secundário (1ª - 12ª)",
-  "searchGuardianHint": "Pesquisar encarregado..."
+  "searchGuardianHint": "Pesquisar encarregado...",
+  "teachersTitle": "Gestão de Professores",
+  "addTeacher": "Novo Professor",
+  "editTeacher": "Editar Professor",
+  "teacherName": "Nome Completo",
+  "teacherSubject": "Disciplina Principal",
+  "teacherPhone": "Contacto Telefónico",
+  "teacherEmail": "Email",
+  "noTeachersFound": "Nenhum professor registado.",
+  "classesTitle": "Gestão de Turmas",
+  "addClass": "Nova Turma",
+  "editClass": "Editar Turma",
+  "assignTeacher": "Diretor de Turma",
+  "noClassesFound": "Nenhuma turma registada."
 }

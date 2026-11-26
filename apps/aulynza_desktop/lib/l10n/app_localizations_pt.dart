@@ -70,6 +70,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get menuGuardians => 'Encarregados';
 
   @override
+  String get menuTeachers => 'Professores';
+
+  @override
+  String get menuClasses => 'Turmas';
+
+  @override
   String get dashboardTotalStudents => 'Total de Alunos';
 
   @override
@@ -367,4 +373,43 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get searchGuardianHint => 'Pesquisar encarregado...';
+
+  @override
+  String get teachersTitle => 'Gestão de Professores';
+
+  @override
+  String get addTeacher => 'Novo Professor';
+
+  @override
+  String get editTeacher => 'Editar Professor';
+
+  @override
+  String get teacherName => 'Nome Completo';
+
+  @override
+  String get teacherSubject => 'Disciplina Principal';
+
+  @override
+  String get teacherPhone => 'Contacto Telefónico';
+
+  @override
+  String get teacherEmail => 'Email';
+
+  @override
+  String get noTeachersFound => 'Nenhum professor registado.';
+
+  @override
+  String get classesTitle => 'Gestão de Turmas';
+
+  @override
+  String get addClass => 'Nova Turma';
+
+  @override
+  String get editClass => 'Editar Turma';
+
+  @override
+  String get assignTeacher => 'Diretor de Turma';
+
+  @override
+  String get noClassesFound => 'Nenhuma turma registada.';
 }

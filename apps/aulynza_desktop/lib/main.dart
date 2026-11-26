@@ -9,8 +9,10 @@ import 'src/features/setup/presentation/setup_page.dart';
 import 'src/features/setup/setup_provider.dart';
 import 'src/features/dashboard/presentation/dashboard_page.dart';
 import 'src/features/students/presentation/students_page.dart';
-import 'src/features/enrollments/presentation/enrollments_page.dart'; // Import restaurado
+import 'src/features/enrollments/presentation/enrollments_page.dart';
 import 'src/features/guardians/presentation/guardians_page.dart';
+import 'src/features/teachers/presentation/teachers_page.dart';
+import 'src/features/classes/presentation/classes_page.dart';
 import 'src/features/finance/presentation/finance_page.dart';
 import 'src/features/settings/presentation/settings_page.dart';
 import 'src/shared/layouts/main_layout.dart';
@@ -57,8 +59,10 @@ class AulynzaDesktopApp extends ConsumerWidget {
             routes: [
               GoRoute(path: '/dashboard', builder: (context, state) => const DashboardPage()),
               GoRoute(path: '/students', builder: (context, state) => const StudentsPage()),
-              GoRoute(path: '/enrollments', builder: (context, state) => const EnrollmentsPage()), // Rota restaurada
               GoRoute(path: '/guardians', builder: (context, state) => const GuardiansPage()),
+              GoRoute(path: '/teachers', builder: (context, state) => const TeachersPage()),
+              GoRoute(path: '/classes', builder: (context, state) => const ClassesPage()),
+              GoRoute(path: '/enrollments', builder: (context, state) => const EnrollmentsPage()),
               GoRoute(path: '/finance', builder: (context, state) => const FinancePage()),
               GoRoute(path: '/settings', builder: (context, state) => const SettingsPage()),
             ],

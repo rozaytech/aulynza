@@ -19,6 +19,8 @@
   "menuFinance": "Finance",
   "menuSettings": "Settings",
   "menuGuardians": "Guardians",
+  "menuTeachers": "Teachers",
+  "menuClasses": "Classes",
   "dashboardTotalStudents": "Total Students",
   "dashboardTotalRevenue": "Monthly Revenue",
   "dashboardPendingFees": "Pending Fees",
@@ -116,5 +118,18 @@
   "typePrimary": "Primary School",
   "typeSecondary": "Secondary School (8th - 12th)",
   "typeAll": "Primary and Secondary (1st - 12th)",
-  "searchGuardianHint": "Search guardian..."
+  "searchGuardianHint": "Search guardian...",
+  "teachersTitle": "Teacher Management",
+  "addTeacher": "New Teacher",
+  "editTeacher": "Edit Teacher",
+  "teacherName": "Full Name",
+  "teacherSubject": "Main Subject",
+  "teacherPhone": "Phone Number",
+  "teacherEmail": "Email",
+  "noTeachersFound": "No teachers registered.",
+  "classesTitle": "Class Management",
+  "addClass": "New Class",
+  "editClass": "Edit Class",
+  "assignTeacher": "Class Teacher",
+  "noClassesFound": "No classes registered."
 }

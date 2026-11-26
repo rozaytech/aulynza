@@ -70,6 +70,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuGuardians => 'Guardians';
 
   @override
+  String get menuTeachers => 'Teachers';
+
+  @override
+  String get menuClasses => 'Classes';
+
+  @override
   String get dashboardTotalStudents => 'Total Students';
 
   @override
@@ -367,4 +373,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchGuardianHint => 'Search guardian...';
+
+  @override
+  String get teachersTitle => 'Teacher Management';
+
+  @override
+  String get addTeacher => 'New Teacher';
+
+  @override
+  String get editTeacher => 'Edit Teacher';
+
+  @override
+  String get teacherName => 'Full Name';
+
+  @override
+  String get teacherSubject => 'Main Subject';
+
+  @override
+  String get teacherPhone => 'Phone Number';
+
+  @override
+  String get teacherEmail => 'Email';
+
+  @override
+  String get noTeachersFound => 'No teachers registered.';
+
+  @override
+  String get classesTitle => 'Class Management';
+
+  @override
+  String get addClass => 'New Class';
+
+  @override
+  String get editClass => 'Edit Class';
+
+  @override
+  String get assignTeacher => 'Class Teacher';
+
+  @override
+  String get noClassesFound => 'No classes registered.';
 }

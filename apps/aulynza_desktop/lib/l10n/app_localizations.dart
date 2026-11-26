@@ -212,6 +212,18 @@ abstract class AppLocalizations {
   /// **'Encarregados'**
   String get menuGuardians;
 
+  /// No description provided for @menuTeachers.
+  ///
+  /// In pt, this message translates to:
+  /// **'Professores'**
+  String get menuTeachers;
+
+  /// No description provided for @menuClasses.
+  ///
+  /// In pt, this message translates to:
+  /// **'Turmas'**
+  String get menuClasses;
+
   /// No description provided for @dashboardTotalStudents.
   ///
   /// In pt, this message translates to:
@@ -799,6 +811,84 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Pesquisar encarregado...'**
   String get searchGuardianHint;
+
+  /// No description provided for @teachersTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gestão de Professores'**
+  String get teachersTitle;
+
+  /// No description provided for @addTeacher.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo Professor'**
+  String get addTeacher;
+
+  /// No description provided for @editTeacher.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Professor'**
+  String get editTeacher;
+
+  /// No description provided for @teacherName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome Completo'**
+  String get teacherName;
+
+  /// No description provided for @teacherSubject.
+  ///
+  /// In pt, this message translates to:
+  /// **'Disciplina Principal'**
+  String get teacherSubject;
+
+  /// No description provided for @teacherPhone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Contacto Telefónico'**
+  String get teacherPhone;
+
+  /// No description provided for @teacherEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Email'**
+  String get teacherEmail;
+
+  /// No description provided for @noTeachersFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum professor registado.'**
+  String get noTeachersFound;
+
+  /// No description provided for @classesTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gestão de Turmas'**
+  String get classesTitle;
+
+  /// No description provided for @addClass.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova Turma'**
+  String get addClass;
+
+  /// No description provided for @editClass.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Turma'**
+  String get editClass;
+
+  /// No description provided for @assignTeacher.
+  ///
+  /// In pt, this message translates to:
+  /// **'Diretor de Turma'**
+  String get assignTeacher;
+
+  /// No description provided for @noClassesFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma turma registada.'**
+  String get noClassesFound;
 }
 
 class _AppLocalizationsDelegate

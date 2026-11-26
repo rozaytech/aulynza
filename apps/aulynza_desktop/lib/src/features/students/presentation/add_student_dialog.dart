@@ -5,6 +5,7 @@ import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import '../../../providers/database_provider.dart';
 import '../data/student_repository.dart';
 import '../../guardians/data/guardian_repository.dart';
+import '../../classes/data/class_repository.dart';
 
 class AddStudentDialog extends ConsumerStatefulWidget {
   final String schoolId;
@@ -19,10 +20,9 @@ class AddStudentDialog extends ConsumerStatefulWidget {
 class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
   final _nameController = TextEditingController();
   final _yearController = TextEditingController();
-  final _classController = TextEditingController();
-  final _groupController = TextEditingController();
   
   String? _selectedGuardianId;
+  String? _selectedClassId;
   String _gender = 'M';
   DateTime? _birthDate;
   DateTime _enrollmentDate = DateTime.now();
@@ -37,8 +37,7 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
       final s = widget.studentToEdit!;
       _nameController.text = s.name;
       _yearController.text = s.academicYear;
-      _classController.text = s.className ?? '';
-      _groupController.text = s.classGroup ?? '';
+      _selectedClassId = s.classId;
       _gender = s.gender ?? 'M';
       _birthDate = s.birthDate;
       _enrollmentDate = s.enrollmentDate;
@@ -65,8 +64,7 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
           birthDate: _birthDate,
           gender: _gender,
           academicYear: _yearController.text.trim(),
-          className: _classController.text.trim(),
-          classGroup: _groupController.text.trim(),
+          classId: _selectedClassId,
           guardianId: _selectedGuardianId,
         );
       } else {
@@ -76,8 +74,7 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
           birthDate: _birthDate,
           gender: _gender,
           academicYear: _yearController.text.trim(),
-          className: _classController.text.trim(),
-          classGroup: _groupController.text.trim(),
+          classId: _selectedClassId,
           enrollmentDate: _enrollmentDate,
           guardianId: _selectedGuardianId,
         );
@@ -86,9 +83,7 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
       if (mounted) Navigator.of(context).pop();
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Erro ao guardar: $e')),
-        );
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Erro ao guardar: $e')));
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -99,8 +94,6 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
   void dispose() {
     _nameController.dispose();
     _yearController.dispose();
-    _classController.dispose();
-    _groupController.dispose();
     super.dispose();
   }
 
@@ -109,6 +102,7 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
     final l10n = AppLocalizations.of(context)!;
     final db = ref.watch(databaseProvider);
     final guardianRepo = GuardianRepository(db);
+    final classRepo = ClassRepository(db);
 
     return AlertDialog(
       title: Text(isEditing ? l10n.editStudent : l10n.addStudent),
@@ -118,10 +112,7 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              TextField(
-                controller: _nameController,
-                decoration: InputDecoration(labelText: l10n.studentName, border: const OutlineInputBorder()),
-              ),
+              TextField(controller: _nameController, decoration: InputDecoration(labelText: l10n.studentName, border: const OutlineInputBorder())),
               const SizedBox(height: 16),
               Row(
                 children: [
@@ -158,13 +149,26 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
                 children: [
                   Expanded(child: TextField(controller: _yearController, decoration: InputDecoration(labelText: l10n.academicYear, border: const OutlineInputBorder()))),
                   const SizedBox(width: 16),
-                  Expanded(child: TextField(controller: _classController, decoration: InputDecoration(labelText: l10n.className, border: const OutlineInputBorder()))),
-                  const SizedBox(width: 16),
-                  Expanded(child: TextField(controller: _groupController, decoration: InputDecoration(labelText: l10n.classGroup, border: const OutlineInputBorder()))),
+                  Expanded(
+                    child: StreamBuilder<List<({SchoolClass schoolClass, Teacher? teacher})>>(
+                      stream: classRepo.watchAllClasses(),
+                      builder: (context, snapshot) {
+                        final classes = snapshot.data ?? [];
+                        return DropdownButtonFormField<String>(
+                          initialValue: _selectedClassId,
+                          decoration: InputDecoration(labelText: l10n.className, border: const OutlineInputBorder()),
+                          items: [
+                            const DropdownMenuItem(value: null, child: Text('- Nenhuma -')),
+                            ...classes.map((c) => DropdownMenuItem(value: c.schoolClass.id, child: Text("${c.schoolClass.name} ${c.schoolClass.group ?? ''}".trim()))),
+                          ],
+                          onChanged: (v) => setState(() => _selectedClassId = v),
+                        );
+                      },
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 16),
-              // DROPDOWN DE PESQUISA DE ENCARREGADO
               StreamBuilder<List<Guardian>>(
                 stream: guardianRepo.watchAllGuardians(),
                 builder: (context, snapshot) {
@@ -176,9 +180,7 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
                     label: Text(l10n.selectGuardian),
                     hintText: l10n.searchGuardianHint,
                     expandedInsets: EdgeInsets.zero,
-                    inputDecorationTheme: const InputDecorationTheme(
-                      border: OutlineInputBorder(),
-                    ),
+                    inputDecorationTheme: const InputDecorationTheme(border: OutlineInputBorder()),
                     dropdownMenuEntries: guardians.map((g) => DropdownMenuEntry(value: g.id, label: g.name)).toList(),
                     onSelected: (v) => setState(() => _selectedGuardianId = v),
                   );

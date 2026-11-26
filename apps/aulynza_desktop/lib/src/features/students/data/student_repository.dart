@@ -8,7 +8,7 @@ class StudentRepository {
 
   StudentRepository(this.db);
 
-  Stream<List<({Student student, Guardian? guardian})>> watchAllStudentsWithGuardians() {
+  Stream<List<({Student student, Guardian? guardian, SchoolClass? schoolClass})>> watchAllStudentsWithGuardians() {
     final query = db.select(db.students).join([
       leftOuterJoin(
         db.studentGuardians,
@@ -19,6 +19,10 @@ class StudentRepository {
         db.guardians,
         db.guardians.id.equalsExp(db.studentGuardians.guardianId),
       ),
+      leftOuterJoin(
+        db.schoolClasses,
+        db.schoolClasses.id.equalsExp(db.students.classId),
+      ),
     ])
       ..where(db.students.deletedAt.isNull())
       ..orderBy([OrderingTerm.desc(db.students.createdAt)]);
@@ -28,6 +32,7 @@ class StudentRepository {
         return (
           student: row.readTable(db.students),
           guardian: row.readTableOrNull(db.guardians),
+          schoolClass: row.readTableOrNull(db.schoolClasses),
         );
       }).toList();
     });
@@ -39,8 +44,7 @@ class StudentRepository {
     DateTime? birthDate,
     String? gender,
     required String academicYear,
-    String? className,
-    String? classGroup,
+    String? classId,
     required DateTime enrollmentDate,
     String? guardianId,
   }) async {
@@ -56,8 +60,7 @@ class StudentRepository {
               birthDate: Value(birthDate),
               gender: Value(gender),
               academicYear: academicYear,
-              className: Value(className),
-              classGroup: Value(classGroup),
+              classId: Value(classId),
               enrollmentDate: enrollmentDate,
               createdAt: now,
               updatedAt: now,
@@ -86,8 +89,7 @@ class StudentRepository {
     DateTime? birthDate,
     String? gender,
     required String academicYear,
-    String? className,
-    String? classGroup,
+    String? classId,
     String? guardianId,
   }) async {
     await db.transaction(() async {
@@ -97,8 +99,7 @@ class StudentRepository {
           birthDate: Value(birthDate),
           gender: Value(gender),
           academicYear: Value(academicYear),
-          className: Value(className),
-          classGroup: Value(classGroup),
+          classId: Value(classId),
           updatedAt: Value(DateTime.now()),
         ),
       );
@@ -122,9 +123,7 @@ class StudentRepository {
 
   Future<void> deleteStudent(String id) async {
     await (db.update(db.students)..where((t) => t.id.equals(id))).write(
-      StudentsCompanion(
-        deletedAt: Value(DateTime.now()),
-      ),
+      StudentsCompanion(deletedAt: Value(DateTime.now())),
     );
   }
 }

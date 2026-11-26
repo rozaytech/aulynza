@@ -49,12 +49,23 @@ class Sidebar extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 48),
-          _NavItem(icon: Icons.dashboard, label: l10n.menuDashboard, route: '/dashboard', isActive: location == '/dashboard'),
-          _NavItem(icon: Icons.people, label: l10n.menuStudents, route: '/students', isActive: location == '/students'),
-          _NavItem(icon: Icons.family_restroom, label: l10n.menuGuardians, route: '/guardians', isActive: location == '/guardians'),
-          _NavItem(icon: Icons.assignment, label: l10n.menuEnrollments, route: '/enrollments', isActive: location == '/enrollments'),
-          _NavItem(icon: Icons.account_balance_wallet, label: l10n.menuFinance, route: '/finance', isActive: location == '/finance'),
-          const Spacer(),
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  _NavItem(icon: Icons.dashboard, label: l10n.menuDashboard, route: '/dashboard', isActive: location == '/dashboard'),
+                  _NavItem(icon: Icons.people, label: l10n.menuStudents, route: '/students', isActive: location == '/students'),
+                  _NavItem(icon: Icons.family_restroom, label: l10n.menuGuardians, route: '/guardians', isActive: location == '/guardians'),
+                  _NavItem(icon: Icons.assignment, label: l10n.menuEnrollments, route: '/enrollments', isActive: location == '/enrollments'),
+                  const Divider(color: Colors.white24, height: 24),
+                  _NavItem(icon: Icons.school, label: l10n.menuClasses, route: '/classes', isActive: location == '/classes'),
+                  _NavItem(icon: Icons.person_outline, label: l10n.menuTeachers, route: '/teachers', isActive: location == '/teachers'),
+                  const Divider(color: Colors.white24, height: 24),
+                  _NavItem(icon: Icons.account_balance_wallet, label: l10n.menuFinance, route: '/finance', isActive: location == '/finance'),
+                ],
+              ),
+            ),
+          ),
           _NavItem(icon: Icons.settings, label: l10n.menuSettings, route: '/settings', isActive: location == '/settings'),
           const Divider(color: Colors.white24, height: 1),
           Padding(

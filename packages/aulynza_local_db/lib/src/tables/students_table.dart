@@ -8,8 +8,7 @@ class Students extends Table {
   TextColumn get gender => text().nullable()();
   
   TextColumn get academicYear => text()();
-  TextColumn get className => text().nullable()();
-  TextColumn get classGroup => text().nullable()();
+  TextColumn get classId => text().nullable()(); // FK para SchoolClasses
   DateTimeColumn get enrollmentDate => dateTime()();
   
   TextColumn get status => text().withDefault(const Constant('active'))();
