@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
-import 'package:aulynza_local_db/aulynza_local_db.dart';
 import '../../../providers/database_provider.dart';
 import '../../../providers/school_provider.dart';
 import '../data/payment_repository.dart';

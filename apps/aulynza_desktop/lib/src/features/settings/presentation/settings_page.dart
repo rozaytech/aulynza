@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:file_picker/file_picker.dart';
+import 'package:file_selector/file_selector.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:drift/drift.dart' show Value;
@@ -70,10 +70,12 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   Future<void> _pickLogo() async {
     if (_school == null) return;
 
-    FilePickerResult? result = await FilePicker.platform.pickFiles(type: FileType.image, allowMultiple: false);
+    // Usar file_selector em vez de file_picker
+    const typeGroup = XTypeGroup(label: 'Imagens', extensions: ['jpg', 'jpeg', 'png']);
+    final XFile? file = await openFile(acceptedTypeGroups: [typeGroup]);
 
-    if (result != null && result.files.single.path != null) {
-      final sourceFile = File(result.files.single.path!);
+    if (file != null && file.path.isNotEmpty) {
+      final sourceFile = File(file.path);
       final appDir = await getApplicationDocumentsDirectory();
       final fileName = 'logo_${DateTime.now().millisecondsSinceEpoch}${p.extension(sourceFile.path)}';
       final destFile = File(p.join(appDir.path, fileName));
@@ -191,7 +193,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Wrap( // Usando Wrap para não estourar
+                    Wrap(
                       spacing: 32,
                       runSpacing: 24,
                       crossAxisAlignment: WrapCrossAlignment.start,
@@ -216,7 +218,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                           ),
                         ),
                         SizedBox(
-                          width: 600, // Largura fixa para os campos ao lado do logo
+                          width: 600,
                           child: Column(
                             children: [
                               TextFormField(
