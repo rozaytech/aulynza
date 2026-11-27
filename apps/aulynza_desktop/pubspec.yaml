@@ -45,6 +45,8 @@ flutter:
   uses-material-design: true
   generate: true
 
-# Forçar a versão do archive para resolver o conflito entre pdf e image
+# O pdf ^3.11.1 exige archive ^3.4.0.
+# O image ^4.11.0 exige archive ^4.0.2.
+# Forçamos o image para 4.0.17, que ainda usa archive 3.x.
 dependency_overrides:
-  archive: ^4.0.2
+  image: 4.0.17
