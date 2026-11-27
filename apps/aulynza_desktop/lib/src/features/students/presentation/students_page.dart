@@ -1,4 +1,3 @@
-// ... imports mantêm-se iguais
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
@@ -23,7 +22,6 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
   
   String _searchQuery = '';
   String? _selectedYear;
-  String? _selectedClass;
 
   @override
   void dispose() {
@@ -45,7 +43,6 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // WRAP PARA EVITAR OVERFLOW NO TOPO
           Wrap(
             spacing: 16,
             runSpacing: 16,
@@ -58,9 +55,7 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                 children: [
                   OutlinedButton.icon(
                     onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(l10n.exportComingSoon)),
-                      );
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.exportComingSoon)));
                     },
                     icon: const Icon(Icons.download_outlined),
                     label: Text(l10n.exportBtn),
@@ -109,11 +104,7 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                         borderSide: BorderSide(color: isDark ? Colors.white12 : Colors.black12),
                       ),
                     ),
-                    onChanged: (val) {
-                      setState(() {
-                        _searchQuery = val.toLowerCase();
-                      });
-                    },
+                    onChanged: (val) => setState(() => _searchQuery = val.toLowerCase()),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -123,48 +114,22 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                     builder: (context, snapshot) {
                       final students = snapshot.data ?? [];
                       final uniqueYears = students.map((s) => s.academicYear).toSet().toList()..sort();
-                      final uniqueClasses = students.map((s) => s.className).whereType<String>().toSet().toList()..sort();
 
-                      return Row(
-                        children: [
-                          Expanded(
-                            child: DropdownButtonFormField<String>(
-                              initialValue: _selectedYear,
-                              decoration: InputDecoration(
-                                hintText: l10n.filterYear,
-                                isDense: true,
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                  borderSide: BorderSide(color: isDark ? Colors.white12 : Colors.black12),
-                                ),
-                              ),
-                              items: [
-                                DropdownMenuItem(value: null, child: Text(l10n.all)),
-                                ...uniqueYears.map((y) => DropdownMenuItem(value: y, child: Text(y))),
-                              ],
-                              onChanged: (val) => setState(() => _selectedYear = val),
-                            ),
+                      return DropdownButtonFormField<String>(
+                        initialValue: _selectedYear,
+                        decoration: InputDecoration(
+                          hintText: l10n.filterYear,
+                          isDense: true,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            borderSide: BorderSide(color: isDark ? Colors.white12 : Colors.black12),
                           ),
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: DropdownButtonFormField<String>(
-                              initialValue: _selectedClass,
-                              decoration: InputDecoration(
-                                hintText: l10n.filterClass,
-                                isDense: true,
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                  borderSide: BorderSide(color: isDark ? Colors.white12 : Colors.black12),
-                                ),
-                              ),
-                              items: [
-                                DropdownMenuItem(value: null, child: Text(l10n.all)),
-                                ...uniqueClasses.map((c) => DropdownMenuItem(value: c, child: Text(c))),
-                              ],
-                              onChanged: (val) => setState(() => _selectedClass = val),
-                            ),
-                          ),
+                        ),
+                        items: [
+                          DropdownMenuItem(value: null, child: Text(l10n.all)),
+                          ...uniqueYears.map((y) => DropdownMenuItem(value: y, child: Text(y))),
                         ],
+                        onChanged: (val) => setState(() => _selectedYear = val),
                       );
                     },
                   ),
@@ -174,7 +139,7 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
           ),
           
           Expanded(
-            child: StreamBuilder<List<({Student student, Guardian? guardian})>>(
+            child: StreamBuilder<List<({Student student, Guardian? guardian, SchoolClassData? schoolClass})>>( // TIPO CORRIGIDO
               stream: studentRepo.watchAllStudentsWithGuardians(),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
@@ -186,8 +151,7 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                   final s = record.student;
                   final matchesSearch = s.name.toLowerCase().contains(_searchQuery) || (record.guardian?.name.toLowerCase().contains(_searchQuery) ?? false);
                   final matchesYear = _selectedYear == null || s.academicYear == _selectedYear;
-                  final matchesClass = _selectedClass == null || s.className == _selectedClass;
-                  return matchesSearch && matchesYear && matchesClass;
+                  return matchesSearch && matchesYear;
                 }).toList();
 
                 return Container(
@@ -204,10 +168,10 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                       ? Center(child: Text(l10n.noStudentsFound, style: const TextStyle(color: AppColors.secondary, fontSize: 16)))
                       : SingleChildScrollView(
                           scrollDirection: Axis.vertical,
-                          child: SingleChildScrollView( // SCROLL HORIZONTAL AQUI
+                          child: SingleChildScrollView(
                             scrollDirection: Axis.horizontal,
                             child: SizedBox(
-                              width: 1000, // Largura mínima para a tabela
+                              width: 1000,
                               child: DataTable(
                                 headingTextStyle: TextStyle(fontWeight: FontWeight.bold, color: isDark ? Colors.white70 : AppColors.secondary),
                                 dataTextStyle: TextStyle(color: isDark ? Colors.white : AppColors.text),
@@ -221,7 +185,8 @@ class _StudentsPageState extends ConsumerState<StudentsPage> {
                                 rows: filteredRecords.map((record) {
                                   final student = record.student;
                                   final guardian = record.guardian;
-                                  final classStr = "${student.className ?? '-'} ${student.classGroup ?? ''}".trim();
+                                  final schoolClass = record.schoolClass;
+                                  final classStr = schoolClass != null ? "${schoolClass.name} ${schoolClass.group ?? ''}".trim() : '-';
 
                                   return DataRow(cells: [
                                     DataCell(Row(children: [

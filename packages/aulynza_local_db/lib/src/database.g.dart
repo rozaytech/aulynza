@@ -4002,12 +4002,12 @@ class TeachersCompanion extends UpdateCompanion<Teacher> {
   }
 }
 
-class $SchoolClassesTable extends SchoolClasses
-    with TableInfo<$SchoolClassesTable, SchoolClassesData> {
+class $SchoolClassTable extends SchoolClass
+    with TableInfo<$SchoolClassTable, SchoolClassData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
-  $SchoolClassesTable(this.attachedDatabase, [this._alias]);
+  $SchoolClassTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -4060,9 +4060,9 @@ class $SchoolClassesTable extends SchoolClasses
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
-  static const String $name = 'school_classes';
+  static const String $name = 'school_class';
   @override
-  VerificationContext validateIntegrity(Insertable<SchoolClassesData> instance,
+  VerificationContext validateIntegrity(Insertable<SchoolClassData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -4113,9 +4113,9 @@ class $SchoolClassesTable extends SchoolClasses
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  SchoolClassesData map(Map<String, dynamic> data, {String? tablePrefix}) {
+  SchoolClassData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return SchoolClassesData(
+    return SchoolClassData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
       schoolId: attachedDatabase.typeMapping
@@ -4136,13 +4136,12 @@ class $SchoolClassesTable extends SchoolClasses
   }
 
   @override
-  $SchoolClassesTable createAlias(String alias) {
-    return $SchoolClassesTable(attachedDatabase, alias);
+  $SchoolClassTable createAlias(String alias) {
+    return $SchoolClassTable(attachedDatabase, alias);
   }
 }
 
-class SchoolClassesData extends DataClass
-    implements Insertable<SchoolClassesData> {
+class SchoolClassData extends DataClass implements Insertable<SchoolClassData> {
   final String id;
   final String schoolId;
   final String name;
@@ -4151,7 +4150,7 @@ class SchoolClassesData extends DataClass
   final DateTime createdAt;
   final DateTime updatedAt;
   final DateTime? deletedAt;
-  const SchoolClassesData(
+  const SchoolClassData(
       {required this.id,
       required this.schoolId,
       required this.name,
@@ -4180,8 +4179,8 @@ class SchoolClassesData extends DataClass
     return map;
   }
 
-  SchoolClassesCompanion toCompanion(bool nullToAbsent) {
-    return SchoolClassesCompanion(
+  SchoolClassCompanion toCompanion(bool nullToAbsent) {
+    return SchoolClassCompanion(
       id: Value(id),
       schoolId: Value(schoolId),
       name: Value(name),
@@ -4198,10 +4197,10 @@ class SchoolClassesData extends DataClass
     );
   }
 
-  factory SchoolClassesData.fromJson(Map<String, dynamic> json,
+  factory SchoolClassData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return SchoolClassesData(
+    return SchoolClassData(
       id: serializer.fromJson<String>(json['id']),
       schoolId: serializer.fromJson<String>(json['schoolId']),
       name: serializer.fromJson<String>(json['name']),
@@ -4227,7 +4226,7 @@ class SchoolClassesData extends DataClass
     };
   }
 
-  SchoolClassesData copyWith(
+  SchoolClassData copyWith(
           {String? id,
           String? schoolId,
           String? name,
@@ -4236,7 +4235,7 @@ class SchoolClassesData extends DataClass
           DateTime? createdAt,
           DateTime? updatedAt,
           Value<DateTime?> deletedAt = const Value.absent()}) =>
-      SchoolClassesData(
+      SchoolClassData(
         id: id ?? this.id,
         schoolId: schoolId ?? this.schoolId,
         name: name ?? this.name,
@@ -4246,8 +4245,8 @@ class SchoolClassesData extends DataClass
         updatedAt: updatedAt ?? this.updatedAt,
         deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
       );
-  SchoolClassesData copyWithCompanion(SchoolClassesCompanion data) {
-    return SchoolClassesData(
+  SchoolClassData copyWithCompanion(SchoolClassCompanion data) {
+    return SchoolClassData(
       id: data.id.present ? data.id.value : this.id,
       schoolId: data.schoolId.present ? data.schoolId.value : this.schoolId,
       name: data.name.present ? data.name.value : this.name,
@@ -4261,7 +4260,7 @@ class SchoolClassesData extends DataClass
 
   @override
   String toString() {
-    return (StringBuffer('SchoolClassesData(')
+    return (StringBuffer('SchoolClassData(')
           ..write('id: $id, ')
           ..write('schoolId: $schoolId, ')
           ..write('name: $name, ')
@@ -4280,7 +4279,7 @@ class SchoolClassesData extends DataClass
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is SchoolClassesData &&
+      (other is SchoolClassData &&
           other.id == this.id &&
           other.schoolId == this.schoolId &&
           other.name == this.name &&
@@ -4291,7 +4290,7 @@ class SchoolClassesData extends DataClass
           other.deletedAt == this.deletedAt);
 }
 
-class SchoolClassesCompanion extends UpdateCompanion<SchoolClassesData> {
+class SchoolClassCompanion extends UpdateCompanion<SchoolClassData> {
   final Value<String> id;
   final Value<String> schoolId;
   final Value<String> name;
@@ -4301,7 +4300,7 @@ class SchoolClassesCompanion extends UpdateCompanion<SchoolClassesData> {
   final Value<DateTime> updatedAt;
   final Value<DateTime?> deletedAt;
   final Value<int> rowid;
-  const SchoolClassesCompanion({
+  const SchoolClassCompanion({
     this.id = const Value.absent(),
     this.schoolId = const Value.absent(),
     this.name = const Value.absent(),
@@ -4312,7 +4311,7 @@ class SchoolClassesCompanion extends UpdateCompanion<SchoolClassesData> {
     this.deletedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  SchoolClassesCompanion.insert({
+  SchoolClassCompanion.insert({
     required String id,
     required String schoolId,
     required String name,
@@ -4327,7 +4326,7 @@ class SchoolClassesCompanion extends UpdateCompanion<SchoolClassesData> {
         name = Value(name),
         createdAt = Value(createdAt),
         updatedAt = Value(updatedAt);
-  static Insertable<SchoolClassesData> custom({
+  static Insertable<SchoolClassData> custom({
     Expression<String>? id,
     Expression<String>? schoolId,
     Expression<String>? name,
@@ -4351,7 +4350,7 @@ class SchoolClassesCompanion extends UpdateCompanion<SchoolClassesData> {
     });
   }
 
-  SchoolClassesCompanion copyWith(
+  SchoolClassCompanion copyWith(
       {Value<String>? id,
       Value<String>? schoolId,
       Value<String>? name,
@@ -4361,7 +4360,7 @@ class SchoolClassesCompanion extends UpdateCompanion<SchoolClassesData> {
       Value<DateTime>? updatedAt,
       Value<DateTime?>? deletedAt,
       Value<int>? rowid}) {
-    return SchoolClassesCompanion(
+    return SchoolClassCompanion(
       id: id ?? this.id,
       schoolId: schoolId ?? this.schoolId,
       name: name ?? this.name,
@@ -4409,7 +4408,7 @@ class SchoolClassesCompanion extends UpdateCompanion<SchoolClassesData> {
 
   @override
   String toString() {
-    return (StringBuffer('SchoolClassesCompanion(')
+    return (StringBuffer('SchoolClassCompanion(')
           ..write('id: $id, ')
           ..write('schoolId: $schoolId, ')
           ..write('name: $name, ')
@@ -4436,7 +4435,7 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
       $StudentGuardiansTable(this);
   late final $EnrollmentsTable enrollments = $EnrollmentsTable(this);
   late final $TeachersTable teachers = $TeachersTable(this);
-  late final $SchoolClassesTable schoolClasses = $SchoolClassesTable(this);
+  late final $SchoolClassTable schoolClass = $SchoolClassTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4450,7 +4449,7 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
         studentGuardians,
         enrollments,
         teachers,
-        schoolClasses
+        schoolClass
       ];
   @override
   DriftDatabaseOptions get options =>
@@ -6349,7 +6348,7 @@ typedef $$TeachersTableProcessedTableManager = ProcessedTableManager<
     (Teacher, BaseReferences<_$LocalDatabase, $TeachersTable, Teacher>),
     Teacher,
     PrefetchHooks Function()>;
-typedef $$SchoolClassesTableCreateCompanionBuilder = SchoolClassesCompanion
+typedef $$SchoolClassTableCreateCompanionBuilder = SchoolClassCompanion
     Function({
   required String id,
   required String schoolId,
@@ -6361,7 +6360,7 @@ typedef $$SchoolClassesTableCreateCompanionBuilder = SchoolClassesCompanion
   Value<DateTime?> deletedAt,
   Value<int> rowid,
 });
-typedef $$SchoolClassesTableUpdateCompanionBuilder = SchoolClassesCompanion
+typedef $$SchoolClassTableUpdateCompanionBuilder = SchoolClassCompanion
     Function({
   Value<String> id,
   Value<String> schoolId,
@@ -6374,9 +6373,9 @@ typedef $$SchoolClassesTableUpdateCompanionBuilder = SchoolClassesCompanion
   Value<int> rowid,
 });
 
-class $$SchoolClassesTableFilterComposer
-    extends Composer<_$LocalDatabase, $SchoolClassesTable> {
-  $$SchoolClassesTableFilterComposer({
+class $$SchoolClassTableFilterComposer
+    extends Composer<_$LocalDatabase, $SchoolClassTable> {
+  $$SchoolClassTableFilterComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -6408,9 +6407,9 @@ class $$SchoolClassesTableFilterComposer
       column: $table.deletedAt, builder: (column) => ColumnFilters(column));
 }
 
-class $$SchoolClassesTableOrderingComposer
-    extends Composer<_$LocalDatabase, $SchoolClassesTable> {
-  $$SchoolClassesTableOrderingComposer({
+class $$SchoolClassTableOrderingComposer
+    extends Composer<_$LocalDatabase, $SchoolClassTable> {
+  $$SchoolClassTableOrderingComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -6442,9 +6441,9 @@ class $$SchoolClassesTableOrderingComposer
       column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
 }
 
-class $$SchoolClassesTableAnnotationComposer
-    extends Composer<_$LocalDatabase, $SchoolClassesTable> {
-  $$SchoolClassesTableAnnotationComposer({
+class $$SchoolClassTableAnnotationComposer
+    extends Composer<_$LocalDatabase, $SchoolClassTable> {
+  $$SchoolClassTableAnnotationComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -6476,32 +6475,31 @@ class $$SchoolClassesTableAnnotationComposer
       $composableBuilder(column: $table.deletedAt, builder: (column) => column);
 }
 
-class $$SchoolClassesTableTableManager extends RootTableManager<
+class $$SchoolClassTableTableManager extends RootTableManager<
     _$LocalDatabase,
-    $SchoolClassesTable,
-    SchoolClassesData,
-    $$SchoolClassesTableFilterComposer,
-    $$SchoolClassesTableOrderingComposer,
-    $$SchoolClassesTableAnnotationComposer,
-    $$SchoolClassesTableCreateCompanionBuilder,
-    $$SchoolClassesTableUpdateCompanionBuilder,
+    $SchoolClassTable,
+    SchoolClassData,
+    $$SchoolClassTableFilterComposer,
+    $$SchoolClassTableOrderingComposer,
+    $$SchoolClassTableAnnotationComposer,
+    $$SchoolClassTableCreateCompanionBuilder,
+    $$SchoolClassTableUpdateCompanionBuilder,
     (
-      SchoolClassesData,
-      BaseReferences<_$LocalDatabase, $SchoolClassesTable, SchoolClassesData>
+      SchoolClassData,
+      BaseReferences<_$LocalDatabase, $SchoolClassTable, SchoolClassData>
     ),
-    SchoolClassesData,
+    SchoolClassData,
     PrefetchHooks Function()> {
-  $$SchoolClassesTableTableManager(
-      _$LocalDatabase db, $SchoolClassesTable table)
+  $$SchoolClassTableTableManager(_$LocalDatabase db, $SchoolClassTable table)
       : super(TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
-              $$SchoolClassesTableFilterComposer($db: db, $table: table),
+              $$SchoolClassTableFilterComposer($db: db, $table: table),
           createOrderingComposer: () =>
-              $$SchoolClassesTableOrderingComposer($db: db, $table: table),
+              $$SchoolClassTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
-              $$SchoolClassesTableAnnotationComposer($db: db, $table: table),
+              $$SchoolClassTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback: ({
             Value<String> id = const Value.absent(),
             Value<String> schoolId = const Value.absent(),
@@ -6513,7 +6511,7 @@ class $$SchoolClassesTableTableManager extends RootTableManager<
             Value<DateTime?> deletedAt = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
-              SchoolClassesCompanion(
+              SchoolClassCompanion(
             id: id,
             schoolId: schoolId,
             name: name,
@@ -6535,7 +6533,7 @@ class $$SchoolClassesTableTableManager extends RootTableManager<
             Value<DateTime?> deletedAt = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
-              SchoolClassesCompanion.insert(
+              SchoolClassCompanion.insert(
             id: id,
             schoolId: schoolId,
             name: name,
@@ -6553,20 +6551,20 @@ class $$SchoolClassesTableTableManager extends RootTableManager<
         ));
 }
 
-typedef $$SchoolClassesTableProcessedTableManager = ProcessedTableManager<
+typedef $$SchoolClassTableProcessedTableManager = ProcessedTableManager<
     _$LocalDatabase,
-    $SchoolClassesTable,
-    SchoolClassesData,
-    $$SchoolClassesTableFilterComposer,
-    $$SchoolClassesTableOrderingComposer,
-    $$SchoolClassesTableAnnotationComposer,
-    $$SchoolClassesTableCreateCompanionBuilder,
-    $$SchoolClassesTableUpdateCompanionBuilder,
+    $SchoolClassTable,
+    SchoolClassData,
+    $$SchoolClassTableFilterComposer,
+    $$SchoolClassTableOrderingComposer,
+    $$SchoolClassTableAnnotationComposer,
+    $$SchoolClassTableCreateCompanionBuilder,
+    $$SchoolClassTableUpdateCompanionBuilder,
     (
-      SchoolClassesData,
-      BaseReferences<_$LocalDatabase, $SchoolClassesTable, SchoolClassesData>
+      SchoolClassData,
+      BaseReferences<_$LocalDatabase, $SchoolClassTable, SchoolClassData>
     ),
-    SchoolClassesData,
+    SchoolClassData,
     PrefetchHooks Function()>;
 
 class $LocalDatabaseManager {
@@ -6588,6 +6586,6 @@ class $LocalDatabaseManager {
       $$EnrollmentsTableTableManager(_db, _db.enrollments);
   $$TeachersTableTableManager get teachers =>
       $$TeachersTableTableManager(_db, _db.teachers);
-  $$SchoolClassesTableTableManager get schoolClasses =>
-      $$SchoolClassesTableTableManager(_db, _db.schoolClasses);
+  $$SchoolClassTableTableManager get schoolClass =>
+      $$SchoolClassTableTableManager(_db, _db.schoolClass);
 }

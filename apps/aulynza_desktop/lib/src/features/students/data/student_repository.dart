@@ -8,7 +8,7 @@ class StudentRepository {
 
   StudentRepository(this.db);
 
-  Stream<List<({Student student, Guardian? guardian, SchoolClass? schoolClass})>> watchAllStudentsWithGuardians() {
+  Stream<List<({Student student, Guardian? guardian, SchoolClassData? schoolClass})>> watchAllStudentsWithGuardians() {
     final query = db.select(db.students).join([
       leftOuterJoin(
         db.studentGuardians,
@@ -20,8 +20,8 @@ class StudentRepository {
         db.guardians.id.equalsExp(db.studentGuardians.guardianId),
       ),
       leftOuterJoin(
-        db.schoolClasses,
-        db.schoolClasses.id.equalsExp(db.students.classId),
+        db.schoolClass,
+        db.schoolClass.id.equalsExp(db.students.classId),
       ),
     ])
       ..where(db.students.deletedAt.isNull())
@@ -32,7 +32,7 @@ class StudentRepository {
         return (
           student: row.readTable(db.students),
           guardian: row.readTableOrNull(db.guardians),
-          schoolClass: row.readTableOrNull(db.schoolClasses),
+          schoolClass: row.readTableOrNull(db.schoolClass),
         );
       }).toList();
     });

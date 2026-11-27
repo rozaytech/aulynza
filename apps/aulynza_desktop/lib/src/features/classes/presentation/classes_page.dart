@@ -45,7 +45,7 @@ class ClassesPage extends ConsumerWidget {
           ),
           const SizedBox(height: 24),
           Expanded(
-            child: StreamBuilder<List<({SchoolClass schoolClass, Teacher? teacher})>>(
+            child: StreamBuilder<List<({SchoolClassData schoolClass, Teacher? teacher})>>(
               stream: repo.watchAllClasses(),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {

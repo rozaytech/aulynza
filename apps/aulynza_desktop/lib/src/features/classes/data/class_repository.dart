@@ -8,17 +8,17 @@ class ClassRepository {
 
   ClassRepository(this.db);
 
-  Stream<List<({SchoolClass schoolClass, Teacher? teacher})>> watchAllClasses() {
-    final query = db.select(db.schoolClasses).join([
-      leftOuterJoin(db.teachers, db.teachers.id.equalsExp(db.schoolClasses.teacherId))
+  Stream<List<({SchoolClassData schoolClass, Teacher? teacher})>> watchAllClasses() {
+    final query = db.select(db.schoolClass).join([
+      leftOuterJoin(db.teachers, db.teachers.id.equalsExp(db.schoolClass.teacherId))
     ])
-      ..where(db.schoolClasses.deletedAt.isNull())
-      ..orderBy([OrderingTerm.asc(db.schoolClasses.name)]);
+      ..where(db.schoolClass.deletedAt.isNull())
+      ..orderBy([OrderingTerm.asc(db.schoolClass.name)]);
 
     return query.watch().map((rows) {
       return rows.map((row) {
         return (
-          schoolClass: row.readTable(db.schoolClasses),
+          schoolClass: row.readTable(db.schoolClass),
           teacher: row.readTableOrNull(db.teachers),
         );
       }).toList();
@@ -32,8 +32,8 @@ class ClassRepository {
     String? teacherId,
   }) async {
     final now = DateTime.now();
-    await db.into(db.schoolClasses).insert(
-      SchoolClassesCompanion.insert(
+    await db.into(db.schoolClass).insert(
+      SchoolClassCompanion.insert(
         id: _uuid.v4(),
         schoolId: schoolId,
         name: name,
@@ -51,8 +51,8 @@ class ClassRepository {
     String? group,
     String? teacherId,
   }) async {
-    await (db.update(db.schoolClasses)..where((t) => t.id.equals(id))).write(
-      SchoolClassesCompanion(
+    await (db.update(db.schoolClass)..where((t) => t.id.equals(id))).write(
+      SchoolClassCompanion(
         name: Value(name),
         group: Value(group),
         teacherId: Value(teacherId),
@@ -62,8 +62,8 @@ class ClassRepository {
   }
 
   Future<void> deleteClass(String id) async {
-    await (db.update(db.schoolClasses)..where((t) => t.id.equals(id))).write(
-      SchoolClassesCompanion(deletedAt: Value(DateTime.now())),
+    await (db.update(db.schoolClass)..where((t) => t.id.equals(id))).write(
+      SchoolClassCompanion(deletedAt: Value(DateTime.now())),
     );
   }
 }

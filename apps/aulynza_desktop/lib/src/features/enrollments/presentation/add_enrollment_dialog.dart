@@ -80,7 +80,7 @@ class _AddEnrollmentDialogState extends ConsumerState<AddEnrollmentDialog> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            StreamBuilder<List<({Student student, Guardian? guardian})>>(
+            StreamBuilder<List<({Student student, Guardian? guardian, SchoolClassData? schoolClass})>>( // TIPO CORRIGIDO
               stream: studentRepo.watchAllStudentsWithGuardians(),
               builder: (context, snapshot) {
                 final records = snapshot.data ?? [];

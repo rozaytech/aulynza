@@ -1,11 +1,11 @@
 import 'package:drift/drift.dart';
 
-class SchoolClasses extends Table {
+class SchoolClass extends Table {
   TextColumn get id => text()();
   TextColumn get schoolId => text()();
-  TextColumn get name => text()(); // Ex: "10ª Classe"
-  TextColumn get group => text().nullable()(); // Ex: "A"
-  TextColumn get teacherId => text().nullable()(); // Diretor de turma
+  TextColumn get name => text()();
+  TextColumn get group => text().nullable()();
+  TextColumn get teacherId => text().nullable()();
   
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();

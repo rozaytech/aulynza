@@ -8,7 +8,7 @@ import '../data/class_repository.dart';
 
 class AddClassDialog extends ConsumerStatefulWidget {
   final String schoolId;
-  final SchoolClass? classToEdit;
+  final SchoolClassData? classToEdit; // ALTERADO AQUI
 
   const AddClassDialog({super.key, required this.schoolId, this.classToEdit});
 

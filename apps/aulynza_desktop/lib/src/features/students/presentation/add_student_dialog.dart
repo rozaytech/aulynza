@@ -150,7 +150,7 @@ class _AddStudentDialogState extends ConsumerState<AddStudentDialog> {
                   Expanded(child: TextField(controller: _yearController, decoration: InputDecoration(labelText: l10n.academicYear, border: const OutlineInputBorder()))),
                   const SizedBox(width: 16),
                   Expanded(
-                    child: StreamBuilder<List<({SchoolClass schoolClass, Teacher? teacher})>>(
+                    child: StreamBuilder<List<({SchoolClassData schoolClass, Teacher? teacher})>>(
                       stream: classRepo.watchAllClasses(),
                       builder: (context, snapshot) {
                         final classes = snapshot.data ?? [];
