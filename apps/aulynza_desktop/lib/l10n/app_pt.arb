@@ -23,6 +23,8 @@
   "menuClasses": "Turmas",
   "menuSubjects": "Disciplinas",
   "menuGrades": "Notas",
+  "menuAttendance": "Assiduidade",
+  "menuCharges": "Cobranças",
   "dashboardTotalStudents": "Total de Alunos",
   "dashboardTotalRevenue": "Receita Mensal",
   "dashboardPendingFees": "Propinas Pendentes",
@@ -160,7 +162,6 @@
   "close": "Fechar",
   "gradesTitle": "Lançamento de Notas",
   "selectClassAndAssessment": "Selecione a Turma, a Disciplina e a Avaliação para Lançar as Notas.",
-  "menuAttendance": "Assiduidade",
   "attendanceTitle": "Controlo de Assiduidade",
   "selectClass": "Selecionar Turma",
   "date": "Data",
@@ -168,5 +169,12 @@
   "colStatus": "Estado",
   "statusPresent": "Presente",
   "statusAbsent": "Falta",
-  "statusJustified": "Justificada"
+  "statusJustified": "Justificada",
+  "chargesTitle": "Gestão de Cobranças",
+  "generateCharges": "Gerar Cobranças em Massa",
+  "chargeDescription": "Descrição (Ex: Propina de Outubro)",
+  "generateBtn": "Gerar",
+  "pendingCharges": "Dívidas Pendentes",
+  "noPendingCharges": "Nenhuma Dívida Pendente.",
+  "dueDate": "Data de Vencimento"
 }

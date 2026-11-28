@@ -23,6 +23,8 @@
   "menuClasses": "Classes",
   "menuSubjects": "Subjects",
   "menuGrades": "Grades",
+  "menuAttendance": "Attendance",
+  "menuCharges": "Charges",
   "dashboardTotalStudents": "Total Students",
   "dashboardTotalRevenue": "Monthly Revenue",
   "dashboardPendingFees": "Pending Fees",
@@ -146,7 +148,6 @@
   "close": "Close",
   "gradesTitle": "Grade Entry",
   "selectClassAndAssessment": "Select the Class, Subject, and Assessment to Enter Grades.",
-  "menuAttendance": "Attendance",
   "attendanceTitle": "Attendance Control",
   "selectClass": "Select Class",
   "date": "Date",
@@ -154,5 +155,12 @@
   "colStatus": "Status",
   "statusPresent": "Present",
   "statusAbsent": "Absent",
-  "statusJustified": "Justified"
+  "statusJustified": "Justified",
+  "chargesTitle": "Charge Management",
+  "generateCharges": "Generate Bulk Charges",
+  "chargeDescription": "Description (e.g., October Tuition)",
+  "generateBtn": "Generate",
+  "pendingCharges": "Pending Charges",
+  "noPendingCharges": "No Pending Charges.",
+  "dueDate": "Due Date"
 }

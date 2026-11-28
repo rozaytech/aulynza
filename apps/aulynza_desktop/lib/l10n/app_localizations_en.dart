@@ -82,6 +82,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuGrades => 'Grades';
 
   @override
+  String get menuAttendance => 'Attendance';
+
+  @override
+  String get menuCharges => 'Charges';
+
+  @override
   String get dashboardTotalStudents => 'Total Students';
 
   @override
@@ -457,9 +463,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Select the Class, Subject, and Assessment to Enter Grades.';
 
   @override
-  String get menuAttendance => 'Attendance';
-
-  @override
   String get attendanceTitle => 'Attendance Control';
 
   @override
@@ -482,4 +485,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statusJustified => 'Justified';
+
+  @override
+  String get chargesTitle => 'Charge Management';
+
+  @override
+  String get generateCharges => 'Generate Bulk Charges';
+
+  @override
+  String get chargeDescription => 'Description (e.g., October Tuition)';
+
+  @override
+  String get generateBtn => 'Generate';
+
+  @override
+  String get pendingCharges => 'Pending Charges';
+
+  @override
+  String get noPendingCharges => 'No Pending Charges.';
+
+  @override
+  String get dueDate => 'Due Date';
 }

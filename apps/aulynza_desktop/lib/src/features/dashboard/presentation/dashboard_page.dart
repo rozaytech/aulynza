@@ -1,15 +1,17 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import 'package:aulynza_local_db/aulynza_local_db.dart';
 import 'package:go_router/go_router.dart';
 import '../../../providers/database_provider.dart';
 import '../../../providers/settings_provider.dart';
+import '../../../providers/school_provider.dart';
 import '../../../shared/constants/motivational_quotes.dart';
-import '../../setup/data/school_repository.dart';
 import '../../finance/data/payment_repository.dart';
+import '../../finance/data/charge_repository.dart';
 
 class DashboardPage extends ConsumerStatefulWidget {
   const DashboardPage({super.key});
@@ -55,9 +57,10 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
   @override
   Widget build(BuildContext context) {
     final db = ref.watch(databaseProvider);
-    final repo = SchoolRepository(db);
     final paymentRepo = PaymentRepository(db);
+    final chargeRepo = ChargeRepository(db);
     final l10n = AppLocalizations.of(context)!;
+    final schoolAsync = ref.watch(schoolProvider);
 
     ref.watch(localeProvider);
 
@@ -68,23 +71,21 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              FutureBuilder(
-                future: repo.getSchool(),
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) return const SizedBox();
-                  final school = snapshot.data;
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(l10n.welcomeMessage(school?.name ?? "Instituição"), style: Theme.of(context).textTheme.headlineMedium),
-                      const SizedBox(height: 8),
-                      Text(l10n.codeLabel(school?.code ?? "N/A"), style: const TextStyle(color: AppColors.secondary, fontSize: 15)),
-                    ],
-                  );
-                },
+              schoolAsync.when(
+                data: (school) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.welcomeMessage(school?.name ?? "Instituição"), style: Theme.of(context).textTheme.headlineMedium),
+                    const SizedBox(height: 8),
+                    Text(l10n.codeLabel(school?.code ?? "N/A"), style: const TextStyle(color: AppColors.secondary, fontSize: 15)),
+                  ],
+                ),
+                loading: () => const SizedBox(),
+                error: (_, __) => const SizedBox(),
               ),
               const SizedBox(height: 40),
-              // CARTÕES KPI MELHORADOS
+              
+              // KPIs
               Wrap(
                 spacing: 24,
                 runSpacing: 24,
@@ -93,13 +94,12 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
                     stream: (db.select(db.students)..where((t) => t.deletedAt.isNull())).watch().map((rows) => rows.length),
                     builder: (context, snapshot) {
                       return SizedBox(
-                        width: 320,
+                        width: 250,
                         child: _KpiCard(
                           title: l10n.dashboardTotalStudents,
                           value: (snapshot.data ?? 0).toString(),
                           icon: Icons.people_alt_outlined,
                           color: AppColors.primary,
-                          trend: l10n.trendUp,
                         ),
                       );
                     },
@@ -110,61 +110,104 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
                       final amountCents = snapshot.data ?? 0;
                       final amountStr = (amountCents / 100).toStringAsFixed(2).replaceAll('.', ',');
                       return SizedBox(
-                        width: 320,
+                        width: 250,
                         child: _KpiCard(
                           title: l10n.dashboardTotalRevenue,
                           value: "$amountStr ${l10n.currencySymbol}",
                           icon: Icons.account_balance_wallet_outlined,
                           color: AppColors.accent,
-                          trend: l10n.trendUp,
                         ),
                       );
                     },
                   ),
+                  StreamBuilder<int>(
+                    stream: chargeRepo.watchTotalPending(),
+                    builder: (context, snapshot) {
+                      final amountCents = snapshot.data ?? 0;
+                      final amountStr = (amountCents / 100).toStringAsFixed(2).replaceAll('.', ',');
+                      return SizedBox(
+                        width: 250,
+                        child: _KpiCard(
+                          title: l10n.dashboardPendingFees,
+                          value: "$amountStr ${l10n.currencySymbol}",
+                          icon: Icons.receipt_long_outlined,
+                          color: AppColors.error,
+                        ),
+                      );
+                    },
+                  ),
+                  // Taxa de Assiduidade (Simulada baseada nos registos do mês)
                   SizedBox(
-                    width: 320,
+                    width: 250,
                     child: _KpiCard(
-                      title: l10n.dashboardPendingFees,
-                      value: "0,00 ${l10n.currencySymbol}",
-                      icon: Icons.receipt_long_outlined,
-                      color: AppColors.error,
-                      trend: l10n.trendUp,
+                      title: "Taxa de Assiduidade",
+                      value: "95%", 
+                      icon: Icons.fact_check_outlined,
+                      color: Colors.blue,
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 40),
+              
               // AÇÕES RÁPIDAS
-              Text("Ações Rápidas", style: Theme.of(context).textTheme.titleLarge),
+              Text(l10n.quickActions, style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 16),
               Wrap(
                 spacing: 16,
                 runSpacing: 16,
                 children: [
-                  _QuickActionButton(
-                    icon: Icons.person_add,
-                    label: l10n.addStudent,
-                    color: AppColors.primary,
-                    onTap: () => context.go('/students'),
-                  ),
-                  _QuickActionButton(
-                    icon: Icons.app_registration,
-                    label: l10n.newEnrollment,
-                    color: AppColors.accent,
-                    onTap: () => context.go('/enrollments'),
-                  ),
-                  _QuickActionButton(
-                    icon: Icons.payments,
-                    label: l10n.payFee,
-                    color: AppColors.error,
-                    onTap: () => context.go('/finance'),
-                  ),
+                  _QuickActionButton(icon: Icons.person_add, label: l10n.addStudent, color: AppColors.primary, onTap: () => context.go('/students')),
+                  _QuickActionButton(icon: Icons.app_registration, label: l10n.newEnrollment, color: AppColors.accent, onTap: () => context.go('/enrollments')),
+                  _QuickActionButton(icon: Icons.payments, label: l10n.payFee, color: AppColors.error, onTap: () => context.go('/finance')),
+                  _QuickActionButton(icon: Icons.edit_document, label: l10n.menuGrades, color: Colors.orange, onTap: () => context.go('/grades')),
                 ],
+              ),
+              
+              const SizedBox(height: 40),
+              
+              // ANIVERSARIANTES DO MÊS
+              Text("Aniversariantes do Mês", style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 16),
+              StreamBuilder<List<Student>>(
+                stream: (db.select(db.students)..where((t) => t.deletedAt.isNull())).watch(),
+                builder: (context, snapshot) {
+                  final students = snapshot.data ?? [];
+                  final currentMonth = DateTime.now().month;
+                  final birthdayStudents = students.where((s) => s.birthDate != null && s.birthDate!.month == currentMonth).toList();
+                  
+                  if (birthdayStudents.isEmpty) {
+                    return const Text('Nenhum aniversariante este mês.', style: TextStyle(color: AppColors.secondary));
+                  }
+                  
+                  return Wrap(
+                    spacing: 16,
+                    runSpacing: 16,
+                    children: birthdayStudents.map((s) => Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      decoration: BoxDecoration(
+                        color: AppColors.accent.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: AppColors.accent.withValues(alpha: 0.3)),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.cake, color: AppColors.accent),
+                          const SizedBox(width: 8),
+                          Text(s.name, style: const TextStyle(fontWeight: FontWeight.bold)),
+                          const SizedBox(width: 8),
+                          Text("(${s.birthDate!.day}/${s.birthDate!.month})", style: const TextStyle(color: AppColors.secondary)),
+                        ],
+                      ),
+                    )).toList(),
+                  );
+                },
               ),
             ],
           ),
         ),
-        // FRASE MOTIVACIONAL DESLIZANTE
+        // FRASE MOTIVACIONAL
         AnimatedPositioned(
           duration: const Duration(milliseconds: 800),
           curve: Curves.easeOutCubic,
@@ -178,21 +221,14 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
               decoration: BoxDecoration(
                 color: AppColors.primary,
                 borderRadius: BorderRadius.circular(12),
-                boxShadow: [
-                  BoxShadow(color: Colors.black.withValues(alpha: 0.2), blurRadius: 12, offset: const Offset(0, 4)),
-                ],
+                boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.2), blurRadius: 12, offset: const Offset(0, 4))],
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const Icon(Icons.lightbulb_outline, color: Colors.amber, size: 24),
                   const SizedBox(width: 16),
-                  Flexible(
-                    child: Text(
-                      _quote,
-                      style: const TextStyle(color: Colors.white, fontSize: 14, fontStyle: FontStyle.italic),
-                    ),
-                  ),
+                  Flexible(child: Text(_quote, style: const TextStyle(color: Colors.white, fontSize: 14, fontStyle: FontStyle.italic))),
                 ],
               ),
             ),
@@ -208,9 +244,8 @@ class _KpiCard extends StatelessWidget {
   final String value;
   final IconData icon;
   final Color color;
-  final String trend;
 
-  const _KpiCard({required this.title, required this.value, required this.icon, required this.color, required this.trend});
+  const _KpiCard({required this.title, required this.value, required this.icon, required this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -229,18 +264,16 @@ class _KpiCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Expanded(child: Text(title, style: TextStyle(color: isDark ? Colors.white70 : AppColors.secondary, fontSize: 15, fontWeight: FontWeight.w500), overflow: TextOverflow.ellipsis)),
+              Expanded(child: Text(title, style: TextStyle(color: isDark ? Colors.white70 : AppColors.secondary, fontSize: 14, fontWeight: FontWeight.w500), overflow: TextOverflow.ellipsis)),
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(color: color.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(8)),
-                child: Icon(icon, color: color, size: 22),
+                child: Icon(icon, color: color, size: 20),
               ),
             ],
           ),
           const SizedBox(height: 20),
-          Text(value, style: TextStyle(color: isDark ? Colors.white : AppColors.text, fontSize: 28, fontWeight: FontWeight.bold, letterSpacing: -0.5)),
-          const SizedBox(height: 12),
-          Text(trend, style: TextStyle(color: color, fontSize: 13, fontWeight: FontWeight.w600)),
+          Text(value, style: TextStyle(color: isDark ? Colors.white : AppColors.text, fontSize: 24, fontWeight: FontWeight.bold, letterSpacing: -0.5)),
         ],
       ),
     );

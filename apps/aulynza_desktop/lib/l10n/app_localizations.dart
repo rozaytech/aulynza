@@ -236,6 +236,18 @@ abstract class AppLocalizations {
   /// **'Notas'**
   String get menuGrades;
 
+  /// No description provided for @menuAttendance.
+  ///
+  /// In pt, this message translates to:
+  /// **'Assiduidade'**
+  String get menuAttendance;
+
+  /// No description provided for @menuCharges.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cobranças'**
+  String get menuCharges;
+
   /// No description provided for @dashboardTotalStudents.
   ///
   /// In pt, this message translates to:
@@ -974,12 +986,6 @@ abstract class AppLocalizations {
   /// **'Selecione a Turma, a Disciplina e a Avaliação para Lançar as Notas.'**
   String get selectClassAndAssessment;
 
-  /// No description provided for @menuAttendance.
-  ///
-  /// In pt, this message translates to:
-  /// **'Assiduidade'**
-  String get menuAttendance;
-
   /// No description provided for @attendanceTitle.
   ///
   /// In pt, this message translates to:
@@ -1027,6 +1033,48 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Justificada'**
   String get statusJustified;
+
+  /// No description provided for @chargesTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gestão de Cobranças'**
+  String get chargesTitle;
+
+  /// No description provided for @generateCharges.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerar Cobranças em Massa'**
+  String get generateCharges;
+
+  /// No description provided for @chargeDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descrição (Ex: Propina de Outubro)'**
+  String get chargeDescription;
+
+  /// No description provided for @generateBtn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerar'**
+  String get generateBtn;
+
+  /// No description provided for @pendingCharges.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dívidas Pendentes'**
+  String get pendingCharges;
+
+  /// No description provided for @noPendingCharges.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma Dívida Pendente.'**
+  String get noPendingCharges;
+
+  /// No description provided for @dueDate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data de Vencimento'**
+  String get dueDate;
 }
 
 class _AppLocalizationsDelegate

@@ -16,7 +16,8 @@ import 'tables/subjects_table.dart';
 import 'tables/class_subjects_table.dart';
 import 'tables/assessments_table.dart';
 import 'tables/grades_table.dart';
-import 'tables/attendance_records_table.dart'; // NOVO
+import 'tables/attendance_records_table.dart';
+import 'tables/student_charges_table.dart'; // NOVO
 
 part 'database.g.dart';
 
@@ -34,13 +35,14 @@ part 'database.g.dart';
   ClassSubjects,
   Assessments, 
   Grades, 
-  AttendanceRecords, // NOVO
+  AttendanceRecords, 
+  StudentCharges, // NOVO
 ])
 class LocalDatabase extends _$LocalDatabase {
   LocalDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 15;
+  int get schemaVersion => 16;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(

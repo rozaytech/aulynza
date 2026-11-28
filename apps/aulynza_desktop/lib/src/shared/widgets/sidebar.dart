@@ -75,12 +75,13 @@ class Sidebar extends ConsumerWidget {
                   _NavItem(icon: Icons.person_rounded, label: l10n.menuTeachers, route: '/teachers', isActive: location == '/teachers'),
                   _NavItem(icon: Icons.menu_book_rounded, label: l10n.menuSubjects, route: '/subjects', isActive: location == '/subjects'),
                   _NavItem(icon: Icons.edit_document, label: l10n.menuGrades, route: '/grades', isActive: location == '/grades'),
-                  _NavItem(icon: Icons.fact_check_rounded, label: l10n.menuAttendance, route: '/attendance', isActive: location == '/attendance'), // NOVO
+                  _NavItem(icon: Icons.fact_check_rounded, label: l10n.menuAttendance, route: '/attendance', isActive: location == '/attendance'),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
                     child: Divider(color: Colors.white.withValues(alpha: 0.1), height: 1),
                   ),
                   _NavItem(icon: Icons.account_balance_wallet_rounded, label: l10n.menuFinance, route: '/finance', isActive: location == '/finance'),
+                  _NavItem(icon: Icons.playlist_add_check, label: l10n.menuCharges, route: '/charges', isActive: location == '/charges'), // NOVO
                 ],
               ),
             ),

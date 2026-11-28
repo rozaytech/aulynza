@@ -82,6 +82,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get menuGrades => 'Notas';
 
   @override
+  String get menuAttendance => 'Assiduidade';
+
+  @override
+  String get menuCharges => 'Cobranças';
+
+  @override
   String get dashboardTotalStudents => 'Total de Alunos';
 
   @override
@@ -457,9 +463,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Selecione a Turma, a Disciplina e a Avaliação para Lançar as Notas.';
 
   @override
-  String get menuAttendance => 'Assiduidade';
-
-  @override
   String get attendanceTitle => 'Controlo de Assiduidade';
 
   @override
@@ -483,4 +486,25 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get statusJustified => 'Justificada';
+
+  @override
+  String get chargesTitle => 'Gestão de Cobranças';
+
+  @override
+  String get generateCharges => 'Gerar Cobranças em Massa';
+
+  @override
+  String get chargeDescription => 'Descrição (Ex: Propina de Outubro)';
+
+  @override
+  String get generateBtn => 'Gerar';
+
+  @override
+  String get pendingCharges => 'Dívidas Pendentes';
+
+  @override
+  String get noPendingCharges => 'Nenhuma Dívida Pendente.';
+
+  @override
+  String get dueDate => 'Data de Vencimento';
 }
