@@ -79,6 +79,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuSubjects => 'Subjects';
 
   @override
+  String get menuGrades => 'Grades';
+
+  @override
   String get dashboardTotalStudents => 'Total Students';
 
   @override
@@ -439,4 +442,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noSubjectsFound => 'No subjects registered.';
+
+  @override
+  String get curriculumTitle => 'Curriculum';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get gradesTitle => 'Grade Entry';
+
+  @override
+  String get selectClassAndAssessment =>
+      'Select the Class, Subject, and Assessment to enter grades.';
 }

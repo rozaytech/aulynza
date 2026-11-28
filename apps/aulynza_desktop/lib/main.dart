@@ -13,7 +13,8 @@ import 'src/features/enrollments/presentation/enrollments_page.dart';
 import 'src/features/guardians/presentation/guardians_page.dart';
 import 'src/features/teachers/presentation/teachers_page.dart';
 import 'src/features/classes/presentation/classes_page.dart';
-import 'src/features/subjects/presentation/subjects_page.dart'; // NOVO
+import 'src/features/subjects/presentation/subjects_page.dart';
+import 'src/features/grades/presentation/grades_page.dart'; // NOVO
 import 'src/features/finance/presentation/finance_page.dart';
 import 'src/features/settings/presentation/settings_page.dart';
 import 'src/shared/layouts/main_layout.dart';
@@ -63,7 +64,8 @@ class AulynzaDesktopApp extends ConsumerWidget {
               GoRoute(path: '/guardians', builder: (context, state) => const GuardiansPage()),
               GoRoute(path: '/teachers', builder: (context, state) => const TeachersPage()),
               GoRoute(path: '/classes', builder: (context, state) => const ClassesPage()),
-              GoRoute(path: '/subjects', builder: (context, state) => const SubjectsPage()), // NOVO
+              GoRoute(path: '/subjects', builder: (context, state) => const SubjectsPage()),
+              GoRoute(path: '/grades', builder: (context, state) => const GradesPage()), // NOVO
               GoRoute(path: '/enrollments', builder: (context, state) => const EnrollmentsPage()),
               GoRoute(path: '/finance', builder: (context, state) => const FinancePage()),
               GoRoute(path: '/settings', builder: (context, state) => const SettingsPage()),

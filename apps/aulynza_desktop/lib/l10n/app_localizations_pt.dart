@@ -79,6 +79,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get menuSubjects => 'Disciplinas';
 
   @override
+  String get menuGrades => 'Notas';
+
+  @override
   String get dashboardTotalStudents => 'Total de Alunos';
 
   @override
@@ -439,4 +442,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get noSubjectsFound => 'Nenhuma disciplina registada.';
+
+  @override
+  String get curriculumTitle => 'Grade Curricular';
+
+  @override
+  String get close => 'Fechar';
+
+  @override
+  String get gradesTitle => 'Lançamento de Notas';
+
+  @override
+  String get selectClassAndAssessment =>
+      'Selecione a Turma, a Disciplina e a Avaliação para lançar as notas.';
 }

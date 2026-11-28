@@ -22,6 +22,7 @@
   "menuTeachers": "Teachers",
   "menuClasses": "Classes",
   "menuSubjects": "Subjects",
+  "menuGrades": "Grades",
   "dashboardTotalStudents": "Total Students",
   "dashboardTotalRevenue": "Monthly Revenue",
   "dashboardPendingFees": "Pending Fees",
@@ -140,5 +141,9 @@
   "editSubject": "Edit Subject",
   "subjectName": "Subject Name",
   "subjectCode": "Code (e.g. MAT)",
-  "noSubjectsFound": "No subjects registered."
+  "noSubjectsFound": "No subjects registered.",
+  "curriculumTitle": "Curriculum",
+  "close": "Close",
+  "gradesTitle": "Grade Entry",
+  "selectClassAndAssessment": "Select the Class, Subject, and Assessment to enter grades."
 }

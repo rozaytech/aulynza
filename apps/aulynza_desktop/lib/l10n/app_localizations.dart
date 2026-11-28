@@ -230,6 +230,12 @@ abstract class AppLocalizations {
   /// **'Disciplinas'**
   String get menuSubjects;
 
+  /// No description provided for @menuGrades.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas'**
+  String get menuGrades;
+
   /// No description provided for @dashboardTotalStudents.
   ///
   /// In pt, this message translates to:
@@ -943,6 +949,30 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Nenhuma disciplina registada.'**
   String get noSubjectsFound;
+
+  /// No description provided for @curriculumTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Grade Curricular'**
+  String get curriculumTitle;
+
+  /// No description provided for @close.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar'**
+  String get close;
+
+  /// No description provided for @gradesTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lançamento de Notas'**
+  String get gradesTitle;
+
+  /// No description provided for @selectClassAndAssessment.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecione a Turma, a Disciplina e a Avaliação para lançar as notas.'**
+  String get selectClassAndAssessment;
 }
 
 class _AppLocalizationsDelegate

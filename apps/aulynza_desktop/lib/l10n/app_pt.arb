@@ -22,6 +22,7 @@
   "menuTeachers": "Professores",
   "menuClasses": "Turmas",
   "menuSubjects": "Disciplinas",
+  "menuGrades": "Notas",
   "dashboardTotalStudents": "Total de Alunos",
   "dashboardTotalRevenue": "Receita Mensal",
   "dashboardPendingFees": "Propinas Pendentes",
@@ -154,5 +155,9 @@
   "editSubject": "Editar Disciplina",
   "subjectName": "Nome da Disciplina",
   "subjectCode": "Código (Ex: MAT)",
-  "noSubjectsFound": "Nenhuma disciplina registada."
+  "noSubjectsFound": "Nenhuma disciplina registada.",
+  "curriculumTitle": "Grade Curricular",
+  "close": "Fechar",
+  "gradesTitle": "Lançamento de Notas",
+  "selectClassAndAssessment": "Selecione a Turma, a Disciplina e a Avaliação para lançar as notas."
 }

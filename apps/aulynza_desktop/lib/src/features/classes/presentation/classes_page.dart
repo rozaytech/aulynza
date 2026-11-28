@@ -7,6 +7,7 @@ import '../../../providers/database_provider.dart';
 import '../../setup/data/school_repository.dart';
 import '../data/class_repository.dart';
 import 'add_class_dialog.dart';
+import 'manage_curriculum_dialog.dart'; // NOVO
 
 class ClassesPage extends ConsumerWidget {
   const ClassesPage({super.key});
@@ -81,6 +82,17 @@ class ClassesPage extends ConsumerWidget {
                             DataCell(Text(c.group ?? '-')),
                             DataCell(Text(t?.name ?? '-')),
                             DataCell(Row(children: [
+                              // BOTÃO DA GRADE CURRICULAR
+                              IconButton(
+                                icon: const Icon(Icons.menu_book, size: 20, color: AppColors.accent),
+                                tooltip: l10n.curriculumTitle,
+                                onPressed: () async {
+                                  final school = await schoolRepo.getSchool();
+                                  if (school != null && context.mounted) {
+                                    showDialog(context: context, builder: (_) => ManageCurriculumDialog(schoolId: school.id, schoolClass: c));
+                                  }
+                                },
+                              ),
                               IconButton(
                                 icon: const Icon(Icons.edit_outlined, size: 20, color: AppColors.primary),
                                 onPressed: () async {
