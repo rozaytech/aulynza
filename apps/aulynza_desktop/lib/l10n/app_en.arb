@@ -145,5 +145,14 @@
   "curriculumTitle": "Curriculum",
   "close": "Close",
   "gradesTitle": "Grade Entry",
-  "selectClassAndAssessment": "Select the Class, Subject, and Assessment to Enter Grades."
+  "selectClassAndAssessment": "Select the Class, Subject, and Assessment to Enter Grades.",
+  "menuAttendance": "Attendance",
+  "attendanceTitle": "Attendance Control",
+  "selectClass": "Select Class",
+  "date": "Date",
+  "selectClassToStart": "Select a Class to Start the Roll Call.",
+  "colStatus": "Status",
+  "statusPresent": "Present",
+  "statusAbsent": "Absent",
+  "statusJustified": "Justified"
 }

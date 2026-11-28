@@ -455,4 +455,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get selectClassAndAssessment =>
       'Select the Class, Subject, and Assessment to Enter Grades.';
+
+  @override
+  String get menuAttendance => 'Attendance';
+
+  @override
+  String get attendanceTitle => 'Attendance Control';
+
+  @override
+  String get selectClass => 'Select Class';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get selectClassToStart => 'Select a Class to Start the Roll Call.';
+
+  @override
+  String get colStatus => 'Status';
+
+  @override
+  String get statusPresent => 'Present';
+
+  @override
+  String get statusAbsent => 'Absent';
+
+  @override
+  String get statusJustified => 'Justified';
 }

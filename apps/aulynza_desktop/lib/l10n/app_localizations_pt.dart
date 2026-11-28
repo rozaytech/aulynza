@@ -455,4 +455,32 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get selectClassAndAssessment =>
       'Selecione a Turma, a Disciplina e a Avaliação para Lançar as Notas.';
+
+  @override
+  String get menuAttendance => 'Assiduidade';
+
+  @override
+  String get attendanceTitle => 'Controlo de Assiduidade';
+
+  @override
+  String get selectClass => 'Selecionar Turma';
+
+  @override
+  String get date => 'Data';
+
+  @override
+  String get selectClassToStart =>
+      'Selecione uma Turma para Iniciar a Chamada.';
+
+  @override
+  String get colStatus => 'Estado';
+
+  @override
+  String get statusPresent => 'Presente';
+
+  @override
+  String get statusAbsent => 'Falta';
+
+  @override
+  String get statusJustified => 'Justificada';
 }

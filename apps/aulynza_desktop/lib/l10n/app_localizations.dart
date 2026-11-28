@@ -973,6 +973,60 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Selecione a Turma, a Disciplina e a Avaliação para Lançar as Notas.'**
   String get selectClassAndAssessment;
+
+  /// No description provided for @menuAttendance.
+  ///
+  /// In pt, this message translates to:
+  /// **'Assiduidade'**
+  String get menuAttendance;
+
+  /// No description provided for @attendanceTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Controlo de Assiduidade'**
+  String get attendanceTitle;
+
+  /// No description provided for @selectClass.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecionar Turma'**
+  String get selectClass;
+
+  /// No description provided for @date.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data'**
+  String get date;
+
+  /// No description provided for @selectClassToStart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecione uma Turma para Iniciar a Chamada.'**
+  String get selectClassToStart;
+
+  /// No description provided for @colStatus.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estado'**
+  String get colStatus;
+
+  /// No description provided for @statusPresent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Presente'**
+  String get statusPresent;
+
+  /// No description provided for @statusAbsent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falta'**
+  String get statusAbsent;
+
+  /// No description provided for @statusJustified.
+  ///
+  /// In pt, this message translates to:
+  /// **'Justificada'**
+  String get statusJustified;
 }
 
 class _AppLocalizationsDelegate

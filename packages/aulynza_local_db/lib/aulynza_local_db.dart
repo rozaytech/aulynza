@@ -12,5 +12,6 @@ export 'src/tables/teachers_table.dart';
 export 'src/tables/school_classes_table.dart';
 export 'src/tables/subjects_table.dart';
 export 'src/tables/class_subjects_table.dart';
-export 'src/tables/assessments_table.dart'; // NOVO
-export 'src/tables/grades_table.dart'; // NOVO
+export 'src/tables/assessments_table.dart';
+export 'src/tables/grades_table.dart';
+export 'src/tables/attendance_records_table.dart'; // NOVO

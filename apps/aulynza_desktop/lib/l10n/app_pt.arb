@@ -159,5 +159,14 @@
   "curriculumTitle": "Grade Curricular",
   "close": "Fechar",
   "gradesTitle": "Lançamento de Notas",
-  "selectClassAndAssessment": "Selecione a Turma, a Disciplina e a Avaliação para Lançar as Notas."
+  "selectClassAndAssessment": "Selecione a Turma, a Disciplina e a Avaliação para Lançar as Notas.",
+  "menuAttendance": "Assiduidade",
+  "attendanceTitle": "Controlo de Assiduidade",
+  "selectClass": "Selecionar Turma",
+  "date": "Data",
+  "selectClassToStart": "Selecione uma Turma para Iniciar a Chamada.",
+  "colStatus": "Estado",
+  "statusPresent": "Presente",
+  "statusAbsent": "Falta",
+  "statusJustified": "Justificada"
 }

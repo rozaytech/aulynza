@@ -74,7 +74,8 @@ class Sidebar extends ConsumerWidget {
                   _NavItem(icon: Icons.school_rounded, label: l10n.menuClasses, route: '/classes', isActive: location == '/classes'),
                   _NavItem(icon: Icons.person_rounded, label: l10n.menuTeachers, route: '/teachers', isActive: location == '/teachers'),
                   _NavItem(icon: Icons.menu_book_rounded, label: l10n.menuSubjects, route: '/subjects', isActive: location == '/subjects'),
-                  _NavItem(icon: Icons.edit_document, label: l10n.menuGrades, route: '/grades', isActive: location == '/grades'), // NOVO
+                  _NavItem(icon: Icons.edit_document, label: l10n.menuGrades, route: '/grades', isActive: location == '/grades'),
+                  _NavItem(icon: Icons.fact_check_rounded, label: l10n.menuAttendance, route: '/attendance', isActive: location == '/attendance'), // NOVO
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
                     child: Divider(color: Colors.white.withValues(alpha: 0.1), height: 1),
