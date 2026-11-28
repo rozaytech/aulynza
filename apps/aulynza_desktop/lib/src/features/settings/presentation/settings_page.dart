@@ -70,7 +70,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   Future<void> _pickLogo() async {
     if (_school == null) return;
 
-    // Usar file_selector em vez de file_picker
     const typeGroup = XTypeGroup(label: 'Imagens', extensions: ['jpg', 'jpeg', 'png']);
     final XFile? file = await openFile(acceptedTypeGroups: [typeGroup]);
 
@@ -193,64 +192,77 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Wrap(
-                      spacing: 32,
-                      runSpacing: 24,
-                      crossAxisAlignment: WrapCrossAlignment.start,
-                      children: [
-                        InkWell(
-                          onTap: _pickLogo,
-                          borderRadius: BorderRadius.circular(16),
-                          child: Container(
-                            width: 150, height: 150,
-                            decoration: BoxDecoration(
-                              color: isDark ? const Color(0xFF1E293B) : AppColors.surface,
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(color: isDark ? Colors.white12 : Colors.black12),
-                            ),
-                            child: _school?.logoPath != null && _school!.logoPath!.isNotEmpty
-                                ? ClipRRect(borderRadius: BorderRadius.circular(16), child: Image.file(File(_school!.logoPath!), fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.broken_image, size: 48, color: AppColors.secondary)))
-                                : Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                                    const Icon(Icons.image_outlined, size: 48, color: AppColors.secondary),
-                                    const SizedBox(height: 8),
-                                    Text(l10n.logoUpload, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: AppColors.secondary)),
-                                  ]),
+                    LayoutBuilder(builder: (context, constraints) {
+                      final isWide = constraints.maxWidth > 700;
+                      final logoWidget = InkWell(
+                        onTap: _pickLogo,
+                        borderRadius: BorderRadius.circular(16),
+                        child: Container(
+                          width: 150, height: 150,
+                          decoration: BoxDecoration(
+                            color: isDark ? const Color(0xFF1E293B) : AppColors.surface,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: isDark ? Colors.white12 : Colors.black12),
                           ),
+                          child: _school?.logoPath != null && _school!.logoPath!.isNotEmpty
+                              ? ClipRRect(borderRadius: BorderRadius.circular(16), child: Image.file(File(_school!.logoPath!), fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.broken_image, size: 48, color: AppColors.secondary)))
+                              : Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                                  const Icon(Icons.image_outlined, size: 48, color: AppColors.secondary),
+                                  const SizedBox(height: 8),
+                                  Text(l10n.logoUpload, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: AppColors.secondary)),
+                                ]),
                         ),
-                        SizedBox(
-                          width: 600,
-                          child: Column(
+                      );
+
+                      final fieldsWidget = Column(
+                        children: [
+                          TextFormField(
+                            controller: _nameController,
+                            decoration: InputDecoration(labelText: l10n.schoolName, border: const OutlineInputBorder()),
+                            validator: (v) => v!.isEmpty ? 'Obrigatório' : null,
+                          ),
+                          const SizedBox(height: 16),
+                          Row(
                             children: [
-                              TextFormField(
-                                controller: _nameController,
-                                decoration: InputDecoration(labelText: l10n.schoolName, border: const OutlineInputBorder()),
-                                validator: (v) => v!.isEmpty ? 'Obrigatório' : null,
-                              ),
-                              const SizedBox(height: 16),
-                              Row(
-                                children: [
-                                  Expanded(child: TextFormField(controller: _codeController, decoration: InputDecoration(labelText: l10n.schoolCode, border: const OutlineInputBorder()))),
-                                  const SizedBox(width: 16),
-                                  Expanded(child: TextFormField(controller: _nuitController, decoration: InputDecoration(labelText: l10n.schoolNuit, border: const OutlineInputBorder()))),
-                                ],
-                              ),
-                              const SizedBox(height: 16),
-                              DropdownButtonFormField<String>(
-                                initialValue: _schoolType,
-                                decoration: InputDecoration(labelText: l10n.schoolType, border: const OutlineInputBorder()),
-                                items: [
-                                  DropdownMenuItem(value: 'kinder', child: Text(l10n.typeKinder)),
-                                  DropdownMenuItem(value: 'primary', child: Text(l10n.typePrimary)),
-                                  DropdownMenuItem(value: 'secondary', child: Text(l10n.typeSecondary)),
-                                  DropdownMenuItem(value: 'all', child: Text(l10n.typeAll)),
-                                ],
-                                onChanged: (val) => setState(() => _schoolType = val),
-                              ),
+                              Expanded(child: TextFormField(controller: _codeController, decoration: InputDecoration(labelText: l10n.schoolCode, border: const OutlineInputBorder()))),
+                              const SizedBox(width: 16),
+                              Expanded(child: TextFormField(controller: _nuitController, decoration: InputDecoration(labelText: l10n.schoolNuit, border: const OutlineInputBorder()))),
                             ],
                           ),
-                        ),
-                      ],
-                    ),
+                          const SizedBox(height: 16),
+                          DropdownButtonFormField<String>(
+                            initialValue: _schoolType,
+                            decoration: InputDecoration(labelText: l10n.schoolType, border: const OutlineInputBorder()),
+                            items: [
+                              DropdownMenuItem(value: 'kinder', child: Text(l10n.typeKinder)),
+                              DropdownMenuItem(value: 'primary', child: Text(l10n.typePrimary)),
+                              DropdownMenuItem(value: 'secondary', child: Text(l10n.typeSecondary)),
+                              DropdownMenuItem(value: 'all', child: Text(l10n.typeAll)),
+                            ],
+                            onChanged: (val) => setState(() => _schoolType = val),
+                          ),
+                        ],
+                      );
+
+                      if (isWide) {
+                        return Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            logoWidget,
+                            const SizedBox(width: 32),
+                            Expanded(child: fieldsWidget),
+                          ],
+                        );
+                      } else {
+                        return Column(
+                          children: [
+                            Center(child: logoWidget),
+                            const SizedBox(height: 24),
+                            fieldsWidget,
+                          ],
+                        );
+                      }
+                    }),
                     const SizedBox(height: 24),
                     TextFormField(controller: _addressController, decoration: InputDecoration(labelText: l10n.schoolAddress, border: const OutlineInputBorder())),
                     const SizedBox(height: 16),
@@ -266,49 +278,58 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     const SizedBox(height: 24),
                     Text(l10n.regionLangSection, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 16),
-                    Wrap(
-                      spacing: 16,
-                      runSpacing: 16,
-                      children: [
-                        SizedBox(
-                          width: 350,
-                          child: Card(
-                            child: ListTile(
-                              leading: const Icon(Icons.color_lens),
-                              title: Text(l10n.appThemeLabel),
-                              trailing: DropdownButton<ThemeMode>(
-                                value: themeMode,
-                                underline: const SizedBox(),
-                                items: [
-                                  DropdownMenuItem(value: ThemeMode.light, child: Text(l10n.themeLight)),
-                                  DropdownMenuItem(value: ThemeMode.dark, child: Text(l10n.themeDark)),
-                                  DropdownMenuItem(value: ThemeMode.system, child: Text(l10n.themeSystem)),
-                                ],
-                                onChanged: (val) => ref.read(themeModeProvider.notifier).state = val!,
-                              ),
-                            ),
+                    LayoutBuilder(builder: (context, constraints) {
+                      final isWide = constraints.maxWidth > 750;
+                      final themeCard = Card(
+                        child: ListTile(
+                          leading: const Icon(Icons.color_lens),
+                          title: Text(l10n.appThemeLabel),
+                          trailing: DropdownButton<ThemeMode>(
+                            value: themeMode,
+                            underline: const SizedBox(),
+                            items: [
+                              DropdownMenuItem(value: ThemeMode.light, child: Text(l10n.themeLight)),
+                              DropdownMenuItem(value: ThemeMode.dark, child: Text(l10n.themeDark)),
+                              DropdownMenuItem(value: ThemeMode.system, child: Text(l10n.themeSystem)),
+                            ],
+                            onChanged: (val) => ref.read(themeModeProvider.notifier).state = val!,
                           ),
                         ),
-                        SizedBox(
-                          width: 350,
-                          child: Card(
-                            child: ListTile(
-                              leading: const Icon(Icons.language),
-                              title: Text(l10n.languageLabel),
-                              trailing: DropdownButton<Locale>(
-                                value: locale,
-                                underline: const SizedBox(),
-                                items: const [
-                                  DropdownMenuItem(value: Locale('pt', 'MZ'), child: Text('Português')),
-                                  DropdownMenuItem(value: Locale('en', 'US'), child: Text('English')),
-                                ],
-                                onChanged: (val) => ref.read(localeProvider.notifier).state = val!,
-                              ),
-                            ),
+                      );
+                      final langCard = Card(
+                        child: ListTile(
+                          leading: const Icon(Icons.language),
+                          title: Text(l10n.languageLabel),
+                          trailing: DropdownButton<Locale>(
+                            value: locale,
+                            underline: const SizedBox(),
+                            items: const [
+                              DropdownMenuItem(value: Locale('pt', 'MZ'), child: Text('Português')),
+                              DropdownMenuItem(value: Locale('en', 'US'), child: Text('English')),
+                            ],
+                            onChanged: (val) => ref.read(localeProvider.notifier).state = val!,
                           ),
                         ),
-                      ],
-                    ),
+                      );
+
+                      if (isWide) {
+                        return Row(
+                          children: [
+                            Expanded(child: themeCard),
+                            const SizedBox(width: 16),
+                            Expanded(child: langCard),
+                          ],
+                        );
+                      } else {
+                        return Column(
+                          children: [
+                            themeCard,
+                            const SizedBox(height: 16),
+                            langCard,
+                          ],
+                        );
+                      }
+                    }),
                   ],
                 ),
               ),

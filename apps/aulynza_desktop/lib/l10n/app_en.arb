@@ -21,6 +21,7 @@
   "menuGuardians": "Guardians",
   "menuTeachers": "Teachers",
   "menuClasses": "Classes",
+  "menuSubjects": "Subjects",
   "dashboardTotalStudents": "Total Students",
   "dashboardTotalRevenue": "Monthly Revenue",
   "dashboardPendingFees": "Pending Fees",
@@ -131,5 +132,13 @@
   "addClass": "New Class",
   "editClass": "Edit Class",
   "assignTeacher": "Class Teacher",
-  "noClassesFound": "No classes registered."
+  "noClassesFound": "No classes registered.",
+  "quickActions": "Quick Actions",
+  "version": "Aulynza v0.1.0",
+  "subjectsTitle": "Subject Management",
+  "addSubject": "New Subject",
+  "editSubject": "Edit Subject",
+  "subjectName": "Subject Name",
+  "subjectCode": "Code (e.g. MAT)",
+  "noSubjectsFound": "No subjects registered."
 }

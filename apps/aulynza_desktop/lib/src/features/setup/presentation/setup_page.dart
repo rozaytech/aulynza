@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
+import '../../../shared/constants/motivational_quotes.dart';
 import '../data/school_repository.dart';
 import '../../../providers/database_provider.dart';
 import '../setup_provider.dart';
@@ -19,6 +20,14 @@ class _SetupPageState extends ConsumerState<SetupPage> {
   final _codeController = TextEditingController();
   String _schoolType = 'all';
   bool _isLoading = false;
+  
+  late String _quote;
+
+  @override
+  void initState() {
+    super.initState();
+    _quote = MotivationalQuotes.getRandom();
+  }
 
   @override
   void dispose() {
@@ -65,7 +74,6 @@ class _SetupPageState extends ConsumerState<SetupPage> {
     return Scaffold(
       body: Row(
         children: [
-          // Lado Esquerdo (Design)
           Expanded(
             flex: 4,
             child: Container(
@@ -76,27 +84,61 @@ class _SetupPageState extends ConsumerState<SetupPage> {
                   colors: [AppColors.primary, AppColors.primaryDark],
                 ),
               ),
-              child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(48.0),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.school, size: 100, color: Colors.white),
-                    const SizedBox(height: 24),
-                    const Text(
-                      'Aulynza',
-                      style: TextStyle(color: Colors.white, fontSize: 48, fontWeight: FontWeight.bold, letterSpacing: 2),
+                    const Row(
+                      children: [
+                        Icon(Icons.school, size: 40, color: Colors.white),
+                        SizedBox(width: 16),
+                        Text(
+                          'Aulynza',
+                          style: TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.bold, letterSpacing: 2),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 16),
-                    Text(
-                      'Sistema de Gestão Escolar',
-                      style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 18),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Sistema de Gestão Escolar',
+                          style: TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.bold),
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          'Bem-vindo ao futuro da gestão académica em Moçambique.',
+                          style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 18),
+                        ),
+                      ],
+                    ),
+                    Container(
+                      padding: const EdgeInsets.all(24),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: Colors.white24),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.format_quote, color: AppColors.accent, size: 32),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: Text(
+                              _quote,
+                              style: const TextStyle(color: Colors.white, fontSize: 16, fontStyle: FontStyle.italic),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
               ),
             ),
           ),
-          // Lado Direito (Formulário)
           Expanded(
             flex: 5,
             child: Container(

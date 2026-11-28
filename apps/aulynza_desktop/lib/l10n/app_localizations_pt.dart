@@ -76,6 +76,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get menuClasses => 'Turmas';
 
   @override
+  String get menuSubjects => 'Disciplinas';
+
+  @override
   String get dashboardTotalStudents => 'Total de Alunos';
 
   @override
@@ -412,4 +415,28 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get noClassesFound => 'Nenhuma turma registada.';
+
+  @override
+  String get quickActions => 'Ações Rápidas';
+
+  @override
+  String get version => 'Aulynza v0.1.0';
+
+  @override
+  String get subjectsTitle => 'Gestão de Disciplinas';
+
+  @override
+  String get addSubject => 'Nova Disciplina';
+
+  @override
+  String get editSubject => 'Editar Disciplina';
+
+  @override
+  String get subjectName => 'Nome da Disciplina';
+
+  @override
+  String get subjectCode => 'Código (Ex: MAT)';
+
+  @override
+  String get noSubjectsFound => 'Nenhuma disciplina registada.';
 }

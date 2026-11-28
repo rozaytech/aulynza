@@ -224,6 +224,12 @@ abstract class AppLocalizations {
   /// **'Turmas'**
   String get menuClasses;
 
+  /// No description provided for @menuSubjects.
+  ///
+  /// In pt, this message translates to:
+  /// **'Disciplinas'**
+  String get menuSubjects;
+
   /// No description provided for @dashboardTotalStudents.
   ///
   /// In pt, this message translates to:
@@ -889,6 +895,54 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Nenhuma turma registada.'**
   String get noClassesFound;
+
+  /// No description provided for @quickActions.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ações Rápidas'**
+  String get quickActions;
+
+  /// No description provided for @version.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aulynza v0.1.0'**
+  String get version;
+
+  /// No description provided for @subjectsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gestão de Disciplinas'**
+  String get subjectsTitle;
+
+  /// No description provided for @addSubject.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova Disciplina'**
+  String get addSubject;
+
+  /// No description provided for @editSubject.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Disciplina'**
+  String get editSubject;
+
+  /// No description provided for @subjectName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome da Disciplina'**
+  String get subjectName;
+
+  /// No description provided for @subjectCode.
+  ///
+  /// In pt, this message translates to:
+  /// **'Código (Ex: MAT)'**
+  String get subjectCode;
+
+  /// No description provided for @noSubjectsFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma disciplina registada.'**
+  String get noSubjectsFound;
 }
 
 class _AppLocalizationsDelegate

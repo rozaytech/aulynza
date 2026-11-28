@@ -21,6 +21,7 @@
   "menuGuardians": "Encarregados",
   "menuTeachers": "Professores",
   "menuClasses": "Turmas",
+  "menuSubjects": "Disciplinas",
   "dashboardTotalStudents": "Total de Alunos",
   "dashboardTotalRevenue": "Receita Mensal",
   "dashboardPendingFees": "Propinas Pendentes",
@@ -145,5 +146,13 @@
   "addClass": "Nova Turma",
   "editClass": "Editar Turma",
   "assignTeacher": "Diretor de Turma",
-  "noClassesFound": "Nenhuma turma registada."
+  "noClassesFound": "Nenhuma turma registada.",
+  "quickActions": "Ações Rápidas",
+  "version": "Aulynza v0.1.0",
+  "subjectsTitle": "Gestão de Disciplinas",
+  "addSubject": "Nova Disciplina",
+  "editSubject": "Editar Disciplina",
+  "subjectName": "Nome da Disciplina",
+  "subjectCode": "Código (Ex: MAT)",
+  "noSubjectsFound": "Nenhuma disciplina registada."
 }

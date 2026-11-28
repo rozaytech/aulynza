@@ -76,6 +76,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuClasses => 'Classes';
 
   @override
+  String get menuSubjects => 'Subjects';
+
+  @override
   String get dashboardTotalStudents => 'Total Students';
 
   @override
@@ -412,4 +415,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noClassesFound => 'No classes registered.';
+
+  @override
+  String get quickActions => 'Quick Actions';
+
+  @override
+  String get version => 'Aulynza v0.1.0';
+
+  @override
+  String get subjectsTitle => 'Subject Management';
+
+  @override
+  String get addSubject => 'New Subject';
+
+  @override
+  String get editSubject => 'Edit Subject';
+
+  @override
+  String get subjectName => 'Subject Name';
+
+  @override
+  String get subjectCode => 'Code (e.g. MAT)';
+
+  @override
+  String get noSubjectsFound => 'No subjects registered.';
 }

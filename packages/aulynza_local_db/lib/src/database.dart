@@ -12,6 +12,7 @@ import 'tables/student_guardians_table.dart';
 import 'tables/enrollments_table.dart';
 import 'tables/teachers_table.dart';
 import 'tables/school_classes_table.dart';
+import 'tables/subjects_table.dart'; // NOVO
 
 part 'database.g.dart';
 
@@ -24,13 +25,14 @@ part 'database.g.dart';
   StudentGuardians, 
   Enrollments,
   Teachers,
-  SchoolClass, // ALTERADO AQUI (singular)
+  SchoolClass,
+  Subjects, // NOVO
 ])
 class LocalDatabase extends _$LocalDatabase {
   LocalDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 11;
+  int get schemaVersion => 12;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
