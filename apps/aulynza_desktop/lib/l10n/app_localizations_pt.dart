@@ -19,7 +19,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String welcomeMessage(Object schoolName) {
-    return 'Bem-vindo à $schoolName';
+    return 'Bem-Vindo à $schoolName';
   }
 
   @override
@@ -94,7 +94,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get underConstruction => 'Módulo em Construção';
 
   @override
-  String get trendUp => '+0% vs. mês anterior';
+  String get trendUp => '+0% vs. Mês Anterior';
 
   @override
   String get studentsTitle => 'Gestão de Alunos';
@@ -139,7 +139,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get delete => 'Eliminar';
 
   @override
-  String get noStudentsFound => 'Nenhum aluno registado.';
+  String get noStudentsFound => 'Nenhum Aluno Registado.';
 
   @override
   String get academicYear => 'Ano Lectivo';
@@ -176,7 +176,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String confirmDeleteMessage(String name) {
-    return 'Tem a certeza que deseja eliminar $name? Esta acção pode ser revertida apenas por administradores.';
+    return 'Tem a Certeza que Deseja Eliminar $name? Esta Acção Pode Ser Revertida Apenas por Administradores.';
   }
 
   @override
@@ -186,7 +186,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get no => 'Não';
 
   @override
-  String get searchHint => 'Pesquisar por nome ou encarregado...';
+  String get searchHint => 'Pesquisar por Nome ou Encarregado...';
 
   @override
   String get all => 'Todos';
@@ -201,7 +201,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get exportBtn => 'Exportar';
 
   @override
-  String get exportComingSoon => 'A exportação será implementada em breve.';
+  String get exportComingSoon => 'A Exportação Será Implementada em Breve.';
 
   @override
   String get tabGeneral => 'Dados Gerais';
@@ -240,14 +240,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get defaultTuition => 'Propina Base (MT)';
 
   @override
-  String get settingsSaved => 'Configurações guardadas com sucesso!';
+  String get settingsSaved => 'Configurações Guardadas com Sucesso!';
 
   @override
   String get logoUpload => 'Carregar Logotipo';
 
   @override
   String get logoComingSoon =>
-      'Upload de logotipo será implementado na Fase de Documentos.';
+      'Upload de Logotipo Será Implementado na Fase de Documentos.';
 
   @override
   String get payFee => 'Registar Pagamento';
@@ -281,11 +281,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String receiptGenerated(String number) {
-    return 'Recibo gerado: $number';
+    return 'Recibo Gerado: $number';
   }
 
   @override
-  String get paymentSuccess => 'Pagamento registado com sucesso!';
+  String get paymentSuccess => 'Pagamento Registado com Sucesso!';
 
   @override
   String get currencySymbol => 'MT';
@@ -312,7 +312,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get totalCollected => 'Total Recebido (Geral)';
 
   @override
-  String get noPaymentsFound => 'Nenhum pagamento registado no sistema.';
+  String get noPaymentsFound => 'Nenhum Pagamento Registado no Sistema.';
 
   @override
   String get guardiansTitle => 'Gestão de Encarregados';
@@ -339,7 +339,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get relationship => 'Parentesco (Pai, Mãe, Tio...)';
 
   @override
-  String get noGuardiansFound => 'Nenhum encarregado registado.';
+  String get noGuardiansFound => 'Nenhum Encarregado Registado.';
 
   @override
   String get printReceipt => 'Imprimir Recibo';
@@ -351,7 +351,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get newEnrollment => 'Nova Matrícula';
 
   @override
-  String get noEnrollmentsFound => 'Nenhuma matrícula registada.';
+  String get noEnrollmentsFound => 'Nenhuma Matrícula Registada.';
 
   @override
   String get colMatricula => 'Nº Matrícula';
@@ -378,7 +378,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get typeAll => 'Primário e Secundário (1ª - 12ª)';
 
   @override
-  String get searchGuardianHint => 'Pesquisar encarregado...';
+  String get searchGuardianHint => 'Pesquisar Encarregado...';
 
   @override
   String get teachersTitle => 'Gestão de Professores';
@@ -402,7 +402,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get teacherEmail => 'Email';
 
   @override
-  String get noTeachersFound => 'Nenhum professor registado.';
+  String get noTeachersFound => 'Nenhum Professor Registado.';
 
   @override
   String get classesTitle => 'Gestão de Turmas';
@@ -417,10 +417,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get assignTeacher => 'Diretor de Turma';
 
   @override
-  String get noClassesFound => 'Nenhuma turma registada.';
+  String get noClassesFound => 'Nenhuma Turma Registada.';
 
   @override
-  String get quickActions => 'Ações Rápidas';
+  String get quickActions => 'Acções Rápidas';
 
   @override
   String get version => 'Aulynza v0.1.0';
@@ -441,7 +441,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get subjectCode => 'Código (Ex: MAT)';
 
   @override
-  String get noSubjectsFound => 'Nenhuma disciplina registada.';
+  String get noSubjectsFound => 'Nenhuma Disciplina Registada.';
 
   @override
   String get curriculumTitle => 'Grade Curricular';
@@ -454,5 +454,5 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get selectClassAndAssessment =>
-      'Selecione a Turma, a Disciplina e a Avaliação para lançar as notas.';
+      'Selecione a Turma, a Disciplina e a Avaliação para Lançar as Notas.';
 }

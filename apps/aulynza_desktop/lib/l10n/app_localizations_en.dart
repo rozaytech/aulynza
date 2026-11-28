@@ -94,7 +94,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get underConstruction => 'Module Under Construction';
 
   @override
-  String get trendUp => '+0% vs. last month';
+  String get trendUp => '+0% vs. Last Month';
 
   @override
   String get studentsTitle => 'Student Management';
@@ -139,7 +139,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
-  String get noStudentsFound => 'No students registered.';
+  String get noStudentsFound => 'No Students Registered.';
 
   @override
   String get academicYear => 'Academic Year';
@@ -176,7 +176,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String confirmDeleteMessage(String name) {
-    return 'Are you sure you want to delete $name? This action can only be undone by administrators.';
+    return 'Are you Sure you Want to Delete $name? This Action Can Only be Undone by Administrators.';
   }
 
   @override
@@ -186,7 +186,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get no => 'No';
 
   @override
-  String get searchHint => 'Search by name or guardian...';
+  String get searchHint => 'Search by Name or Guardian...';
 
   @override
   String get all => 'All';
@@ -201,7 +201,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportBtn => 'Export';
 
   @override
-  String get exportComingSoon => 'Export will be implemented soon.';
+  String get exportComingSoon => 'Export Will be Implemented Soon.';
 
   @override
   String get tabGeneral => 'General Data';
@@ -240,14 +240,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get defaultTuition => 'Base Tuition (MT)';
 
   @override
-  String get settingsSaved => 'Settings saved successfully!';
+  String get settingsSaved => 'Settings Saved Successfully!';
 
   @override
   String get logoUpload => 'Upload Logo';
 
   @override
   String get logoComingSoon =>
-      'Logo upload will be implemented in the Documents phase.';
+      'Logo Upload Will be Implemented in the Documents Phase.';
 
   @override
   String get payFee => 'Record Payment';
@@ -281,11 +281,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String receiptGenerated(String number) {
-    return 'Receipt generated: $number';
+    return 'Receipt Generated: $number';
   }
 
   @override
-  String get paymentSuccess => 'Payment recorded successfully!';
+  String get paymentSuccess => 'Payment Recorded Successfully!';
 
   @override
   String get currencySymbol => 'MT';
@@ -312,7 +312,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get totalCollected => 'Total Collected (All Time)';
 
   @override
-  String get noPaymentsFound => 'No payments recorded in the system.';
+  String get noPaymentsFound => 'No Payments Recorded in the System.';
 
   @override
   String get guardiansTitle => 'Guardian Management';
@@ -339,7 +339,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get relationship => 'Relationship (Father, Mother...)';
 
   @override
-  String get noGuardiansFound => 'No guardians registered.';
+  String get noGuardiansFound => 'No Guardians Registered.';
 
   @override
   String get printReceipt => 'Print Receipt';
@@ -351,7 +351,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newEnrollment => 'New Enrollment';
 
   @override
-  String get noEnrollmentsFound => 'No enrollments registered.';
+  String get noEnrollmentsFound => 'No Enrollments Registered.';
 
   @override
   String get colMatricula => 'Enrollment No.';
@@ -378,7 +378,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get typeAll => 'Primary and Secondary (1st - 12th)';
 
   @override
-  String get searchGuardianHint => 'Search guardian...';
+  String get searchGuardianHint => 'Search Guardian...';
 
   @override
   String get teachersTitle => 'Teacher Management';
@@ -402,7 +402,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teacherEmail => 'Email';
 
   @override
-  String get noTeachersFound => 'No teachers registered.';
+  String get noTeachersFound => 'No Teachers Registered.';
 
   @override
   String get classesTitle => 'Class Management';
@@ -417,7 +417,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get assignTeacher => 'Class Teacher';
 
   @override
-  String get noClassesFound => 'No classes registered.';
+  String get noClassesFound => 'No Classes Registered.';
 
   @override
   String get quickActions => 'Quick Actions';
@@ -441,7 +441,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subjectCode => 'Code (e.g. MAT)';
 
   @override
-  String get noSubjectsFound => 'No subjects registered.';
+  String get noSubjectsFound => 'No Subjects Registered.';
 
   @override
   String get curriculumTitle => 'Curriculum';
@@ -454,5 +454,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectClassAndAssessment =>
-      'Select the Class, Subject, and Assessment to enter grades.';
+      'Select the Class, Subject, and Assessment to Enter Grades.';
 }

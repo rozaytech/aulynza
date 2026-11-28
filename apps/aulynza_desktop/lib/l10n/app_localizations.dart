@@ -119,7 +119,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeMessage.
   ///
   /// In pt, this message translates to:
-  /// **'Bem-vindo à {schoolName}'**
+  /// **'Bem-Vindo à {schoolName}'**
   String welcomeMessage(Object schoolName);
 
   /// No description provided for @codeLabel.
@@ -263,7 +263,7 @@ abstract class AppLocalizations {
   /// No description provided for @trendUp.
   ///
   /// In pt, this message translates to:
-  /// **'+0% vs. mês anterior'**
+  /// **'+0% vs. Mês Anterior'**
   String get trendUp;
 
   /// No description provided for @studentsTitle.
@@ -353,7 +353,7 @@ abstract class AppLocalizations {
   /// No description provided for @noStudentsFound.
   ///
   /// In pt, this message translates to:
-  /// **'Nenhum aluno registado.'**
+  /// **'Nenhum Aluno Registado.'**
   String get noStudentsFound;
 
   /// No description provided for @academicYear.
@@ -425,7 +425,7 @@ abstract class AppLocalizations {
   /// No description provided for @confirmDeleteMessage.
   ///
   /// In pt, this message translates to:
-  /// **'Tem a certeza que deseja eliminar {name}? Esta acção pode ser revertida apenas por administradores.'**
+  /// **'Tem a Certeza que Deseja Eliminar {name}? Esta Acção Pode Ser Revertida Apenas por Administradores.'**
   String confirmDeleteMessage(String name);
 
   /// No description provided for @yes.
@@ -443,7 +443,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchHint.
   ///
   /// In pt, this message translates to:
-  /// **'Pesquisar por nome ou encarregado...'**
+  /// **'Pesquisar por Nome ou Encarregado...'**
   String get searchHint;
 
   /// No description provided for @all.
@@ -473,7 +473,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportComingSoon.
   ///
   /// In pt, this message translates to:
-  /// **'A exportação será implementada em breve.'**
+  /// **'A Exportação Será Implementada em Breve.'**
   String get exportComingSoon;
 
   /// No description provided for @tabGeneral.
@@ -551,7 +551,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsSaved.
   ///
   /// In pt, this message translates to:
-  /// **'Configurações guardadas com sucesso!'**
+  /// **'Configurações Guardadas com Sucesso!'**
   String get settingsSaved;
 
   /// No description provided for @logoUpload.
@@ -563,7 +563,7 @@ abstract class AppLocalizations {
   /// No description provided for @logoComingSoon.
   ///
   /// In pt, this message translates to:
-  /// **'Upload de logotipo será implementado na Fase de Documentos.'**
+  /// **'Upload de Logotipo Será Implementado na Fase de Documentos.'**
   String get logoComingSoon;
 
   /// No description provided for @payFee.
@@ -629,13 +629,13 @@ abstract class AppLocalizations {
   /// No description provided for @receiptGenerated.
   ///
   /// In pt, this message translates to:
-  /// **'Recibo gerado: {number}'**
+  /// **'Recibo Gerado: {number}'**
   String receiptGenerated(String number);
 
   /// No description provided for @paymentSuccess.
   ///
   /// In pt, this message translates to:
-  /// **'Pagamento registado com sucesso!'**
+  /// **'Pagamento Registado com Sucesso!'**
   String get paymentSuccess;
 
   /// No description provided for @currencySymbol.
@@ -689,7 +689,7 @@ abstract class AppLocalizations {
   /// No description provided for @noPaymentsFound.
   ///
   /// In pt, this message translates to:
-  /// **'Nenhum pagamento registado no sistema.'**
+  /// **'Nenhum Pagamento Registado no Sistema.'**
   String get noPaymentsFound;
 
   /// No description provided for @guardiansTitle.
@@ -743,7 +743,7 @@ abstract class AppLocalizations {
   /// No description provided for @noGuardiansFound.
   ///
   /// In pt, this message translates to:
-  /// **'Nenhum encarregado registado.'**
+  /// **'Nenhum Encarregado Registado.'**
   String get noGuardiansFound;
 
   /// No description provided for @printReceipt.
@@ -767,7 +767,7 @@ abstract class AppLocalizations {
   /// No description provided for @noEnrollmentsFound.
   ///
   /// In pt, this message translates to:
-  /// **'Nenhuma matrícula registada.'**
+  /// **'Nenhuma Matrícula Registada.'**
   String get noEnrollmentsFound;
 
   /// No description provided for @colMatricula.
@@ -821,7 +821,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchGuardianHint.
   ///
   /// In pt, this message translates to:
-  /// **'Pesquisar encarregado...'**
+  /// **'Pesquisar Encarregado...'**
   String get searchGuardianHint;
 
   /// No description provided for @teachersTitle.
@@ -869,7 +869,7 @@ abstract class AppLocalizations {
   /// No description provided for @noTeachersFound.
   ///
   /// In pt, this message translates to:
-  /// **'Nenhum professor registado.'**
+  /// **'Nenhum Professor Registado.'**
   String get noTeachersFound;
 
   /// No description provided for @classesTitle.
@@ -899,13 +899,13 @@ abstract class AppLocalizations {
   /// No description provided for @noClassesFound.
   ///
   /// In pt, this message translates to:
-  /// **'Nenhuma turma registada.'**
+  /// **'Nenhuma Turma Registada.'**
   String get noClassesFound;
 
   /// No description provided for @quickActions.
   ///
   /// In pt, this message translates to:
-  /// **'Ações Rápidas'**
+  /// **'Acções Rápidas'**
   String get quickActions;
 
   /// No description provided for @version.
@@ -947,7 +947,7 @@ abstract class AppLocalizations {
   /// No description provided for @noSubjectsFound.
   ///
   /// In pt, this message translates to:
-  /// **'Nenhuma disciplina registada.'**
+  /// **'Nenhuma Disciplina Registada.'**
   String get noSubjectsFound;
 
   /// No description provided for @curriculumTitle.
@@ -971,7 +971,7 @@ abstract class AppLocalizations {
   /// No description provided for @selectClassAndAssessment.
   ///
   /// In pt, this message translates to:
-  /// **'Selecione a Turma, a Disciplina e a Avaliação para lançar as notas.'**
+  /// **'Selecione a Turma, a Disciplina e a Avaliação para Lançar as Notas.'**
   String get selectClassAndAssessment;
 }
 

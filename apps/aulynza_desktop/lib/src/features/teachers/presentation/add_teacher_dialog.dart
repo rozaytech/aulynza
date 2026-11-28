@@ -4,6 +4,7 @@ import 'package:aulynza_local_db/aulynza_local_db.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import '../../../providers/database_provider.dart';
 import '../data/teacher_repository.dart';
+import '../../subjects/data/subject_repository.dart';
 
 class AddTeacherDialog extends ConsumerStatefulWidget {
   final String schoolId;
@@ -19,7 +20,7 @@ class _AddTeacherDialogState extends ConsumerState<AddTeacherDialog> {
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
   final _emailController = TextEditingController();
-  final _subjectController = TextEditingController();
+  String? _selectedSubjectName;
   bool _isLoading = false;
 
   bool get isEditing => widget.teacherToEdit != null;
@@ -32,7 +33,7 @@ class _AddTeacherDialogState extends ConsumerState<AddTeacherDialog> {
       _nameController.text = t.name;
       _phoneController.text = t.phone ?? '';
       _emailController.text = t.email ?? '';
-      _subjectController.text = t.subject ?? '';
+      _selectedSubjectName = t.subject;
     }
   }
 
@@ -52,7 +53,7 @@ class _AddTeacherDialogState extends ConsumerState<AddTeacherDialog> {
           name: name,
           phone: _phoneController.text.trim(),
           email: _emailController.text.trim(),
-          subject: _subjectController.text.trim(),
+          subject: _selectedSubjectName,
         );
       } else {
         await repo.addTeacher(
@@ -60,7 +61,7 @@ class _AddTeacherDialogState extends ConsumerState<AddTeacherDialog> {
           name: name,
           phone: _phoneController.text.trim(),
           email: _emailController.text.trim(),
-          subject: _subjectController.text.trim(),
+          subject: _selectedSubjectName,
         );
       }
       if (mounted) Navigator.of(context).pop();
@@ -78,13 +79,15 @@ class _AddTeacherDialogState extends ConsumerState<AddTeacherDialog> {
     _nameController.dispose();
     _phoneController.dispose();
     _emailController.dispose();
-    _subjectController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final db = ref.watch(databaseProvider);
+    final subjectRepo = SubjectRepository(db);
+
     return AlertDialog(
       title: Text(isEditing ? l10n.editTeacher : l10n.addTeacher),
       content: SizedBox(
@@ -94,7 +97,26 @@ class _AddTeacherDialogState extends ConsumerState<AddTeacherDialog> {
           children: [
             TextField(controller: _nameController, decoration: InputDecoration(labelText: l10n.teacherName, border: const OutlineInputBorder())),
             const SizedBox(height: 16),
-            TextField(controller: _subjectController, decoration: InputDecoration(labelText: l10n.teacherSubject, border: const OutlineInputBorder())),
+            StreamBuilder<List<({Subject subject, Teacher? teacher})>>(
+              stream: subjectRepo.watchAllSubjects(),
+              builder: (context, snapshot) {
+                final subjects = snapshot.data ?? [];
+                
+                // Valida se o nome selecionado ainda existe na lista para evitar o crash
+                final isValidValue = subjects.any((s) => s.subject.name == _selectedSubjectName);
+                final safeValue = isValidValue ? _selectedSubjectName : null;
+
+                return DropdownButtonFormField<String>(
+                  initialValue: safeValue,
+                  decoration: InputDecoration(labelText: l10n.teacherSubject, border: const OutlineInputBorder()),
+                  items: [
+                    const DropdownMenuItem(value: null, child: Text('- Nenhuma -')),
+                    ...subjects.map((s) => DropdownMenuItem(value: s.subject.name, child: Text(s.subject.name))),
+                  ],
+                  onChanged: (v) => setState(() => _selectedSubjectName = v),
+                );
+              },
+            ),
             const SizedBox(height: 16),
             Row(
               children: [

@@ -4,10 +4,12 @@ import 'package:aulynza_ui/aulynza_ui.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import 'package:aulynza_local_db/aulynza_local_db.dart';
 import '../../../providers/database_provider.dart';
+import '../../../providers/school_provider.dart';
 import '../../classes/data/class_repository.dart';
 import '../../classes/data/class_subject_repository.dart';
 import '../../students/data/student_repository.dart';
 import '../data/grade_repository.dart';
+import '../services/report_card_pdf_service.dart';
 
 class GradesPage extends ConsumerStatefulWidget {
   const GradesPage({super.key});
@@ -39,6 +41,7 @@ class _GradesPageState extends ConsumerState<GradesPage> {
     final classSubjectRepo = ClassSubjectRepository(db);
     final studentRepo = StudentRepository(db);
     final gradeRepo = GradeRepository(db);
+    final schoolAsync = ref.watch(schoolProvider);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Padding(
@@ -46,9 +49,49 @@ class _GradesPageState extends ConsumerState<GradesPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l10n.gradesTitle, style: Theme.of(context).textTheme.headlineMedium),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(l10n.gradesTitle, style: Theme.of(context).textTheme.headlineMedium),
+              // BOTÃO GERAR PAUTA
+              if (_selectedClass != null && _selectedClassSubject != null)
+                ElevatedButton.icon(
+                  onPressed: () async {
+                    final school = schoolAsync.valueOrNull;
+                    if (school == null) return;
+
+                    // Fetch data for PDF
+                    final assessments = await gradeRepo.watchAssessmentsForClassSubject(_selectedClassSubject!.id).first;
+                    final studentsData = await studentRepo.watchAllStudentsWithGuardians().first;
+                    final students = studentsData.where((r) => r.student.classId == _selectedClass!.id).map((r) => r.student).toList();
+                    
+                    final gradesMap = <String, Map<String, double?>>{};
+                    for (var s in students) {
+                      gradesMap[s.id] = {};
+                      for (var a in assessments) {
+                        final g = await gradeRepo.getGrade(a.id, s.id);
+                        gradesMap[s.id]![a.id] = g?.score;
+                      }
+                    }
+
+                    final service = ReportCardPdfService();
+                    await service.generateAndPrint(
+                      school: school,
+                      schoolClass: _selectedClass!,
+                      subject: (await db.select(db.subjects).get()).firstWhere((sub) => sub.id == _selectedClassSubject!.subjectId),
+                      students: students,
+                      assessments: assessments,
+                      gradesMap: gradesMap,
+                    );
+                  },
+                  icon: const Icon(Icons.picture_as_pdf),
+                  label: const Text('Gerar Pauta'),
+                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.accent, foregroundColor: Colors.white),
+                ),
+            ],
+          ),
           const SizedBox(height: 24),
-          // SELETORES (Turma -> Disciplina -> Avaliação)
+          // SELETORES
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
@@ -153,7 +196,6 @@ class _GradesPageState extends ConsumerState<GradesPage> {
                       if (snapshot.connectionState == ConnectionState.waiting) {
                         return const Center(child: CircularProgressIndicator());
                       }
-                      // Filtrar alunos apenas da turma selecionada
                       final students = (snapshot.data ?? [])
                           .where((r) => r.student.classId == _selectedClass!.id)
                           .toList();
@@ -183,7 +225,6 @@ class _GradesPageState extends ConsumerState<GradesPage> {
                                 final student = r.student;
                                 if (!_controllers.containsKey(student.id)) {
                                   _controllers[student.id] = TextEditingController();
-                                  // Carregar nota existente
                                   gradeRepo.getGrade(_selectedAssessment!.id, student.id).then((g) {
                                     if (g != null && g.score != null && mounted) {
                                       _controllers[student.id]!.text = g.score.toString();
@@ -198,10 +239,7 @@ class _GradesPageState extends ConsumerState<GradesPage> {
                                       child: TextField(
                                         controller: _controllers[student.id],
                                         keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                                        decoration: const InputDecoration(
-                                          hintText: '0.0',
-                                          isDense: true,
-                                        ),
+                                        decoration: const InputDecoration(hintText: '0.0', isDense: true),
                                       ),
                                     ),
                                   ),
