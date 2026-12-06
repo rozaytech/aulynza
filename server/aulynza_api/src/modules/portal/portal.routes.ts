@@ -37,7 +37,7 @@ export async function portalRoutes(app: FastifyInstance) {
 
   // Criar Comunicado (com upload de ficheiro)
   app.post('/announcements', { onRequest: [app.authenticate] }, async (request: FastifyRequest, reply: FastifyReply) => {
-    const parts = request.parts();
+    const parts = (request as any).parts(); // CAST PARA ANY PARA EVITAR ERRO DE TIPO
     let title = '';
     let content = '';
     let authorName = '';
@@ -54,10 +54,9 @@ export async function portalRoutes(app: FastifyInstance) {
         await pipeline(part.file, fs.createWriteStream(savePath));
         filePath = `/uploads/${fileName}`;
       } else {
-        // Utilizamos 'as any' para o TypeScript não bloquear
-        if (part.fieldname === 'title') title = (part as any).value;
-        if (part.fieldname === 'content') content = (part as any).value;
-        if (part.fieldname === 'authorName') authorName = (part as any).value;
+        if (part.fieldname === 'title') title = part.value;
+        if (part.fieldname === 'content') content = part.value;
+        if (part.fieldname === 'authorName') authorName = part.value;
       }
     }
 

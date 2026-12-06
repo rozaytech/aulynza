@@ -3,19 +3,12 @@ import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
 import jwt from '@fastify/jwt';
-import multipart from '@fastify/multipart'; // NOVO
+import multipart from '@fastify/multipart';
 import { env } from './config/env.js';
 import { AppError } from './shared/errors/AppError.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
 import { portalRoutes } from './modules/portal/portal.routes.js';
 import { syncRoutes } from './modules/sync/sync.routes.js';
-
-// DIZ AO TYPESCRIPT QUE O FASTIFY TEM UMA PROPRIEDADE CHAMADA AUTHENTICATE
-declare module 'fastify' {
-  interface FastifyInstance {
-    authenticate: (request: FastifyRequest, reply: FastifyReply) => Promise<void>;
-  }
-}
 
 export function buildApp() {
   const app = fastify({ logger: true });
@@ -24,7 +17,7 @@ export function buildApp() {
   app.register(cors, { origin: true, methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'], allowedHeaders: ['Content-Type', 'Authorization'], credentials: true });
   app.register(rateLimit, { max: 100, timeWindow: '1 minute' });
   app.register(jwt, { secret: env.JWT_SECRET });
-  app.register(multipart); // NOVO: Necessário para upload de comunicados
+  app.register(multipart);
 
   app.decorate('authenticate', async (request: FastifyRequest, reply: FastifyReply) => {
     try { await request.jwtVerify(); } catch (err) { reply.status(401).send({ message: 'Não Autorizado.' }); }
