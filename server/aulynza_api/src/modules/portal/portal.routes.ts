@@ -1,12 +1,12 @@
-import { FastifyInstance } from 'fastify';
+import { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import { PortalService } from './portal.service.js';
+import { sql } from '../../db.js';
 import { pipeline } from 'stream/promises';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export async function portalRoutes(app: FastifyInstance) {
   const portalService = new PortalService();
@@ -35,46 +35,37 @@ export async function portalRoutes(app: FastifyInstance) {
     return await portalService.getAnnouncements();
   });
 
-  // POST para criar com upload (Multipart)
-  app.post('/announcements', async (request, reply) => {
-    const data = await request.file();
-    if (!data) {
-      return reply.status(400).send({ message: 'Nenhum dado recebido.' });
-    }
-
-    const fields: Record<string, string> = {};
+  // Criar Comunicado (com upload de ficheiro)
+  app.post('/announcements', { onRequest: [app.authenticate] }, async (request: FastifyRequest, reply: FastifyReply) => {
+    const parts = request.parts();
+    let title = '';
+    let content = '';
+    let authorName = '';
     let filePath: string | null = null;
-    let fileType: string | null = null;
 
-    // Processar campos de texto
-    for (const [key, value] of Object.entries(data.fields)) {
-      if (value && 'value' in value) {
-        fields[key] = (value as any).value;
+    for await (const part of parts) {
+      if (part.type === 'file') {
+        const fileName = `${Date.now()}-${part.filename}`;
+        const uploadDir = path.join(__dirname, '..', '..', '..', 'uploads');
+        
+        if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+        
+        const savePath = path.join(uploadDir, fileName);
+        await pipeline(part.file, fs.createWriteStream(savePath));
+        filePath = `/uploads/${fileName}`;
+      } else {
+        // Utilizamos 'as any' para o TypeScript não bloquear
+        if (part.fieldname === 'title') title = (part as any).value;
+        if (part.fieldname === 'content') content = (part as any).value;
+        if (part.fieldname === 'authorName') authorName = (part as any).value;
       }
     }
 
-    // Processar ficheiro (se existir)
-    if (data.file) {
-      const ext = path.extname(data.filename);
-      const fileName = `ann_${Date.now()}${ext}`;
-      // A pasta uploads fica na raiz do projeto da API
-      const uploadPath = path.join(__dirname, '..', '..', '..', 'uploads', fileName);
-      
-      await pipeline(data.file, fs.createWriteStream(uploadPath));
-      
-      filePath = `/uploads/${fileName}`;
-      fileType = ext === '.pdf' ? 'pdf' : 'image';
-    }
+    await sql`
+      INSERT INTO announcements (title, content, author_name, file_path)
+      VALUES (${title}, ${content}, ${authorName}, ${filePath})
+    `;
 
-    const title = fields.title;
-    const content = fields.content;
-    const authorName = fields.authorName || 'Direcção';
-
-    if (!title || !content) {
-      return reply.status(400).send({ message: 'Título e conteúdo são obrigatórios.' });
-    }
-
-    await portalService.createAnnouncement(title, content, authorName, filePath, fileType);
     return { success: true };
   });
 }
