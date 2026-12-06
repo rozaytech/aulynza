@@ -17,32 +17,21 @@ import 'tables/class_subjects_table.dart';
 import 'tables/assessments_table.dart';
 import 'tables/grades_table.dart';
 import 'tables/attendance_records_table.dart';
-import 'tables/student_charges_table.dart'; // NOVO
+import 'tables/student_charges_table.dart';
+import 'tables/announcements_table.dart';
 
 part 'database.g.dart';
 
 @DriftDatabase(tables: [
-  AppMeta, 
-  Schools, 
-  Students, 
-  Payments, 
-  Guardians, 
-  StudentGuardians, 
-  Enrollments,
-  Teachers,
-  SchoolClass,
-  Subjects,
-  ClassSubjects,
-  Assessments, 
-  Grades, 
-  AttendanceRecords, 
-  StudentCharges, // NOVO
+  AppMeta, Schools, Students, Payments, Guardians, StudentGuardians, 
+  Enrollments, Teachers, SchoolClass, Subjects, ClassSubjects, 
+  Assessments, Grades, AttendanceRecords, StudentCharges, Announcements
 ])
 class LocalDatabase extends _$LocalDatabase {
   LocalDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 16;
+  int get schemaVersion => 18;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(

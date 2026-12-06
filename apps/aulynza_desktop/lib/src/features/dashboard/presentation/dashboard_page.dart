@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:aulynza_ui/aulynza_ui.dart';
 import 'package:aulynza_desktop/l10n/app_localizations.dart';
 import 'package:aulynza_local_db/aulynza_local_db.dart';
@@ -9,9 +8,11 @@ import 'package:go_router/go_router.dart';
 import '../../../providers/database_provider.dart';
 import '../../../providers/settings_provider.dart';
 import '../../../providers/school_provider.dart';
+import '../../../providers/api_provider.dart';
 import '../../../shared/constants/motivational_quotes.dart';
 import '../../finance/data/payment_repository.dart';
 import '../../finance/data/charge_repository.dart';
+import '../../sync/data/sync_service.dart';
 
 class DashboardPage extends ConsumerStatefulWidget {
   const DashboardPage({super.key});
@@ -24,6 +25,7 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
   String _quote = '';
   Timer? _timer;
   bool _showQuote = false;
+  bool _isSyncing = false;
 
   @override
   void initState() {
@@ -46,6 +48,31 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
         });
       }
     });
+  }
+
+  Future<void> _syncToCloud() async {
+    setState(() => _isSyncing = true);
+    try {
+      final db = ref.read(databaseProvider);
+      final apiClient = ref.read(desktopApiClientProvider);
+      final syncService = SyncService(db, apiClient);
+      
+      await syncService.syncAll();
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Sincronização Concluída com Sucesso!'), backgroundColor: Colors.green),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Erro na Sincronização: $e'), backgroundColor: AppColors.error),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isSyncing = false);
+    }
   }
 
   @override
@@ -71,86 +98,104 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              schoolAsync.when(
-                data: (school) => Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l10n.welcomeMessage(school?.name ?? "Instituição"), style: Theme.of(context).textTheme.headlineMedium),
-                    const SizedBox(height: 8),
-                    Text(l10n.codeLabel(school?.code ?? "N/A"), style: const TextStyle(color: AppColors.secondary, fontSize: 15)),
-                  ],
-                ),
-                loading: () => const SizedBox(),
-                error: (_, __) => const SizedBox(),
-              ),
-              const SizedBox(height: 40),
-              
-              // KPIs
               Wrap(
-                spacing: 24,
-                runSpacing: 24,
+                spacing: 16,
+                runSpacing: 16,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  StreamBuilder<int>(
-                    stream: (db.select(db.students)..where((t) => t.deletedAt.isNull())).watch().map((rows) => rows.length),
-                    builder: (context, snapshot) {
-                      return SizedBox(
-                        width: 250,
-                        child: _KpiCard(
-                          title: l10n.dashboardTotalStudents,
-                          value: (snapshot.data ?? 0).toString(),
-                          icon: Icons.people_alt_outlined,
-                          color: AppColors.primary,
-                        ),
-                      );
-                    },
-                  ),
-                  StreamBuilder<int>(
-                    stream: paymentRepo.watchCurrentMonthRevenue(),
-                    builder: (context, snapshot) {
-                      final amountCents = snapshot.data ?? 0;
-                      final amountStr = (amountCents / 100).toStringAsFixed(2).replaceAll('.', ',');
-                      return SizedBox(
-                        width: 250,
-                        child: _KpiCard(
-                          title: l10n.dashboardTotalRevenue,
-                          value: "$amountStr ${l10n.currencySymbol}",
-                          icon: Icons.account_balance_wallet_outlined,
-                          color: AppColors.accent,
-                        ),
-                      );
-                    },
-                  ),
-                  StreamBuilder<int>(
-                    stream: chargeRepo.watchTotalPending(),
-                    builder: (context, snapshot) {
-                      final amountCents = snapshot.data ?? 0;
-                      final amountStr = (amountCents / 100).toStringAsFixed(2).replaceAll('.', ',');
-                      return SizedBox(
-                        width: 250,
-                        child: _KpiCard(
-                          title: l10n.dashboardPendingFees,
-                          value: "$amountStr ${l10n.currencySymbol}",
-                          icon: Icons.receipt_long_outlined,
-                          color: AppColors.error,
-                        ),
-                      );
-                    },
-                  ),
-                  // Taxa de Assiduidade (Simulada baseada nos registos do mês)
-                  SizedBox(
-                    width: 250,
-                    child: _KpiCard(
-                      title: "Taxa de Assiduidade",
-                      value: "95%", 
-                      icon: Icons.fact_check_outlined,
-                      color: Colors.blue,
+                  schoolAsync.when(
+                    data: (school) => Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(l10n.welcomeMessage(school?.name ?? "Instituição"), style: Theme.of(context).textTheme.headlineMedium),
+                        const SizedBox(height: 8),
+                        Text(l10n.codeLabel(school?.code ?? "N/A"), style: const TextStyle(color: AppColors.secondary, fontSize: 15)),
+                      ],
                     ),
+                    loading: () => const SizedBox(),
+                    error: (_, __) => const SizedBox(),
+                  ),
+                  ElevatedButton.icon(
+                    onPressed: _isSyncing ? null : _syncToCloud,
+                    icon: _isSyncing 
+                        ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)) 
+                        : const Icon(Icons.cloud_upload),
+                    label: Text(_isSyncing ? 'A Sincronizar...' : 'Sincronizar com a Nuvem'),
+                    style: ElevatedButton.styleFrom(backgroundColor: AppColors.accent, foregroundColor: Colors.white),
                   ),
                 ],
               ),
               const SizedBox(height: 40),
               
-              // AÇÕES RÁPIDAS
+              // KPIs COM ROW PARA FICAREM NO TOPO LADO A LADO
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final isWide = constraints.maxWidth > 1000;
+                  final kpiWidgets = [
+                    StreamBuilder<int>(
+                      stream: (db.select(db.students)..where((t) => t.deletedAt.isNull())).watch().map((rows) => rows.length),
+                      builder: (context, snapshot) => _KpiCard(
+                        title: l10n.dashboardTotalStudents,
+                        value: (snapshot.data ?? 0).toString(),
+                        icon: Icons.people_alt_outlined,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                    StreamBuilder<int>(
+                      stream: paymentRepo.watchCurrentMonthRevenue(),
+                      builder: (context, snapshot) {
+                        final amountCents = snapshot.data ?? 0;
+                        final amountStr = (amountCents / 100).toStringAsFixed(2).replaceAll('.', ',');
+                        return _KpiCard(
+                          title: l10n.dashboardTotalRevenue,
+                          value: "$amountStr ${l10n.currencySymbol}",
+                          icon: Icons.account_balance_wallet_outlined,
+                          color: AppColors.accent,
+                        );
+                      },
+                    ),
+                    StreamBuilder<int>(
+                      stream: chargeRepo.watchTotalPending(),
+                      builder: (context, snapshot) {
+                        final amountCents = snapshot.data ?? 0;
+                        final amountStr = (amountCents / 100).toStringAsFixed(2).replaceAll('.', ',');
+                        return _KpiCard(
+                          title: l10n.dashboardPendingFees,
+                          value: "$amountStr ${l10n.currencySymbol}",
+                          icon: Icons.receipt_long_outlined,
+                          color: AppColors.error,
+                        );
+                      },
+                    ),
+                    _KpiCard(
+                      title: "Taxa de Assiduidade",
+                      value: "95%",
+                      icon: Icons.fact_check_outlined,
+                      color: Colors.blue,
+                    ),
+                  ];
+
+                  if (isWide) {
+                    return Row(
+                      children: kpiWidgets.map((w) => Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 16),
+                          child: w,
+                        ),
+                      )).toList(),
+                    );
+                  } else {
+                    return Wrap(
+                      spacing: 16,
+                      runSpacing: 16,
+                      children: kpiWidgets.map((w) => SizedBox(width: 250, child: w)).toList(),
+                    );
+                  }
+                },
+              ),
+              const SizedBox(height: 40),
+              
               Text(l10n.quickActions, style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 16),
               Wrap(
@@ -163,10 +208,8 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
                   _QuickActionButton(icon: Icons.edit_document, label: l10n.menuGrades, color: Colors.orange, onTap: () => context.go('/grades')),
                 ],
               ),
-              
               const SizedBox(height: 40),
               
-              // ANIVERSARIANTES DO MÊS
               Text("Aniversariantes do Mês", style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 16),
               StreamBuilder<List<Student>>(
@@ -207,7 +250,6 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
             ],
           ),
         ),
-        // FRASE MOTIVACIONAL
         AnimatedPositioned(
           duration: const Duration(milliseconds: 800),
           curve: Curves.easeOutCubic,

@@ -15,4 +15,5 @@ export 'src/tables/class_subjects_table.dart';
 export 'src/tables/assessments_table.dart';
 export 'src/tables/grades_table.dart';
 export 'src/tables/attendance_records_table.dart';
-export 'src/tables/student_charges_table.dart'; // NOVO
+export 'src/tables/student_charges_table.dart';
+export 'src/tables/announcements_table.dart'; // NOVO

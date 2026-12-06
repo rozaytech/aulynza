@@ -19,7 +19,6 @@ class AttendancePage extends ConsumerStatefulWidget {
 class _AttendancePageState extends ConsumerState<AttendancePage> {
   SchoolClassData? _selectedClass;
   DateTime _selectedDate = DateTime.now();
-  bool _isSaving = false;
 
   Future<void> _pickDate() async {
     final picked = await showDatePicker(

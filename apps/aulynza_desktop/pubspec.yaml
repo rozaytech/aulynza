@@ -23,6 +23,7 @@ dependencies:
   intl: ^0.20.2
   pdf: ^3.11.1
   printing: ^5.13.2
+  dio: ^5.4.0
   aulynza_core:
     path: ../../packages/aulynza_core
   aulynza_models:
@@ -45,8 +46,5 @@ flutter:
   uses-material-design: true
   generate: true
 
-# O pdf ^3.11.1 exige archive ^3.4.0.
-# O image ^4.11.0 exige archive ^4.0.2.
-# Forçamos o image para 4.0.17, que ainda usa archive 3.x.
 dependency_overrides:
   image: 4.0.17

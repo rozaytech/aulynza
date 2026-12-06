@@ -248,6 +248,12 @@ abstract class AppLocalizations {
   /// **'Cobranças'**
   String get menuCharges;
 
+  /// No description provided for @menuAnnouncements.
+  ///
+  /// In pt, this message translates to:
+  /// **'Comunicados'**
+  String get menuAnnouncements;
+
   /// No description provided for @dashboardTotalStudents.
   ///
   /// In pt, this message translates to:

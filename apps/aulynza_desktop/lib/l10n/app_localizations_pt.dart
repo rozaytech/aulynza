@@ -88,6 +88,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get menuCharges => 'Cobranças';
 
   @override
+  String get menuAnnouncements => 'Comunicados';
+
+  @override
   String get dashboardTotalStudents => 'Total de Alunos';
 
   @override

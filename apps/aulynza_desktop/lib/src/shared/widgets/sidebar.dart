@@ -81,7 +81,8 @@ class Sidebar extends ConsumerWidget {
                     child: Divider(color: Colors.white.withValues(alpha: 0.1), height: 1),
                   ),
                   _NavItem(icon: Icons.account_balance_wallet_rounded, label: l10n.menuFinance, route: '/finance', isActive: location == '/finance'),
-                  _NavItem(icon: Icons.playlist_add_check, label: l10n.menuCharges, route: '/charges', isActive: location == '/charges'), // NOVO
+                  _NavItem(icon: Icons.playlist_add_check, label: l10n.menuCharges, route: '/charges', isActive: location == '/charges'),
+                  _NavItem(icon: Icons.campaign_rounded, label: l10n.menuAnnouncements, route: '/announcements', isActive: location == '/announcements'), // NOVO
                 ],
               ),
             ),

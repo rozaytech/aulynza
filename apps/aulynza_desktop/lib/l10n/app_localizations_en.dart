@@ -88,6 +88,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuCharges => 'Charges';
 
   @override
+  String get menuAnnouncements => 'Announcements';
+
+  @override
   String get dashboardTotalStudents => 'Total Students';
 
   @override
